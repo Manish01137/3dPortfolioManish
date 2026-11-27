@@ -20,8 +20,7 @@ export const services: Service[] = [
   {
     n: "02",
     title: "Shopify E-Commerce",
-    description:
-      "Custom themes and payment integration, built to lift conversion — around 40% on average across our stores.",
+    description: "Stores built for conversion — fast, mobile-first, and set up for tracking from day one.",
     tags: ["Custom themes", "Payments", "CRO"],
     from: "From $499 · full e-commerce builds from $999",
     image: "veloura-jewels",
@@ -65,7 +64,7 @@ export const services: Service[] = [
 export const faqs = [
   {
     q: "How long does a typical website take?",
-    a: "Most websites ship in 2–4 weeks: about a week of discovery, about a week of design and one to two weeks of build and launch.",
+    a: "Most websites ship in 2–4 weeks: a few days of discovery, about a week of design and one to two weeks of build and launch.",
   },
   {
     q: "What does it cost?",

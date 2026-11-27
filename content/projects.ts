@@ -21,11 +21,14 @@ export interface Project {
   challenge: string;
   solution: string;
   highlights: string[];
-  results: { value: string; label: string }[]; // real, supplied numbers only
+  /** Numbers shown on the case study. "result" = an outcome of my work; "client" = a fact about the client's business. */
+  results: { value: string; label: string; kind: "result" | "client" }[];
   tags: string[];
   services: string[];
   stack: string[];
   headline: string;
+  /** Set when the headline is a number, so cards can label it "Result" or "Client". */
+  headlineKind?: "result" | "client";
   featured: boolean;
   cover: string;
   mobile: string;
@@ -104,11 +107,12 @@ export const projects: Project[] = [
       "AI, mobile apps, web, AR/VR and cybersecurity services",
     ],
     results: [
-      { value: "500+", label: "clients served by MershilTech" },
-      { value: "70+", label: "countries" },
+      { value: "500+", label: "clients served by MershilTech", kind: "client" },
+      { value: "70+", label: "countries MershilTech works in", kind: "client" },
     ],
     tags: ["Enterprise", "AI", "Agency"],
     headline: "500+ clients in 70+ countries",
+    headlineKind: "client",
     featured: true,
   }),
   make({
@@ -132,11 +136,12 @@ export const projects: Project[] = [
       "Interactive finish explorer",
     ],
     results: [
-      { value: "94+", label: "products catalogued" },
-      { value: "5", label: "collections" },
+      { value: "94+", label: "products in Zevolution's range", kind: "client" },
+      { value: "5", label: "collections", kind: "client" },
     ],
     tags: ["B2B", "Catalogue", "CAD library"],
     headline: "94+ products across 5 collections",
+    headlineKind: "client",
     featured: true,
   }),
   make({
@@ -159,9 +164,10 @@ export const projects: Project[] = [
       "Creator testimonials",
       "“Pop The Fizz” community",
     ],
-    results: [{ value: "12", label: "flavours launched" }],
+    results: [{ value: "12", label: "IndiColas flavours", kind: "client" }],
     tags: ["D2C", "Video-first", "Craft soda"],
     headline: "12 flavours, one video-first storefront",
+    headlineKind: "client",
     featured: true,
   }),
   make({
@@ -179,9 +185,10 @@ export const projects: Project[] = [
     solution:
       "A clean, image-led Shopify store that foregrounds hallmarking and craftsmanship, with a smooth path from discovery to checkout.",
     highlights: ["BIS-hallmarked sterling silver", "Lab-grown gemstones", "Image-led Shopify storefront"],
-    results: [{ value: "+55%", label: "online sales in Q1" }],
+    results: [{ value: "+55%", label: "online sales in Q1", kind: "result" }],
     tags: ["Shopify", "Jewellery", "D2C"],
     headline: "+55% online sales in Q1",
+    headlineKind: "result",
     featured: true,
   }),
   make({
@@ -200,7 +207,8 @@ export const projects: Project[] = [
       "A confident site with clear 85%+ occupancy messaging and investor dashboards that show owners what they get.",
     highlights: ["85%+ occupancy messaging", "Investor dashboards"],
     tags: ["Dubai", "Property", "Investors"],
-    headline: "85%+ occupancy messaging, investor dashboards",
+    headline: "85%+ occupancy, investor dashboards",
+    headlineKind: "client",
     featured: true,
   }),
   make({
@@ -216,12 +224,8 @@ export const projects: Project[] = [
     challenge: "Stand out in a crowded SaaS category and convert more visitors into qualified leads.",
     solution: "A motion-rich build with sharp messaging and clear conversion paths.",
     highlights: ["Motion-rich interface", "Conversion-led structure"],
-    results: [
-      { value: "5×", label: "lead generation" },
-      { value: "+180%", label: "traffic" },
-    ],
     tags: ["SaaS", "Motion", "Lead gen"],
-    headline: "5× lead generation, +180% traffic",
+    headline: "Motion-rich SaaS marketing site",
     featured: false,
   }),
   make({
@@ -237,12 +241,8 @@ export const projects: Project[] = [
     challenge: "Most parents and students browse on phones, often on slow connections.",
     solution: "A lightweight mobile-first build with clear programmes and an easy enquiry flow.",
     highlights: ["Mobile-first design", "Fast loading"],
-    results: [
-      { value: "1.8s", label: "load time" },
-      { value: "3×", label: "student inquiries" },
-    ],
     tags: ["Education", "Mobile-first"],
-    headline: "1.8s load time, 3× student inquiries",
+    headline: "Mobile-first education website",
     featured: false,
   }),
   make({
@@ -258,9 +258,8 @@ export const projects: Project[] = [
     challenge: "Serve both individual devotees and corporate buyers from a single store.",
     solution: "A calm, trust-led storefront with a dedicated corporate bulk ordering flow.",
     highlights: ["Corporate bulk ordering", "Shopify storefront"],
-    results: [{ value: "3×", label: "online orders" }],
     tags: ["Shopify", "Spiritual", "Bulk orders"],
-    headline: "3× online orders",
+    headline: "Shopify store with corporate bulk ordering",
     featured: false,
   }),
   make({
@@ -344,11 +343,12 @@ export const projects: Project[] = [
     solution: "A fast, single-purpose landing page with a clear call to action.",
     highlights: ["50+ cities", "10K+ monthly visits"],
     results: [
-      { value: "50+", label: "cities" },
-      { value: "10K+", label: "monthly visits" },
+      { value: "50+", label: "cities JaldiRide serves", kind: "client" },
+      { value: "10K+", label: "monthly visits", kind: "client" },
     ],
     tags: ["Landing page", "Transport"],
     headline: "50+ cities, 10K+ monthly visits",
+    headlineKind: "client",
     featured: false,
   }),
   make({

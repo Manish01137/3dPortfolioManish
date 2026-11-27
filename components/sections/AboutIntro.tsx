@@ -21,7 +21,7 @@ export function AboutIntro({ n }: { n?: string }) {
       <div className="mt-10 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <RevealText className="font-display text-[clamp(1.7rem,3.6vw,3.5rem)] font-medium leading-[1.1] tracking-[-0.04em]">
-            {`I'm Manish, a developer-founder who builds premium websites, e-commerce stores and AI-powered tools. Since ${site.since} I've shipped 70+ projects with a team of 6+ specialists, for brands in India, UAE, Australia, the US and UK.`}
+            {`I'm Manish, a developer-founder who builds premium websites, e-commerce stores and AI-powered tools. Since ${site.since} I've shipped ${site.projectsShipped} projects with a team of 6+ specialists, for brands in India, UAE, Australia, the US and UK.`}
           </RevealText>
         </div>
         <div className="lg:col-span-4">
@@ -37,7 +37,7 @@ export function AboutIntro({ n }: { n?: string }) {
             ))}
           </dl>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={site.cvUrl} download variant="solid">Download CV</Button>
+            {site.cvUrl && <Button href={site.cvUrl} download variant="solid">Download CV</Button>}
             <Button href="/about">More about me</Button>
           </div>
         </div>

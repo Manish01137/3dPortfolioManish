@@ -30,7 +30,7 @@ export default function About() {
           <p className="mt-8 text-lg text-muted">
             I lead every project personally, from the first strategy call to launch day, while studying Information Technology at Alliance University in Bengaluru. I also build my own products — Joinetra, a multi-tenant CRM for travel agencies, is one of them.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3"><Button href={site.cvUrl} download variant="solid">Download CV</Button><Button href="/contact">Get in touch</Button></div>
+          <div className="mt-10 flex flex-wrap gap-3">{site.cvUrl && <Button href={site.cvUrl} download variant="solid">Download CV</Button>}<Button href="/contact">Get in touch</Button></div>
         </div>
       </section>
       <Stats />

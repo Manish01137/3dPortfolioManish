@@ -5,7 +5,9 @@ export const site = {
   intro: "Hello! I'm Manish Beniwal — a full-stack developer and founder building websites, stores and AI tools for growing brands.",
   tagline: "Web Design, E-commerce, AI Tools & Growth",
   positioning:
-    "Building high-converting websites, e-commerce stores and AI-powered growth tools for ambitious brands across India, UAE, Australia and 6+ countries.",
+    "I build websites, e-commerce stores and AI tools for growing brands in 7 countries, including India, UAE and Australia.",
+  // Single source for the headline numbers used in copy, stats and metadata.
+  projectsShipped: "30+",
   menuTagline: "Design-led development for brands that want to grow.",
   location: "Bangalore, India",
   timezone: "Asia/Kolkata",
@@ -16,7 +18,8 @@ export const site = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://manishbeniwal.com",
   availability: "Available for new projects — Q1 2027",
   since: 2024,
-  cvUrl: "/Manish-Beniwal-CV.pdf",
+  // Leave empty until public/Manish-Beniwal-CV.pdf is your real CV: every "Download CV" button is hidden while this is "".
+  cvUrl: "",
   // Flip to true once real testimonials replace the placeholders in content/testimonials.ts
   showTestimonials: false,
   socials: [

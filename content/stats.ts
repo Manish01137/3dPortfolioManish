@@ -1,16 +1,18 @@
-export const stats = [
-  { to: 70, suffix: "+", label: "Projects shipped" },
-  { to: 98, suffix: "%", label: "Client satisfaction" },
-  { to: 6, suffix: "+", label: "Countries served" },
-  { to: 6, suffix: "+", label: "Specialists in the team" },
-  { text: "2–4", suffix: " wk", label: "Typical website delivery" },
-] as { to?: number; text?: string; suffix: string; label: string }[];
+import { site } from "./site";
+
+// Exactly four tiles, all verifiable. Values come from content/site.ts so copy and stats can't drift apart.
+export const stats: { to?: number; text?: string; suffix: string; label: string }[] = [
+  { to: parseInt(site.projectsShipped), suffix: "+", label: "Projects shipped" },
+  { to: site.countries.length, suffix: "", label: "Countries served" },
+  { text: "2–4", suffix: " wk", label: "Typical delivery" },
+  { text: String(site.since), suffix: "", label: "Building for clients since" },
+];
 
 export const process = [
   {
     n: "01",
     title: "Discover & Strategy",
-    time: "1 week",
+    time: "2–4 days",
     text: "We map goals, audience and competitors, then agree on scope, structure and the metrics that define success.",
   },
   {

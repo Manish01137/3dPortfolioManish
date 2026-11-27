@@ -1,3 +1,5 @@
+import { site } from "./site";
+
 export const experience = [
   {
     n: "01",
@@ -5,7 +7,7 @@ export const experience = [
     title: "Founder & Lead Developer",
     org: "Independent studio, Bangalore",
     href: "",
-    text: "Built 70+ projects for clients in 6+ countries while leading a team of 6+ specialists.",
+    text: `Built ${site.projectsShipped} projects for clients in ${site.countries.length} countries while leading a team of 6+ specialists.`,
   },
   {
     n: "02",

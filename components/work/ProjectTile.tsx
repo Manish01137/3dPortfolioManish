@@ -29,7 +29,8 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
       <div className="mt-6 flex items-start justify-between gap-6">
         <div>
           <H className="font-display text-[clamp(1.4rem,2.2vw,2rem)] font-medium leading-tight tracking-[-0.03em]">{p.title}</H>
-          <p className="mt-1 text-accent">{p.headline}</p>
+          {p.headlineKind && <p className="mono mt-2 text-[0.62rem] text-muted">{p.headlineKind === "result" ? "Result" : "Client"}</p>}
+          <p className={`${p.headlineKind ? "mt-0.5" : "mt-1"} text-accent`}>{p.headline}</p>
         </div>
         <ul className="mono shrink-0 text-right text-[0.66rem] leading-relaxed text-muted">
           {p.tags.slice(0, 3).map((t) => <li key={t}>{t}</li>)}

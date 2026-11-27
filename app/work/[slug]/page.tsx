@@ -94,10 +94,11 @@ export default async function ProjectPage({ params }: Params) {
       </Block>
 
       {p.results.length > 0 && (
-        <Block label="Results">
+        <Block label={p.results.every((r) => r.kind === "client") ? "Client context" : p.results.some((r) => r.kind === "client") ? "Results & client context" : "Results"}>
           <dl className="grid gap-10 sm:grid-cols-2">
             {p.results.map((r) => (
               <div key={r.label}>
+                <p className="mono mb-3 text-[0.65rem] text-muted">{r.kind === "result" ? "Result" : "Client"}</p>
                 <dd className="font-display text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-none tracking-tight text-accent">{r.value}</dd>
                 <dt className="mono mt-3 text-muted">{r.label}</dt>
               </div>

@@ -35,7 +35,7 @@ export function SelectedWork({ n }: { n?: string }) {
       <div className="container-x flex flex-wrap items-end justify-between gap-6">
         <div>
           <Eyebrow n={n}>Selected work</Eyebrow>
-          <SplitHeading className="t-h2 mt-6 max-w-4xl">Projects with real numbers behind them.</SplitHeading>
+          <SplitHeading className="t-h2 mt-6 max-w-4xl">A few recent builds, start to finish.</SplitHeading>
         </div>
         <Link href="/work" className="mono inline-flex min-h-11 items-center gap-2 hover:text-accent">
           <Scramble text={`All projects (${projects.length})`} /> →
