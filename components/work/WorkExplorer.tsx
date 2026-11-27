@@ -5,17 +5,20 @@ import { useRef, useState } from "react";
 import { LayoutGrid, List } from "lucide-react";
 import { gsap, useGSAP, isFinePointer, prefersReducedMotion } from "@/lib/gsap";
 import { whenReady } from "@/lib/ready";
-import { filters, projects, type FilterKey } from "@/content/projects";
+import { disciplines, projects, type Discipline } from "@/content/projects";
 import { ProjectTile } from "./ProjectTile";
 import { pad } from "@/lib/utils";
 
 export function WorkExplorer() {
-  const [f, setF] = useState<"all" | FilterKey>("all");
+  const [f, setF] = useState<"all" | Discipline>("all");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [hover, setHover] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const float = useRef<HTMLDivElement>(null);
-  const list = projects.filter((p) => f === "all" || p.filter === f);
+  const matches = (k: "all" | Discipline) => projects.filter((p) => k === "all" || p.disciplines.includes(k));
+  const list = matches(f);
+  // A chip only shows when at least one project is tagged with it, so no filter ever leads to an empty page.
+  const filters = [{ key: "all" as const, label: "All" }, ...disciplines.filter((d) => matches(d.key).length > 0)];
 
   useGSAP((_ctx, contextSafe) => {
     if (prefersReducedMotion()) return;
@@ -36,7 +39,6 @@ export function WorkExplorer() {
     return () => window.removeEventListener("mousemove", m);
   }, { scope: root });
 
-  const count = (k: "all" | FilterKey) => projects.filter((p) => k === "all" || p.filter === k).length;
   return (
     <div ref={root} className="container-x pb-[var(--section)]">
       <div className="flex flex-wrap items-center justify-between gap-6 border-y border-line py-5">
@@ -44,10 +46,11 @@ export function WorkExplorer() {
           {filters.map((x) => (
             <button key={x.key} aria-pressed={f === x.key} onClick={() => setF(x.key)}
               className={`mono min-h-11 rounded-full border px-4 transition-colors ${f === x.key ? "border-accent bg-accent text-[var(--accent-fg)]" : "border-line hover:border-fg"}`}>
-              {x.label} <sup>{count(x.key)}</sup>
+              {x.label} <sup>{matches(x.key).length}</sup>
             </button>
           ))}
         </div>
+        <p className="sr-only" aria-live="polite">{`Showing ${list.length} project${list.length === 1 ? "" : "s"}`}</p>
         <div role="group" aria-label="View mode" className="flex gap-2">
           {(["grid", "list"] as const).map((v) => (
             <button key={v} aria-pressed={view === v} aria-label={`${v} view`} onClick={() => setView(v)}

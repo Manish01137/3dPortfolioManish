@@ -1,11 +1,14 @@
-export type FilterKey = "saas" | "ecommerce" | "business" | "landing";
+/** What kind of build it is. Drives the default stack and services when a project doesn't list its own. */
+export type ProjectType = "saas" | "ecommerce" | "business" | "landing";
 
-export const filters: { key: "all" | FilterKey; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "saas", label: "Web Apps & SaaS" },
+/** The /work filters. A project can sit in several. */
+export type Discipline = "development" | "ecommerce" | "ai" | "design" | "growth";
+export const disciplines: { key: Discipline; label: string }[] = [
+  { key: "development", label: "Development" },
   { key: "ecommerce", label: "E-commerce" },
-  { key: "business", label: "Business Websites" },
-  { key: "landing", label: "Landing Pages" },
+  { key: "ai", label: "AI tools" },
+  { key: "design", label: "Design" },
+  { key: "growth", label: "Growth" },
 ];
 
 export interface Project {
@@ -13,7 +16,9 @@ export interface Project {
   title: string;
   client: string;
   category: string;
-  filter: FilterKey;
+  type: ProjectType;
+  /** Which /work filters this project appears under. Tag "design" / "growth" where that was part of your work. */
+  disciplines: Discipline[];
   country: string;
   year: number;
   url?: string;
@@ -39,13 +44,13 @@ export interface Project {
 type Input = Omit<Project, "cover" | "mobile" | "gallery" | "results" | "services" | "stack" | "feedback"> &
   Partial<Pick<Project, "results" | "services" | "stack" | "feedback">>;
 
-const stacks: Record<FilterKey, string[]> = {
+const stacks: Record<ProjectType, string[]> = {
   saas: ["Next.js", "TypeScript", "Node.js", "Tailwind", "GSAP"],
   ecommerce: ["Shopify", "Liquid", "JavaScript", "Razorpay / Stripe"],
   business: ["Next.js", "React", "Tailwind", "Vercel"],
   landing: ["Next.js", "Tailwind", "GSAP", "Vercel"],
 };
-const serviceMap: Record<FilterKey, string[]> = {
+const serviceMap: Record<ProjectType, string[]> = {
   saas: ["Custom Web Apps & AI Tools", "Custom Website Development"],
   ecommerce: ["Shopify E-Commerce"],
   business: ["Custom Website Development"],
@@ -54,8 +59,8 @@ const serviceMap: Record<FilterKey, string[]> = {
 
 const make = (p: Input): Project => ({
   results: [],
-  services: serviceMap[p.filter],
-  stack: stacks[p.filter],
+  services: serviceMap[p.type],
+  stack: stacks[p.type],
   ...p,
   cover: `/projects/${p.slug}/cover.webp`,
   mobile: `/projects/${p.slug}/mobile.webp`,
@@ -68,7 +73,8 @@ export const projects: Project[] = [
     title: "Joinetra",
     client: "Own product",
     category: "SaaS · Own product",
-    filter: "saas",
+    type: "saas",
+    disciplines: ["development", "ai"],
     country: "India",
     year: 2025,
     url: "https://joinetra.com",
@@ -93,7 +99,8 @@ export const projects: Project[] = [
     title: "MershilTech",
     client: "MershilTech",
     category: "Enterprise AI agency platform · Australia",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "Australia",
     year: 2025,
     url: "https://mershiltech.com",
@@ -120,7 +127,8 @@ export const projects: Project[] = [
     title: "Zevolution",
     client: "Zevolution",
     category: "B2B architectural materials",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "India",
     year: 2025,
     url: "https://zevolution.in",
@@ -149,7 +157,8 @@ export const projects: Project[] = [
     title: "IndiColas",
     client: "IndiColas",
     category: "D2C e-commerce · USA",
-    filter: "ecommerce",
+    type: "ecommerce",
+    disciplines: ["development", "ecommerce"],
     country: "USA",
     year: 2025,
     url: "https://indicolas.com",
@@ -175,7 +184,8 @@ export const projects: Project[] = [
     title: "Veloura Jewels",
     client: "Veloura Jewels",
     category: "Jewellery e-commerce",
-    filter: "ecommerce",
+    type: "ecommerce",
+    disciplines: ["development", "ecommerce"],
     country: "India",
     year: 2025,
     url: "https://velourajewels.in",
@@ -196,7 +206,8 @@ export const projects: Project[] = [
     title: "Staylia DXB",
     client: "Staylia DXB",
     category: "Short-term rental management · Dubai",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "UAE",
     year: 2025,
     url: "https://stayliadxb.com",
@@ -216,7 +227,8 @@ export const projects: Project[] = [
     title: "Zeqon",
     client: "Zeqon",
     category: "SaaS website",
-    filter: "saas",
+    type: "saas",
+    disciplines: ["development"],
     country: "India",
     year: 2025,
     url: "https://zeqon.co",
@@ -233,7 +245,8 @@ export const projects: Project[] = [
     title: "KVS Academy",
     client: "KVS Academy",
     category: "Education",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "India",
     year: 2024,
     url: "https://kvsacademy.org",
@@ -250,7 +263,8 @@ export const projects: Project[] = [
     title: "Kedar Shakti",
     client: "Kedar Shakti",
     category: "Spiritual Shopify store",
-    filter: "ecommerce",
+    type: "ecommerce",
+    disciplines: ["development", "ecommerce"],
     country: "India",
     year: 2024,
     url: "https://kedarshakti.com",
@@ -267,7 +281,8 @@ export const projects: Project[] = [
     title: "Go Everywhere Trips",
     client: "Go Everywhere Trips",
     category: "Travel · Dehradun",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "India",
     year: 2024,
     url: "https://goeverywheretrips.com",
@@ -284,7 +299,8 @@ export const projects: Project[] = [
     title: "Quick Solutions",
     client: "Quick Solutions",
     category: "IT infrastructure · Ahmedabad",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "India",
     year: 2024,
     url: "https://quick-solutions.in",
@@ -301,7 +317,8 @@ export const projects: Project[] = [
     title: "Shanta Samanta",
     client: "Shanta Samanta",
     category: "Artist portfolio",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "India",
     year: 2024,
     url: "https://shantasamanta.com",
@@ -318,7 +335,8 @@ export const projects: Project[] = [
     title: "Glowrithm Media",
     client: "Glowrithm Media",
     category: "Social media agency · Gwalior",
-    filter: "business",
+    type: "business",
+    disciplines: ["development"],
     country: "India",
     year: 2024,
     url: "https://glowrithmmedia.com",
@@ -335,7 +353,8 @@ export const projects: Project[] = [
     title: "JaldiRide Connect",
     client: "JaldiRide Connect",
     category: "Local transport landing page",
-    filter: "landing",
+    type: "landing",
+    disciplines: ["development"],
     country: "India",
     year: 2025,
     summary: "A focused landing page for a local transport service.",
@@ -356,7 +375,8 @@ export const projects: Project[] = [
     title: "Landing page collection",
     client: "Various",
     category: "Landing pages",
-    filter: "landing",
+    type: "landing",
+    disciplines: ["development"],
     country: "India",
     year: 2025,
     summary: "Conversion-focused landing pages for MindMint Media, SkillOwl, FolkLane, Pawan Hardu and Krishi Global Industries.",
