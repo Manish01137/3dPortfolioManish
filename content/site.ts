@@ -21,8 +21,6 @@ export const site = {
   since: 2024,
   // Leave empty until public/Manish-Beniwal-CV.pdf is your real CV: every "Download CV" button is hidden while this is "".
   cvUrl: "",
-  // Flip to true once real testimonials replace the placeholders in content/testimonials.ts
-  showTestimonials: false,
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/manish-beniwal-07aa7b2a0/" },
     { label: "GitHub", href: "https://github.com/Manish01137" },

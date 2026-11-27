@@ -3,10 +3,10 @@ import { useRef, type ElementType } from "react";
 import { gsap, SplitText, useGSAP, fontsReady, prefersReducedMotion } from "@/lib/gsap";
 import { whenReady } from "@/lib/ready";
 
-type Props = { as?: ElementType; className?: string; children: React.ReactNode; trigger?: "scroll" | "ready"; delay?: number };
+type Props = { as?: ElementType; id?: string; className?: string; children: React.ReactNode; trigger?: "scroll" | "ready"; delay?: number };
 
 /** Line-masked reveal. `trigger="ready"` waits for the preloader. */
-export function SplitHeading({ as: Tag = "h2", className = "", children, trigger = "scroll", delay = 0 }: Props) {
+export function SplitHeading({ as: Tag = "h2", id, className = "", children, trigger = "scroll", delay = 0 }: Props) {
   const ref = useRef<HTMLElement>(null);
   useGSAP((_ctx, contextSafe) => {
     const el = ref.current;
@@ -41,5 +41,5 @@ export function SplitHeading({ as: Tag = "h2", className = "", children, trigger
   }, { scope: ref });
   // "ready" headings paint immediately on first visit (under the preloader → early LCP);
   // on repeat visits html[data-pre="seen"] hides them until split.
-  return <Tag ref={ref} className={`${trigger === "ready" ? "split-ready" : "js-split"} ${className}`}>{children}</Tag>;
+  return <Tag ref={ref} id={id} className={`${trigger === "ready" ? "split-ready" : "js-split"} ${className}`}>{children}</Tag>;
 }

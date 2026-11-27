@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import { Hero } from "@/components/sections/Hero";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { Stats } from "@/components/sections/Stats";
@@ -10,6 +9,8 @@ import { Journey } from "@/components/sections/Journey";
 import { FollowMarquee } from "@/components/sections/FollowMarquee";
 import { CTA } from "@/components/sections/CTA";
 import { Contact } from "@/components/sections/Contact";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { showTestimonialsSection } from "@/content/testimonials";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
 import { pageMeta, jsonLdScript } from "@/lib/seo";
@@ -29,8 +30,6 @@ const person = {
   sameAs: site.socials.map((s) => s.href),
 };
 
-// Swiper only ships when testimonials are switched on in content/site.ts
-const Testimonials = dynamic(() => import("@/components/sections/Testimonials").then((m) => m.Testimonials));
 
 export default function Home() {
   // Section numbers are handed out in render order, so hiding a section never leaves a gap (01, 02, 03 …).
@@ -43,11 +42,12 @@ export default function Home() {
       <AboutIntro n={n()} />
       <Stats />
       <SelectedWork n={n()} />
+      {/* hidden entirely until at least 2 testimonials are approved in content/testimonials.ts */}
+      {showTestimonialsSection && <Testimonials n={n()} />}
       <ScaleReveal />
       <ServicesStack n={n()} />
       <Process n={n()} />
       <Journey n={n()} />
-      {site.showTestimonials && <Testimonials />}
       <FollowMarquee />
       <CTA />
       <Contact n={n()} />

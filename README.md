@@ -29,13 +29,13 @@ All copy lives in `/content` — components contain no hard-coded copy.
 
 | File | What it holds |
 |---|---|
-| `site.ts` | Identity, contact details, social links (LinkedIn, GitHub), availability badge, `showTestimonials` flag |
+| `site.ts` | Identity, contact details, social links (LinkedIn, GitHub), availability badge |
 | `projects.ts` | All projects, filters, featured flag |
 | `services.ts` | Services list, prices, FAQ |
 | `resume.ts` | Experience, education, certifications, values |
 | `stats.ts` | Counters + 3-step process |
 | `tools.ts` | Favourite tools grid |
-| `testimonials.ts` | **Placeholders only.** Replace with real quotes, then set `showTestimonials: true` in `site.ts` |
+| `testimonials.ts` | Client quotes. Only entries with `approved: true` render; the home section appears once 2+ are approved |
 
 Facts that still need your confirmation are listed in the upgrade notes, not as TODOs in the code.
 
