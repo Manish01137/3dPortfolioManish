@@ -43,6 +43,7 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Contact", href: "/contact" },
+    { label: "Hiring?", href: "/hire" },
   ],
   paymentsNote: "Payments in USD, AED, INR & more via Stripe and Razorpay.",
 } as const;
