@@ -10,6 +10,7 @@ import { FollowMarquee } from "@/components/sections/FollowMarquee";
 import { CTA } from "@/components/sections/CTA";
 import { Contact } from "@/components/sections/Contact";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { FAQ } from "@/components/sections/FAQ";
 import { showTestimonialsSection } from "@/content/testimonials";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
@@ -48,6 +49,7 @@ export default function Home() {
       <ServicesStack n={n()} />
       <Process n={n()} />
       <Journey n={n()} />
+      <FAQ n={n()} />
       <FollowMarquee />
       <CTA />
       <Contact n={n()} />

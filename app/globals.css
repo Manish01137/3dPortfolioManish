@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* `dark:` follows the site's theme toggle (data-theme on <html>), not just the OS setting */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
   /* Light (default) — warm editorial grey */

@@ -9,6 +9,7 @@
     "screenshots": "tsx scripts/screenshots.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@gsap/react": "^2.1.2",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",

@@ -21,6 +21,14 @@ export const site = {
   since: 2024,
   // Leave empty until public/Manish-Beniwal-CV.pdf is your real CV: every "Download CV" button is hidden while this is "".
   cvUrl: "",
+  // Cal.com (or any booking) link, set in the host's env as NEXT_PUBLIC_CAL_LINK. "Book a call" buttons hide while empty.
+  calLink: process.env.NEXT_PUBLIC_CAL_LINK || "",
+  // Analytics on/off switch. Also needs NEXT_PUBLIC_UMAMI_WEBSITE_ID (free Umami Cloud site) to load anything.
+  analytics: {
+    enabled: true,
+    umamiWebsiteId: process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID || "",
+    umamiSrc: process.env.NEXT_PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js",
+  },
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/manish-beniwal-07aa7b2a0/" },
     { label: "GitHub", href: "https://github.com/Manish01137" },

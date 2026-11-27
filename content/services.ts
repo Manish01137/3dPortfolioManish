@@ -61,29 +61,30 @@ export const services: Service[] = [
   },
 ];
 
+// Shown on the home page and /services (with FAQPage JSON-LD) and used by the chat assistant.
 export const faqs = [
   {
-    q: "How long does a typical website take?",
-    a: "Most websites ship in 2–4 weeks: a few days of discovery, about a week of design and one to two weeks of build and launch.",
-  },
-  {
-    q: "What does it cost?",
-    a: "Websites start from $499, full Shopify e-commerce builds from $999 and custom web apps or AI tools from $1,499. Meta Ads management starts at $349/mo and Google Ads at $449/mo. You always get a fixed quote before work starts.",
-  },
-  {
-    q: "Which countries do you work with?",
-    a: "Clients across India, UAE, Australia, USA, UK, Singapore and Saudi Arabia. We work async-first, so timezones are rarely a blocker.",
+    q: "How long does a website take?",
+    a: "Most websites ship in 2–4 weeks: a few days of discovery, about a week of design, then one to two weeks of build and launch. Larger web apps are scoped and timed separately.",
   },
   {
     q: "How do payments work?",
-    a: "In USD, AED, INR and more through Stripe and Razorpay.",
+    a: "You get a fixed quote before any work starts, with the payment schedule written into it. I accept USD, AED, INR and more through Stripe and Razorpay.",
   },
   {
-    q: "Do you offer support after launch?",
-    a: "Yes. Every project can include a dedicated account manager, weekly reports and 24/7 communication.",
+    q: "How many revisions do I get?",
+    a: "You review real screens during the design stage, so changes happen early, before anything is built. The number of revision rounds is agreed in your quote.",
   },
   {
-    q: "Can you build AI features into my product?",
-    a: "Yes — AI agents, automations, chatbots and AI-drafting workflows. Joinetra, our own CRM for travel agencies, is a live example.",
+    q: "Do you handle hosting and domains?",
+    a: "Yes. I can deploy to Vercel, Netlify, Shopify or your existing host, and set up the domain, SSL and analytics as part of launch.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "Every project can include ongoing support: fixes, updates and new features, with weekly progress updates while work is active.",
+  },
+  {
+    q: "Do you work with clients outside India?",
+    a: "Yes — clients in India, UAE, Australia, the USA, UK, Singapore and Saudi Arabia so far. I work async-first, so time zones are rarely a problem, and calls are scheduled to suit you.",
   },
 ];

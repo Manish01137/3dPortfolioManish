@@ -4,7 +4,8 @@ import { Process } from "@/components/sections/Process";
 import { CTA } from "@/components/sections/CTA";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
-import { services, faqs } from "@/content/services";
+import { services } from "@/content/services";
+import { FAQ } from "@/components/sections/FAQ";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -36,19 +37,7 @@ export default function ServicesPage() {
         <p className="mono mt-6 text-muted">{site.paymentsNote}</p>
       </section>
       <Process />
-      <section className="section container-x grid gap-12 lg:grid-cols-12" aria-label="FAQ">
-        <div className="lg:col-span-4"><Eyebrow>FAQ</Eyebrow><h2 className="t-h2 mt-6">Good questions.</h2></div>
-        <div className="border-t border-line lg:col-span-7 lg:col-start-6">
-          {faqs.map((f) => (
-            <details key={f.q} className="group border-b border-line">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-medium [&::-webkit-details-marker]:hidden">
-                {f.q}<span aria-hidden className="mono text-2xl transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="pb-6 text-muted">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <FAQ />
       <CTA />
     </>
   );

@@ -48,6 +48,7 @@ export function Header() {
         </p>
         <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
+          {site.calLink && <div className="hidden xl:block"><Button href={site.calLink} external magnetic={false} className="!min-h-11 !py-2">Book a 15-min call</Button></div>}
           <div className="hidden sm:block"><Button href="/contact" magnetic={false} className="!min-h-11 !py-2">Let&apos;s talk</Button></div>
           <button
             aria-label={open ? "Close menu" : "Open menu"}

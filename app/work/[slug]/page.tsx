@@ -171,7 +171,7 @@ export default async function ProjectPage({ params }: Params) {
       {/* 9 — CTA + next project */}
       <section className="container-x flex flex-wrap items-end justify-between gap-8 border-t border-line py-[clamp(3.5rem,8vw,7rem)]" aria-label="Start a project">
         <p className="font-display max-w-2xl text-[clamp(2rem,4.5vw,4rem)] font-medium leading-[1] tracking-[-0.04em]">Want something like this for your brand?</p>
-        <div className="flex flex-wrap gap-3"><Button href="/contact" variant="solid">Start a project</Button></div>
+        <div className="flex flex-wrap gap-3"><Button href="/contact" variant="solid">Start a project</Button>{site.calLink && <Button href={site.calLink} external>Book a 15-min call ↗</Button>}</div>
       </section>
       <NextProject p={next.slug === p.slug ? projects[0] : next} />
     </article>
