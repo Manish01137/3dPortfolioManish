@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { ParallaxCover } from "@/components/work/ProjectHero";
 import { NextProject } from "@/components/work/NextProject";
+import { pageMeta, jsonLdScript } from "@/lib/seo";
+import { site } from "@/content/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -20,12 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return {
-    title: `${p.title} — ${p.category}`,
-    description: p.summary,
-    alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${p.title} — case study by Manish Beniwal`, description: p.summary, images: [{ url: p.cover, width: 1600, height: 1000 }] },
-  };
+  return pageMeta({ title: `${p.title} case study — ${p.category}`, description: `${p.summary} Case study: the problem, what was built, stack and screenshots.`, path: `/work/${p.slug}`, image: { url: `/work/${p.slug}/opengraph-image`, alt: `${p.title} case study by ${site.name}` } });
 }
 
 const Block = ({ label, children }: { label: string; children: React.ReactNode }) => (
@@ -46,8 +43,22 @@ export default async function ProjectPage({ params }: Params) {
     ["Year", String(p.year)],
     ["Services", p.services.join(", ")],
   ];
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: p.title,
+    headline: p.headline,
+    description: p.summary,
+    url: `${site.siteUrl}/work/${p.slug}`,
+    image: `${site.siteUrl}${p.cover}`,
+    dateCreated: String(p.year),
+    keywords: p.tags.join(", "),
+    creator: { "@type": "Person", name: site.name, url: site.siteUrl },
+    ...(p.url ? { sameAs: p.url } : {}),
+  };
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(ld)} />
       <header className="container-x pb-12 pt-36 sm:pt-44">
         <Link href="/work" className="mono inline-flex min-h-11 items-center text-muted hover:text-accent">← All work</Link>
         <Eyebrow className="mt-8">{p.category}</Eyebrow>
@@ -71,16 +82,16 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </div>
 
-      <div className="mt-12"><ParallaxCover src={p.cover} alt={`${p.title} website`} /></div>
+      <div className="mt-12"><ParallaxCover src={p.cover} alt={`Screenshot of the ${p.title} homepage on desktop`} /></div>
 
       <Block label="The challenge"><p className="font-display text-[clamp(1.5rem,3vw,2.6rem)] font-medium leading-tight tracking-tight">{p.challenge}</p></Block>
 
       <section className="container-x grid gap-6 md:grid-cols-12" aria-label="Gallery">
         <div className="relative aspect-[16/10] overflow-hidden bg-elev md:col-span-8">
-          <Image src={p.cover} alt={`${p.title} — desktop`} fill sizes="(min-width:768px) 62vw, 92vw" className="object-cover object-top" />
+          <Image src={p.cover} alt={`${p.title} website on a desktop screen`} fill sizes="(min-width:768px) 62vw, 92vw" className="object-cover object-top" />
         </div>
         <div className="relative aspect-[390/844] overflow-hidden bg-elev md:col-span-4 md:aspect-auto">
-          <Image src={p.mobile} alt={`${p.title} — mobile`} fill sizes="(min-width:768px) 30vw, 92vw" className="object-cover object-top" />
+          <Image src={p.mobile} alt={`${p.title} website on a phone screen`} fill sizes="(min-width:768px) 30vw, 92vw" className="object-cover object-top" />
         </div>
       </section>
 

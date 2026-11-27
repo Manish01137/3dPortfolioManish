@@ -39,7 +39,7 @@ export function ScaleReveal() {
         ))}
       </div>
       <div className="sr-media absolute inset-0 overflow-hidden">
-        <Image src={hero.cover} alt={`${hero.title} — online store`} fill sizes="100vw" className="object-cover" />
+        <Image src={hero.cover} alt={`Homepage of the ${hero.title} online store`} fill sizes="100vw" className="object-cover" />
         <div className="sr-shade absolute inset-0 bg-black/45" />
       </div>
       <div className="persp-1000 container-x relative z-10 grid h-full w-full grid-cols-2 items-center gap-6 text-white lg:grid-cols-3">

@@ -155,7 +155,7 @@ export function Hero() {
       <div className="container-x pointer-events-none relative z-10 flex h-full w-full flex-col justify-between pb-6 pt-28">
         <div className="hero-fade flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3 sm:gap-4">
-            <Image src="/me-avatar.jpg" alt="" width={56} height={56} priority className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[var(--line)] sm:h-14 sm:w-14" />
+            <Image src="/me-avatar.jpg" alt="" aria-hidden width={56} height={56} priority className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-[var(--line)] sm:h-14 sm:w-14" />
             <p className="mono text-[0.66rem] text-muted sm:text-xs">[ Developer · E-commerce · AI tools ]<br />{site.intro}</p>
           </div>
           <p className="mono pointer-events-auto inline-flex items-center gap-3 rounded-full border border-line bg-bg/90 px-4 py-2 md:bg-bg/70 md:backdrop-blur">

@@ -78,7 +78,7 @@ export function CTA() {
                 className="group absolute block aspect-[16/10] overflow-hidden backface-hidden"
                 style={{ width: "var(--w)", left: "calc(var(--w) / -2)", top: "calc(var(--w) * -0.3125)", transform: `rotateY(${(i * 360) / ring.length}deg) translateZ(calc(var(--w) * 1.72))` }}
               >
-                <Image src={p.cover} alt="" fill sizes="(max-width:768px) 40vw, 20vw" quality={60} className="object-cover object-top transition-transform duration-700 group-hover:scale-110" />
+                <Image src={p.cover} alt="" aria-hidden fill sizes="(max-width:768px) 40vw, 20vw" quality={60} className="object-cover object-top transition-transform duration-700 group-hover:scale-110" />
                 <span className="mono absolute bottom-2 left-2 bg-black/70 px-2 py-1 text-[0.6rem] text-white opacity-0 transition-opacity group-hover:opacity-100">{p.title}</span>
               </Link>
             ))}

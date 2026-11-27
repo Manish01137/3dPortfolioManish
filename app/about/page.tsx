@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { PageIntro } from "@/components/work/PageIntro";
 import { Journey } from "@/components/sections/Journey";
 import { Stats } from "@/components/sections/Stats";
@@ -10,8 +9,9 @@ import { CTA } from "@/components/sections/CTA";
 import { values } from "@/content/resume";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "About", description: "Manish Beniwal — developer-founder building websites, e-commerce stores and AI tools from Bangalore.", alternates: { canonical: "/about" } };
+export const metadata = pageMeta({ title: "About", description: "Manish Beniwal is a developer-founder in Bangalore building websites, Shopify stores and AI tools, and a B.Tech IT student at Alliance University.", path: "/about" });
 
 export default function About() {
   return (

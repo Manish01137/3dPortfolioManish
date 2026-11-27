@@ -12,7 +12,6 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Cursor } from "@/components/ui/Cursor";
 import { site } from "@/content/site";
-import { projects } from "@/content/projects";
 
 // Manrope for display + body, JetBrains Mono for labels and the giant wordmarks.
 const display = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-display", display: "swap" });
@@ -25,36 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   title: { default: title, template: "%s — Manish Beniwal" },
   description: site.positioning,
-  openGraph: { title, description: site.positioning, type: "website", siteName: "Manish Beniwal", locale: "en_IN" },
+  openGraph: { title, description: site.positioning, url: "/", type: "website", siteName: site.name, locale: "en_IN" },
   twitter: { card: "summary_large_image", title, description: site.positioning },
   alternates: { canonical: "/" },
 };
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#EEEAE8" }, { media: "(prefers-color-scheme: dark)", color: "#0F0F0F" }], width: "device-width", initialScale: 1 };
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.role,
-      description: site.positioning,
-      email: site.email,
-      telephone: site.phone,
-      url: site.siteUrl,
-      address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
-      sameAs: site.socials.map((s) => s.href).filter(Boolean),
-    },
-    ...projects.map((p) => ({
-      "@type": "CreativeWork",
-      name: p.title,
-      description: p.summary,
-      url: `${site.siteUrl}/work/${p.slug}`,
-      creator: { "@type": "Person", name: site.name },
-      ...(p.url ? { sameAs: p.url } : {}),
-    })),
-  ],
-};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -62,7 +36,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("s360-pre"))document.documentElement.dataset.pre="seen"}catch(e){}` }} />
         <noscript><style>{`.js-split,.split-ready{visibility:visible!important}`}</style></noscript>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <MenuProvider>
             <SmoothScroll />

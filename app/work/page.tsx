@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { PageIntro } from "@/components/work/PageIntro";
 import { WorkExplorer } from "@/components/work/WorkExplorer";
 import { projects } from "@/content/projects";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Work", description: "Websites, Shopify stores, SaaS and AI tools built by Manish Beniwal.", alternates: { canonical: "/work" } };
+export const metadata = pageMeta({ title: "Work", description: `All ${projects.length} case studies: websites, Shopify stores, SaaS products and AI tools built by Manish Beniwal for clients in India, UAE, Australia and the US.`, path: "/work" });
 
 export default function WorkPage() {
   return (

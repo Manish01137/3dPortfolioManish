@@ -15,7 +15,8 @@ export const site = {
   email: "manish@shape360ai.com",
   phone: "+91 82099 78891",
   whatsapp: "918209978891",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://manishbeniwal.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://manishbeniwal.me",
+  university: { name: "Alliance University", url: "https://www.alliance.edu.in" },
   availability: "Available for new projects — Q1 2027",
   since: 2024,
   // Leave empty until public/Manish-Beniwal-CV.pdf is your real CV: every "Download CV" button is hidden while this is "".

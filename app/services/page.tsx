@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { PageIntro } from "@/components/work/PageIntro";
 import { ServicesList } from "@/components/sections/ServicesList";
 import { Process } from "@/components/sections/Process";
@@ -7,8 +6,9 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { services, faqs } from "@/content/services";
 import { site } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Services & pricing", description: "Custom websites, Shopify, WordPress, web apps & AI tools, performance marketing and branding — with transparent starting prices.", alternates: { canonical: "/services" } };
+export const metadata = pageMeta({ title: "Services & pricing", description: "Custom websites, Shopify stores, WordPress, web apps and AI tools, ads and branding, with clear starting prices and a fixed quote before work begins.", path: "/services" });
 
 export default function ServicesPage() {
   return (

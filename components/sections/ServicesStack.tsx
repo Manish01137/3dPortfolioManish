@@ -45,7 +45,7 @@ export function ServicesStack({ n }: { n?: string }) {
           return (
             <article key={s.n} className="svc-panel sticky top-0 h-[100svh] overflow-hidden" aria-labelledby={`svc-t-${i}`}>
               <div className="svc-inner theme-dark relative h-full w-full overflow-hidden">
-                {p && <Image src={p.cover} alt="" fill sizes="100vw" className="object-cover opacity-70" />}
+                {p && <Image src={p.cover} alt="" aria-hidden fill sizes="100vw" className="object-cover opacity-70" />}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75" />
                 <div className="svc-dim pointer-events-none absolute inset-0 bg-black opacity-0" />
                 <div className="container-x relative flex h-full w-full flex-col justify-between py-24 text-white sm:py-28">
