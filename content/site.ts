@@ -2,6 +2,7 @@ export const site = {
   name: "Manish Beniwal",
   firstName: "Manish",
   role: "Founder & Lead Developer",
+  intro: "Hello! I'm Manish Beniwal — a full-stack developer and founder building websites, stores and AI tools for growing brands.",
   tagline: "Web Design, E-commerce, AI Tools & Growth",
   positioning:
     "Building high-converting websites, e-commerce stores and AI-powered growth tools for ambitious brands across India, UAE, Australia and 6+ countries.",
@@ -9,10 +10,10 @@ export const site = {
   location: "Bangalore, India",
   timezone: "Asia/Kolkata",
   timezoneNote: "Async-first across all timezones",
-  email: "manish@shape360ai.com", // TODO verify — this address contains the agency domain; swap if you want a personal one
+  email: "manish@shape360ai.com",
   phone: "+91 82099 78891",
   whatsapp: "918209978891",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://manishbeniwal.com", // TODO verify domain
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://manishbeniwal.com",
   availability: "Available for new projects — Q1 2027",
   since: 2024,
   cvUrl: "/Manish-Beniwal-CV.pdf",

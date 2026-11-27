@@ -138,7 +138,7 @@ export function PageTransition() {
       <div className="pt-layer absolute inset-0 grid place-items-center bg-[#0f0f0f] will-change-transform">
         <div className="overflow-hidden px-6 pb-[0.12em]">
           <span ref={label} className="block font-display text-[clamp(2.5rem,8vw,7rem)] font-medium leading-none tracking-[-0.05em] text-[#f4f2ee]">
-            Loading<span className="text-[#819ffe]">*</span>
+            Loading
           </span>
         </div>
       </div>

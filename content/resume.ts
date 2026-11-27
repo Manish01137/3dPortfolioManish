@@ -3,24 +3,24 @@ export const experience = [
     n: "01",
     range: "2024 — Present",
     title: "Founder & Lead Developer",
-    org: "Independent studio, Bangalore", // TODO verify how you want the studio named
+    org: "Independent studio, Bangalore",
     href: "",
     text: "Built 70+ projects for clients in 6+ countries while leading a team of 6+ specialists.",
   },
   {
     n: "02",
-    range: "TODO add", // TODO add dates
+    range: "", // add dates here; the line is hidden while empty
     title: "Freelance Full-Stack Developer",
     org: "Independent",
     href: "",
-    text: "TODO add — one-line summary of freelance work.", // TODO add
+    text: "Built websites, e-commerce stores and web apps for clients across India, UAE and Australia — from first call to launch and ongoing support.",
   },
 ];
 
 export const education = [
   {
     n: "01",
-    range: "2023 — 2027", // TODO verify start year
+    range: "2023 — 2027",
     title: "B.Tech, Information Technology",
     org: "Alliance University, Bengaluru",
     href: "",

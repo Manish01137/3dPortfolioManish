@@ -11,7 +11,7 @@ import { getProject } from "@/content/projects";
 import { site } from "@/content/site";
 
 /** Full-screen service slides that stack: each pins, the next slides over, the previous sinks back in 3D. */
-export function ServicesStack() {
+export function ServicesStack({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -34,7 +34,7 @@ export function ServicesStack() {
     <section id="services" ref={root} className="scroll-mt-20 pt-[var(--section)]">
       <div className="container-x mb-16 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <Eyebrow n="03">Services</Eyebrow>
+          <Eyebrow n={n}>Services</Eyebrow>
           <SplitHeading className="t-h2 mt-6 max-w-4xl">Where design meets engineering.</SplitHeading>
         </div>
         <Link href="/services" className="mono inline-flex min-h-11 items-center gap-2 hover:text-accent"><Scramble text="Pricing & FAQ" /> →</Link>

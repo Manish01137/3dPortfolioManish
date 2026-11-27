@@ -27,7 +27,6 @@ export default function About() {
           <RevealText className="font-display mt-8 text-[clamp(1.5rem,2.8vw,2.6rem)] font-medium leading-tight tracking-tight">
             {`I started building for clients in ${site.since} with a simple idea: websites should be judged by what they do for a business, not just how they look. Today I lead a team of 6+ specialists building websites, Shopify stores, SaaS products and AI tools for brands across India, UAE, Australia, the US and UK.`}
           </RevealText>
-          {/* TODO verify — expand with your own longer story */}
           <p className="mt-8 text-lg text-muted">
             I lead every project personally, from the first strategy call to launch day, while studying Information Technology at Alliance University in Bengaluru. I also build my own products — Joinetra, a multi-tenant CRM for travel agencies, is one of them.
           </p>

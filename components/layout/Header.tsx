@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 
 export const Brand = ({ className = "" }: { className?: string }) => (
   <span className={`font-display text-lg font-semibold tracking-[-0.03em] sm:text-xl ${className}`}>
-    Manish Beniwal<span className="text-accent">*</span>
+    Manish Beniwal
   </span>
 );
 

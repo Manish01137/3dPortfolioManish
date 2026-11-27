@@ -13,7 +13,7 @@ export default function OG() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 150, lineHeight: 0.9, letterSpacing: -8, fontFamily: "sans-serif", fontWeight: 600 }}>
           <span>Manish</span>
-          <span>Beniwal<span style={{ color: "#002BBA" }}>*</span></span>
+          <span>Beniwal</span>
         </div>
         <div style={{ display: "flex", fontSize: 30, fontFamily: "sans-serif", color: "#575960" }}>
           Websites, stores &amp; AI tools that actually grow brands.

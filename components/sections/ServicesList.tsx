@@ -34,7 +34,7 @@ export function ServicesList({ withHeading = true }: { withHeading?: boolean }) 
     <section id="services" ref={root} className="section container-x scroll-mt-20">
       {withHeading && (
         <>
-          <Eyebrow n="03">Services</Eyebrow>
+          <Eyebrow>Services</Eyebrow>
           <SplitHeading className="t-h2 mt-6 max-w-5xl">Where design meets engineering.</SplitHeading>
         </>
       )}

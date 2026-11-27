@@ -28,7 +28,7 @@ const Field = ({ id, label, error, children }: { id: string; label: string; erro
 );
 const input = "peer w-full border-b border-line bg-transparent pb-3 pt-6 outline-none transition-colors placeholder:text-transparent focus:border-accent focus-visible:outline-none";
 
-export function Contact({ eyebrow = true }: { eyebrow?: boolean }) {
+export function Contact({ eyebrow = true, n }: { eyebrow?: boolean; n?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm<Form>({
     defaultValues: { services: [], budget: "", company: "", website: "" },
@@ -51,7 +51,7 @@ export function Contact({ eyebrow = true }: { eyebrow?: boolean }) {
 
   return (
     <section id="contact" className="section container-x scroll-mt-20">
-      {eyebrow && <Eyebrow n="08">Contact</Eyebrow>}
+      {eyebrow && <Eyebrow n={n}>Contact</Eyebrow>}
       <SplitHeading className="t-h2 mt-6">Just say hello.</SplitHeading>
       <div className="mt-16 grid gap-16 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-4">

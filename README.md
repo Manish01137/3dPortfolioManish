@@ -37,7 +37,7 @@ All copy lives in `/content` — components contain no hard-coded copy.
 | `tools.ts` | Favourite tools grid |
 | `testimonials.ts` | **Placeholders only.** Replace with real quotes, then set `showTestimonials: true` in `site.ts` |
 
-Search the codebase for `TODO verify` / `TODO add` to find every unconfirmed fact.
+Facts that still need your confirmation are listed in the upgrade notes, not as TODOs in the code.
 
 ### Add a project
 

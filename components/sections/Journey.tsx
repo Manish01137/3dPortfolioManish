@@ -14,8 +14,8 @@ const List = ({ label, items }: { label: string; items: Entry[] }) => (
         <li key={e.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-line py-7">
           <span className="mono pt-1 text-accent">{e.n}</span>
           <div>
-            <p className="mono text-muted">{e.range}</p>
-            <h3 className="font-display mt-2 text-2xl font-medium tracking-[-0.03em]">{e.title}</h3>
+            {e.range && <p className="mono text-muted">{e.range}</p>}
+            <h3 className="font-display mt-2 first:mt-0 text-2xl font-medium tracking-[-0.03em]">{e.title}</h3>
             <p className="mt-1">
               {e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--line)] underline-offset-4 hover:text-accent">{e.org} ↗</a> : e.org}
             </p>
@@ -29,10 +29,10 @@ const List = ({ label, items }: { label: string; items: Entry[] }) => (
 
 const initials = (t: string) => t.replace(/[^A-Za-z ]/g, " ").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
-export function Journey({ eyebrow = true }: { eyebrow?: boolean }) {
+export function Journey({ eyebrow = true, n }: { eyebrow?: boolean; n?: string }) {
   return (
     <section id="journey" className="section container-x scroll-mt-20">
-      {eyebrow && <Eyebrow n="05">Journey</Eyebrow>}
+      {eyebrow && <Eyebrow n={n}>Journey</Eyebrow>}
       <SplitHeading className="t-h2 mt-6">The road so far.</SplitHeading>
       <div className="mt-16 grid gap-14 lg:grid-cols-2">
         <List label="Experience" items={experience} />

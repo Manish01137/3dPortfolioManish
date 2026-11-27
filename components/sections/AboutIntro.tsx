@@ -8,7 +8,7 @@ import { Button } from "../ui/Button";
 import { site } from "@/content/site";
 import { Tilt } from "../ui/Tilt";
 
-export function AboutIntro() {
+export function AboutIntro({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -17,7 +17,7 @@ export function AboutIntro() {
   }, { scope: root });
   return (
     <section id="about" ref={root} className="section container-x scroll-mt-20">
-      <Eyebrow n="01">A few words</Eyebrow>
+      <Eyebrow n={n}>A few words</Eyebrow>
       <div className="mt-10 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <RevealText className="font-display text-[clamp(1.7rem,3.6vw,3.5rem)] font-medium leading-[1.1] tracking-[-0.04em]">

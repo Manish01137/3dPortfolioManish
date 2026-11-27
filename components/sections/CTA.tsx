@@ -51,7 +51,7 @@ export function CTA() {
   return (
     <section ref={root} aria-label="Start a project" className="theme-dark overflow-hidden pt-[var(--section)]">
       <div className="container-x text-center">
-        <p className="mono text-muted"><span aria-hidden>[ </span>Write a line<span aria-hidden> ]</span></p>
+        <p className="mono text-muted"><span aria-hidden>[ </span>Next step<span aria-hidden> ]</span></p>
         <h2 className="mt-6 font-display text-[clamp(2.8rem,8vw,8.5rem)] font-medium leading-[0.95] tracking-[-0.055em]">
           <span className="block overflow-hidden"><span className="cta-line block">Let&apos;s talk about</span></span>
           <span className="block overflow-hidden"><span className="cta-line block">your <em className="font-normal text-accent">project</em></span></span>

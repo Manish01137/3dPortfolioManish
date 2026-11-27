@@ -18,7 +18,7 @@ const layout = [
   "lg:col-span-5 lg:col-start-8 lg:mt-32",
 ];
 
-export function SelectedWork() {
+export function SelectedWork({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -34,7 +34,7 @@ export function SelectedWork() {
     <section id="work" ref={root} className="section scroll-mt-20">
       <div className="container-x flex flex-wrap items-end justify-between gap-6">
         <div>
-          <Eyebrow n="02">Selected work</Eyebrow>
+          <Eyebrow n={n}>Selected work</Eyebrow>
           <SplitHeading className="t-h2 mt-6 max-w-4xl">Projects with real numbers behind them.</SplitHeading>
         </div>
         <Link href="/work" className="mono inline-flex min-h-11 items-center gap-2 hover:text-accent">

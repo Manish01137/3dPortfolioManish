@@ -34,7 +34,6 @@ export function Preloader() {
           {word.split("").map((c, i) => (
             <span key={i} className="overflow-hidden"><span className="pre-letter inline-block">{c === " " ? "\u00A0" : c}</span></span>
           ))}
-          <span className="overflow-hidden"><span className="pre-letter inline-block text-accent">*</span></span>
         </p>
       </div>
       <p className="mono absolute bottom-6 right-[var(--pad)] text-muted">

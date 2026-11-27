@@ -6,7 +6,7 @@ import { SplitHeading } from "../ui/SplitHeading";
 import { process } from "@/content/stats";
 
 /** Perspective list: rows rise in, then tip back in 3D (rotateX + blur) as they leave the top. */
-export function Process() {
+export function Process({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -23,7 +23,7 @@ export function Process() {
     <section ref={root} id="process" aria-label="Process" className="section container-x scroll-mt-20">
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Eyebrow n="04">Process</Eyebrow>
+          <Eyebrow n={n}>Process</Eyebrow>
           <SplitHeading className="t-h2 mt-6">Three steps. Two to four weeks.</SplitHeading>
         </div>
         <p className="max-w-md self-end text-muted lg:col-span-4 lg:col-start-9">From first call to launch in 2–4 weeks, with a clear owner and a weekly update at every step.</p>
