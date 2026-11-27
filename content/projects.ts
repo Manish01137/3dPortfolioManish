@@ -31,6 +31,10 @@ export interface Project {
   tags: string[];
   services: string[];
   stack: string[];
+  /** Your part in it, e.g. "Design + full-stack development" or "Frontend lead, team of 3". Hidden when empty. */
+  role?: string;
+  /** false while cover/mobile are generated title cards rather than real screenshots: hides the gallery. */
+  screenshots: boolean;
   headline: string;
   /** Set when the headline is a number, so cards can label it "Result" or "Client". */
   headlineKind?: "result" | "client";
@@ -41,8 +45,8 @@ export interface Project {
   feedback?: { quote: string; name: string; role: string };
 }
 
-type Input = Omit<Project, "cover" | "mobile" | "gallery" | "results" | "services" | "stack" | "feedback"> &
-  Partial<Pick<Project, "results" | "services" | "stack" | "feedback">>;
+type Input = Omit<Project, "cover" | "mobile" | "gallery" | "results" | "services" | "stack" | "feedback" | "screenshots"> &
+  Partial<Pick<Project, "results" | "services" | "stack" | "feedback" | "screenshots">>;
 
 const stacks: Record<ProjectType, string[]> = {
   saas: ["Next.js", "TypeScript", "Node.js", "Tailwind", "GSAP"],
@@ -59,6 +63,7 @@ const serviceMap: Record<ProjectType, string[]> = {
 
 const make = (p: Input): Project => ({
   results: [],
+  screenshots: true,
   services: serviceMap[p.type],
   stack: stacks[p.type],
   ...p,
@@ -92,6 +97,7 @@ export const projects: Project[] = [
     ],
     tags: ["SaaS", "CRM", "AI", "WhatsApp"],
     headline: "Multi-tenant CRM for travel agencies",
+    role: "Founder and lead developer",
     featured: true,
   }),
   make({
@@ -110,8 +116,8 @@ export const projects: Project[] = [
     solution:
       "A structured, fast platform that presents AI, mobile apps, web, AR/VR and cybersecurity clearly, with strong navigation and conversion paths.",
     highlights: [
-      "Serves 500+ clients in 70+ countries (client-reported)",
-      "AI, mobile apps, web, AR/VR and cybersecurity services",
+      "Clear structure for AI, mobile apps, web, AR/VR and cybersecurity services",
+      "Navigation and conversion paths for enterprise buyers",
     ],
     results: [
       { value: "500+", label: "clients served by MershilTech", kind: "client" },
@@ -138,8 +144,8 @@ export const projects: Project[] = [
     solution:
       "Five clearly branded collections, a 94+ product catalogue, a CAD library and a finish explorer that makes comparing surfaces effortless.",
     highlights: [
-      "5 collections: Crest Stone, FCC Boards, Formiq, Dolomitic and more",
-      "94+ products",
+      "Five branded collections: Crest Stone, FCC Boards, Formiq, Dolomitic and more",
+      "Product catalogue for the full range",
       "CAD library for specifiers",
       "Interactive finish explorer",
     ],
@@ -257,6 +263,7 @@ export const projects: Project[] = [
     tags: ["Education", "Mobile-first"],
     headline: "Mobile-first education website",
     featured: false,
+    screenshots: false,
   }),
   make({
     slug: "kedar-shakti",
@@ -275,6 +282,7 @@ export const projects: Project[] = [
     tags: ["Shopify", "Spiritual", "Bulk orders"],
     headline: "Shopify store with corporate bulk ordering",
     featured: false,
+    screenshots: false,
   }),
   make({
     slug: "go-everywhere-trips",
@@ -307,7 +315,8 @@ export const projects: Project[] = [
     summary: "A corporate website for an IT infrastructure company with 500+ engineers.",
     challenge: "Communicate scale and reliability to enterprise buyers.",
     solution: "A structured corporate site that leads with capability and credibility.",
-    highlights: ["Company with 500+ engineers"],
+    highlights: ["Capability-led corporate structure"],
+    results: [{ value: "500+", label: "engineers at Quick Solutions", kind: "client" }],
     tags: ["IT", "Corporate"],
     headline: "Corporate site for a 500+ engineer company",
     featured: false,
@@ -329,6 +338,7 @@ export const projects: Project[] = [
     tags: ["Portfolio", "Art"],
     headline: "A sculptor's portfolio",
     featured: false,
+    screenshots: false,
   }),
   make({
     slug: "glowrithm-media",
@@ -360,7 +370,7 @@ export const projects: Project[] = [
     summary: "A focused landing page for a local transport service.",
     challenge: "Turn local search traffic into bookings.",
     solution: "A fast, single-purpose landing page with a clear call to action.",
-    highlights: ["50+ cities", "10K+ monthly visits"],
+    highlights: ["Single-purpose page with one clear call to action"],
     results: [
       { value: "50+", label: "cities JaldiRide serves", kind: "client" },
       { value: "10K+", label: "monthly visits", kind: "client" },
@@ -369,6 +379,7 @@ export const projects: Project[] = [
     headline: "50+ cities, 10K+ monthly visits",
     headlineKind: "client",
     featured: false,
+    screenshots: false,
   }),
   make({
     slug: "landing-page-collection",
@@ -386,6 +397,7 @@ export const projects: Project[] = [
     tags: ["Landing pages"],
     headline: "Five focused landing pages",
     featured: false,
+    screenshots: false,
   }),
 ];
 

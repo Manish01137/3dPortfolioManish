@@ -59,4 +59,5 @@ export const approvedTestimonials = testimonials.filter((t) => t.approved);
 /** The home section needs at least two real quotes; otherwise it is not rendered at all. */
 export const showTestimonialsSection = approvedTestimonials.length >= 2;
 export const testimonialFor = (slug: string) => approvedTestimonials.find((t) => t.project === slug);
+export const byline = (t: Testimonial) => [t.role, t.company].filter(Boolean).join(", ");
 export const initialsOf = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");

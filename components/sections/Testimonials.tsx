@@ -1,25 +1,12 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SplitHeading } from "../ui/SplitHeading";
-import { approvedTestimonials, initialsOf, type Testimonial } from "@/content/testimonials";
+import { approvedTestimonials, byline, type Testimonial } from "@/content/testimonials";
+import { TestimonialAvatar } from "../ui/TestimonialAvatar";
 import { getProject } from "@/content/projects";
-
-/** Avatar image when provided, otherwise initials on the accent colour. */
-export function TestimonialAvatar({ t, size = 48 }: { t: Testimonial; size?: number }) {
-  return t.avatar ? (
-    <Image src={t.avatar} alt="" aria-hidden width={size} height={size} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />
-  ) : (
-    <span aria-hidden className="mono grid shrink-0 place-items-center rounded-full bg-accent text-[var(--accent-fg)]" style={{ width: size, height: size, fontSize: size * 0.3 }}>
-      {initialsOf(t.name)}
-    </span>
-  );
-}
-
-export const byline = (t: Testimonial) => [t.role, t.company].filter(Boolean).join(", ");
 
 function Card({ t }: { t: Testimonial }) {
   const p = getProject(t.project);
