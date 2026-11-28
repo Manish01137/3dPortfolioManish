@@ -135,7 +135,7 @@ export function Footer() {
         </p>
       </div>
       <div className="container-x flex flex-wrap items-center justify-between gap-4 py-6">
-        <p className="mono text-muted">© 2026 Manish Beniwal. All rights reserved.</p>
+        <p className="mono text-muted" suppressHydrationWarning>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
         <p className="mono text-muted">Designed &amp; built by Manish Beniwal</p>
       </div>
     </footer>

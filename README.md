@@ -19,7 +19,7 @@ Requires Node 20+. TypeScript is pinned to 5.x (Next 15's config loader does not
 | Variable | Purpose |
 |---|---|
 | `RESEND_API_KEY` | Sends contact-form emails via [Resend](https://resend.com). **Without it** the API returns 501 and the form opens a pre-filled `mailto:` instead. |
-| `CONTACT_TO` | Inbox that receives enquiries (default `manish@shape360ai.com`). |
+| `CONTACT_TO` | Inbox that receives enquiries (defaults to the email in `content/site.ts`). |
 | `CONTACT_FROM` | Verified Resend sender, e.g. `Manish Beniwal <hello@yourdomain.com>`. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL used for metadata, sitemap and JSON-LD. |
 

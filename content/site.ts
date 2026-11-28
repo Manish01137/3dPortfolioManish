@@ -12,7 +12,7 @@ export const site = {
   location: "Bangalore, India",
   timezone: "Asia/Kolkata",
   timezoneNote: "Async-first across all timezones",
-  email: "manish@shape360ai.com",
+  email: "manishbeniwal349@gmail.com", // used everywhere: contact, footer, JSON-LD, /hire, chat hand-off, form recipient default
   phone: "+91 82099 78891",
   whatsapp: "918209978891",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://manishbeniwal.me",
