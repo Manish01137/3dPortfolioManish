@@ -19,7 +19,7 @@ export const testimonials: Testimonial[] = [
     project: "joinetra",
     quote:
       "We needed a CRM that actually fit how a travel agency works, not a generic tool. Manish understood our workflow quickly, built it step by step with us, and was always reachable when something needed changing.",
-    approved: false,
+    approved: true,
   },
   {
     name: "Ameet",
@@ -27,7 +27,7 @@ export const testimonials: Testimonial[] = [
     project: "zevolution",
     quote:
       "Our catalogue and CAD library had a lot of products and files to organise. Manish structured it cleanly, kept us updated throughout, and delivered a site our B2B clients find easy to use.",
-    approved: false,
+    approved: true,
   },
   {
     name: "Devang",
@@ -35,7 +35,7 @@ export const testimonials: Testimonial[] = [
     project: "mershiltech",
     quote:
       "Manish brought both design sense and solid engineering. He took our brief, came back with good ideas of his own, and delivered a site that represents us properly to clients worldwide.",
-    approved: false,
+    approved: true,
   },
   {
     name: "Aniket",
@@ -43,7 +43,7 @@ export const testimonials: Testimonial[] = [
     project: "indicolas",
     quote:
       "I've worked with Manish for about a year now across multiple projects. He's reliable, fast, and genuinely cares about getting the details right. The video-first storefront came out exactly how we imagined it.",
-    approved: false,
+    approved: true,
   },
   {
     name: "Arman",
@@ -51,7 +51,7 @@ export const testimonials: Testimonial[] = [
     project: "staylia-dxb",
     quote:
       "Manish built a clean, premium site for our Dubai property business. Communication was easy even across time zones, and he handled everything from design to launch.",
-    approved: false,
+    approved: true,
   },
 ];
 
