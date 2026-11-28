@@ -43,8 +43,8 @@ export function Header() {
     >
       <div className="container-x flex h-20 items-center justify-between">
         <Link href="/" aria-label="Manish Beniwal — home" onClick={() => setOpen(false)} data-cursor="HOME"><Brand /></Link>
-        <p className="mono hidden text-muted lg:block" aria-label="Local time in Bangalore">
-          Bangalore — {time || "--:--"} IST
+        <p className={`mono hidden text-muted transition-opacity duration-300 lg:block ${time ? "opacity-100" : "opacity-0"}`} aria-hidden={!time}>
+          Bangalore — <span className="tabular-nums">{time || "00:00 AM"}</span> IST
         </p>
         <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />

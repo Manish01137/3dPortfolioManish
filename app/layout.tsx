@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${mono.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("s360-pre"))document.documentElement.dataset.pre="seen"}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("mb-pre"))document.documentElement.dataset.pre="seen"}catch(e){}` }} />
         <noscript><style>{`.js-split,.split-ready{visibility:visible!important}`}</style></noscript>
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <MenuProvider>

@@ -118,6 +118,16 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* Split text: hidden until JS has split it (noscript restores) */
 .js-split { visibility: hidden; }
 html[data-pre="seen"] .split-ready { visibility: hidden; }
+/* Hero name entrance. Pure CSS so the heading is painted from the first frame (good LCP) instead of after JS.
+   First visit: starts as the ~1s preloader wipes away. Returning visit (no preloader): starts at once. */
+@keyframes hero-char-in { from { opacity: 0; transform: translateY(60%) rotateX(-90deg); } to { opacity: 1; transform: none; } }
+.hero-char-in { transform-origin: 50% 100% -20px; animation: hero-char-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--hero-delay, 0.8s) + var(--i) * 35ms); }
+html[data-pre="seen"] .hero-char-in { --hero-delay: 0.1s; }
+@media (prefers-reduced-motion: reduce) { .hero-char-in { animation: none; } }
+
+/* Returning visitors and reduced-motion users never see the preloader, not even before hydration. */
+html[data-pre="seen"] .preloader { display: none; }
+@media (prefers-reduced-motion: reduce) { .preloader { display: none; } }
 
 /* Film grain */
 .grain {

@@ -58,7 +58,7 @@ export function ServicesStack({ n }: { n?: string }) {
                       <p className="mono mt-4 text-[var(--accent)]">{s.from}</p>
                     </div>
                   </div>
-                  <p className="mono text-white/50">{i === services.length - 1 ? site.paymentsNote : "Scroll ↓"}</p>
+                  <p className="mono text-white/75">{i === services.length - 1 ? site.paymentsNote : "Scroll ↓"}</p>
                 </div>
               </div>
             </article>

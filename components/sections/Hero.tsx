@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP, isFinePointer, prefersReducedMotion, fontsReady } from "@/lib/gsap";
 import { whenReady } from "@/lib/ready";
 import { Button } from "../ui/Button";
@@ -23,6 +23,9 @@ const spots = [
   [-30, -20], [31, -22], [-34, 22], [30, 24], [-10, -34], [12, 33],
   [-42, 0], [41, 2], [-20, 34], [22, -36], [-5, 36], [6, -32],
 ];
+
+// The name, pre-split into letters on the server (stagger index runs across both lines).
+const NAME = ["Manish", "Beniwal"].reduce<{ text: string; start: number }[]>((acc, text) => [...acc, { text, start: acc.reduce((n, w) => n + w.text.length, 0) }], []);
 
 // Cards dropped below 768px: the far-left/right ones sit mostly off a phone screen anyway.
 const MOBILE_SKIP = new Set([6, 7, 10, 11]);
@@ -64,10 +67,7 @@ export function Hero() {
     };
     render();
 
-    if (reduce) {
-      section.querySelector<HTMLElement>(".hero-name")!.style.visibility = "visible";
-      return;
-    }
+    if (reduce) return;
 
     // desktop: idle float + render loop while the hero is on screen (lite devices render on demand instead)
     const tick = (time: number) => { state.t = time; render(); };
@@ -87,25 +87,25 @@ export function Hero() {
       section.addEventListener("pointermove", move);
     }
 
-    let split: SplitText | undefined, outro: SplitText | undefined;
+    // The name's letters are split on the server. Each letter is two spans: the inner one rises in via CSS
+    // (globals.css → .hero-char-in) so the heading paints with the first frame instead of waiting for JS;
+    // GSAP only ever moves the outer one (scroll exit), so the two never read each other's transforms.
+    const chars = gsap.utils.toArray<HTMLElement>(".hero-char", section);
+
+    let outro: SplitText | undefined;
     let off = () => {};
     let cancelled = false;
     // Everything created after the await must join the GSAP context (contextSafe),
     // otherwise the scroll pin is never reverted and React crashes on navigation.
     fontsReady().then(contextSafe!(() => {
       if (cancelled) return;
-      const h1 = section.querySelector<HTMLElement>(".hero-name")!;
-      split = SplitText.create(h1, { type: "chars", charsClass: "inline-block" });
       outro = SplitText.create(section.querySelector(".hero-outro p")!, { type: "words", wordsClass: "inline-block", aria: "none" });
-      gsap.set(split.chars, { opacity: 0, yPercent: 60, rotationX: -90, transformOrigin: "50% 100% -20px" });
-      h1.style.visibility = "visible";
       gsap.set(outro.words, { opacity: 0, y: 30, rotationX: -60 });
       section.querySelector<HTMLElement>(".hero-outro")!.style.opacity = "1";
 
       // entrance (after the preloader)
       off = whenReady(contextSafe!(() => {
         gsap.to(state, { intro: 0, duration: 2.2, ease: "expo.out", onUpdate: onDemand });
-        gsap.to(split!.chars, { opacity: 1, yPercent: 0, rotationX: 0, duration: 1.2, stagger: 0.035, ease: "expo.out", delay: 0.15 });
         gsap.fromTo(".hero-fade", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08, delay: 0.5, ease: "power3.out", overwrite: "auto" });
         // translate-only (never opacity 0) so the paragraph can register as LCP immediately
         gsap.fromTo(".hero-bottom", { y: 40 }, { y: 0, duration: 1.2, delay: 0.55, ease: "power3.out" });
@@ -113,7 +113,7 @@ export function Hero() {
 
       // pinned fly-through: name breaks apart, cards rush past, tagline assembles
       // fromTo + immediateRender:false so this scrubbed exit never fights the entrance tween
-      const exitChars = split.chars;
+      const exitChars = chars;
       const tl = gsap.timeline({
         scrollTrigger: { trigger: section, start: "top top", end: "+=220%", pin: true, scrub: 1, refreshPriority: 1, onUpdate: (s) => { state.p = s.progress; onDemand?.(); } },
       });
@@ -130,7 +130,6 @@ export function Hero() {
       gsap.ticker.remove(tick);
       window.removeEventListener("resize", render);
       if (move) section.removeEventListener("pointermove", move);
-      split?.revert();
       outro?.revert();
     };
   }, { scope: root });
@@ -144,7 +143,7 @@ export function Hero() {
         <div ref={world} className="preserve-3d absolute inset-0">
           {shots.map((s, i) => (
             <div key={i} className={`h3d-card absolute left-1/2 top-1/2 overflow-hidden bg-elev ring-1 ring-line md:ring-0 md:shadow-[0_40px_80px_-30px_rgba(0,0,0,.45)] ${MOBILE_SKIP.has(i) ? "max-md:hidden" : ""} ${s.portrait ? "aspect-[390/844] w-[22vw] sm:w-[12vw] lg:w-[9vw]" : "aspect-[16/10] w-[46vw] sm:w-[30vw] lg:w-[22vw]"} max-w-[400px]`}>
-              <Image src={s.src} alt="" fill sizes="(max-width:768px) 46vw, 22vw" quality={60} className="object-cover object-top" priority={i < 4} />
+              <Image src={s.src} alt="" fill sizes="(max-width:768px) 46vw, 22vw" quality={60} className="object-cover object-top" priority={i < 2} />
             </div>
           ))}
         </div>
@@ -165,8 +164,16 @@ export function Hero() {
         </div>
 
         <div className="relative grid place-items-center text-center">
-          <h1 className="hero-name split-ready h-hero persp-1000 !text-[clamp(3.6rem,15vw,15rem)] !leading-[0.86]">
-            Manish<br />Beniwal
+          <h1 className="hero-name h-hero persp-1000 !text-[clamp(3.6rem,15vw,15rem)] !leading-[0.86]">
+            <span className="sr-only">{site.name}</span>
+            <span aria-hidden>
+              {NAME.map((word, w) => (
+                <Fragment key={word.text}>
+                  {w > 0 && <br />}
+                  {[...word.text].map((c, k) => <span key={k} className="hero-char preserve-3d inline-block"><span className="hero-char-in inline-block" style={{ ["--i" as string]: word.start + k }}>{c}</span></span>)}
+                </Fragment>
+              ))}
+            </span>
           </h1>
           <div className="hero-outro persp-1000 absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0">
             <p className="mx-auto max-w-5xl font-display text-[clamp(2.2rem,6vw,5.75rem)] font-medium leading-[1] tracking-[-0.045em]">
