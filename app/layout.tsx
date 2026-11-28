@@ -11,7 +11,6 @@ import { Preloader } from "@/components/layout/Preloader";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Cursor } from "@/components/ui/Cursor";
-import { ChatWidget } from "@/components/layout/ChatWidget";
 import { Analytics } from "@/components/layout/Analytics";
 import { site } from "@/content/site";
 
@@ -51,8 +50,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main id="main">{children}</main>
             <Footer />
             <div className="grain" aria-hidden />
-            {/* The assistant only exists when the server has an API key; the key itself never reaches the browser. */}
-            {process.env.ANTHROPIC_API_KEY && <ChatWidget />}
             {site.analytics.enabled && site.analytics.umamiWebsiteId && <Analytics websiteId={site.analytics.umamiWebsiteId} src={site.analytics.umamiSrc} />}
           </MenuProvider>
         </ThemeProvider>

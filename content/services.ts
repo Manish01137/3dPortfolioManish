@@ -61,7 +61,7 @@ export const services: Service[] = [
   },
 ];
 
-// Shown on the home page and /services (with FAQPage JSON-LD) and used by the chat assistant.
+// Shown on the home page and /services (with FAQPage JSON-LD).
 export const faqs = [
   {
     q: "How long does a website take?",

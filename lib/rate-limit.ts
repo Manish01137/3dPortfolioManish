@@ -1,7 +1,7 @@
 /**
  * Basic fixed-window rate limiter, per key (IP). In-memory: each serverless instance keeps its own
  * counts, so it stops casual abuse rather than a determined attacker. Swap for a shared store
- * (e.g. Upstash Redis) if the chat ever gets real traffic.
+ * (e.g. Upstash Redis) if the contact form ever gets abused.
  */
 type Hit = { count: number; reset: number };
 const buckets = new Map<string, Map<string, Hit>>();
