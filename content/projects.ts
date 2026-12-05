@@ -257,7 +257,7 @@ export const projects: Project[] = [
     disciplines: ["development"],
     country: "India",
     year: 2025,
-    url: "https://kvsacademy.org",
+    // url: "https://kvsacademy.org", // hidden: domain offline (Dec 2026). Uncomment when the site is back.
     summary: "A mobile-first education website that loads in under two seconds.",
     challenge: "Most parents and students browse on phones, often on slow connections.",
     solution: "A lightweight mobile-first build with clear programmes and an easy enquiry flow.",
@@ -276,7 +276,7 @@ export const projects: Project[] = [
     disciplines: ["development", "ecommerce"],
     country: "India",
     year: 2025,
-    url: "https://kedarshakti.com",
+    // url: "https://kedarshakti.com", // hidden: store unavailable (Dec 2026). Uncomment when the site is back.
     summary: "A Shopify store for spiritual products with corporate bulk ordering built in.",
     challenge: "Serve both individual devotees and corporate buyers from a single store.",
     solution: "A calm, trust-led storefront with a dedicated corporate bulk ordering flow.",
