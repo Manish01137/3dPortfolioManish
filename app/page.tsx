@@ -11,6 +11,7 @@ import { CTA } from "@/components/sections/CTA";
 import { Contact } from "@/components/sections/Contact";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
+import { Timeline } from "@/components/sections/Timeline";
 import { showTestimonialsSection } from "@/content/testimonials";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
@@ -45,6 +46,7 @@ export default function Home() {
       <SelectedWork n={n()} />
       {/* hidden entirely until at least 2 testimonials are approved in content/testimonials.ts */}
       {showTestimonialsSection && <Testimonials n={n()} />}
+      <Timeline n={n()} />
       <ScaleReveal />
       <ServicesStack n={n()} />
       <Process n={n()} />

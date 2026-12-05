@@ -21,6 +21,8 @@ export interface Project {
   disciplines: Discipline[];
   country: string;
   year: number;
+  /** Optional launch month (1–12). Places the project precisely on the home-page timeline; year-only is fine. */
+  month?: number;
   url?: string;
   summary: string;
   challenge: string;

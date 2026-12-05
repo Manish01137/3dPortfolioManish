@@ -12,6 +12,7 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Cursor } from "@/components/ui/Cursor";
 import { Analytics } from "@/components/layout/Analytics";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { site } from "@/content/site";
 
 // Manrope for display + body, JetBrains Mono for labels and the giant wordmarks.
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main id="main">{children}</main>
             <Footer />
             <div className="grain" aria-hidden />
+            <WhatsAppButton />
             {site.analytics.enabled && site.analytics.umamiWebsiteId && <Analytics websiteId={site.analytics.umamiWebsiteId} src={site.analytics.umamiSrc} />}
           </MenuProvider>
         </ThemeProvider>
