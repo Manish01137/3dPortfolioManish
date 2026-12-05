@@ -1,4 +1,5 @@
-export function CircularBadge({ text = "• MANISH BENIWAL • SINCE 2024 ", size = 120 }: { text?: string; size?: number }) {
+import { site } from "@/content/site";
+export function CircularBadge({ text = `• MANISH BENIWAL • SINCE ${site.since} `, size = 120 }: { text?: string; size?: number }) {
   const t = (text + " ").repeat(1);
   return (
     <div className="relative" style={{ width: size, height: size }} aria-hidden>

@@ -3,7 +3,7 @@ import { site } from "./site";
 export const experience = [
   {
     n: "01",
-    range: "2024 — Present",
+    range: `${site.since} — Present`,
     title: "Founder & Lead Developer",
     org: "Independent studio, Bangalore",
     href: "",

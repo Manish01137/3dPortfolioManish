@@ -13,7 +13,7 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
     <Link href={`/work/${p.slug}`} data-cursor="VIEW" className="block">
       <Tilt>
         <div className={`relative overflow-hidden bg-elev ${aspect}`}>
-          <Image src={p.cover} alt={`Screenshot of the ${p.title} website on desktop`} fill sizes={sizes} className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
+          <Image src={p.cover} alt={p.screenshots ? `Screenshot of the ${p.title} website on desktop` : `Cover artwork for ${p.title}`} fill sizes={sizes} className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </div>
         {/* floating phone */}

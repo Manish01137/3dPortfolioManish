@@ -18,7 +18,7 @@ export const site = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://manishbeniwal.me",
   university: { name: "Alliance University", url: "https://www.alliance.edu.in" },
   availability: "Available for new projects — Q1 2027",
-  since: 2024,
+  since: 2025, // first client launch year: drives the stats tile, hero badge, journey, About copy
   // Leave empty until public/Manish-Beniwal-CV.pdf is your real CV: every "Download CV" button is hidden while this is "".
   cvUrl: "",
   // Cal.com (or any booking) link, set in the host's env as NEXT_PUBLIC_CAL_LINK. "Book a call" buttons hide while empty.

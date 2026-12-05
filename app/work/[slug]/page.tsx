@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      <div className="mb-[clamp(2rem,5vw,4rem)]"><ParallaxCover src={p.cover} alt={`Screenshot of the ${p.title} homepage on desktop`} /></div>
+      <div className="mb-[clamp(2rem,5vw,4rem)]"><ParallaxCover src={p.cover} alt={p.screenshots ? `Screenshot of the ${p.title} homepage on desktop` : `Cover artwork for ${p.title}`} /></div>
 
       {/* 2 — the problem */}
       {p.challenge && (

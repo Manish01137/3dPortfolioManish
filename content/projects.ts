@@ -35,7 +35,7 @@ export interface Project {
   stack: string[];
   /** Your part in it, e.g. "Design + full-stack development" or "Frontend lead, team of 3". Hidden when empty. */
   role?: string;
-  /** false while cover/mobile are generated title cards rather than real screenshots: hides the gallery. */
+  /** false while cover/mobile are designed cover artwork rather than real screenshots: hides the gallery. */
   screenshots: boolean;
   headline: string;
   /** Set when the headline is a number, so cards can label it "Result" or "Client". */
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     type: "saas",
     disciplines: ["development", "ai"],
     country: "India",
-    year: 2025,
+    year: 2026,
     url: "https://joinetra.com",
     summary: "A multi-tenant CRM that runs a travel agency's day from first enquiry to tax invoice.",
     challenge:
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "Australia",
-    year: 2025,
+    year: 2026,
     url: "https://mershiltech.com",
     summary: "A credible, enterprise-grade home for an AI and engineering agency serving clients worldwide.",
     challenge:
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "India",
-    year: 2025,
+    year: 2026,
     url: "https://zevolution.in",
     summary: "A catalogue-first B2B site for architectural surfaces, built for specifiers and designers.",
     challenge:
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     type: "ecommerce",
     disciplines: ["development", "ecommerce"],
     country: "USA",
-    year: 2025,
+    year: 2026,
     url: "https://indicolas.com",
     summary: "A video-first storefront for a craft soda brand inspired by India's Goli Soda.",
     challenge:
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     type: "ecommerce",
     disciplines: ["development", "ecommerce"],
     country: "India",
-    year: 2025,
+    year: 2026,
     url: "https://velourajewels.in",
     summary: "A refined online store for BIS-hallmarked sterling silver and lab-grown gemstone jewellery.",
     challenge:
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "UAE",
-    year: 2025,
+    year: 2026,
     url: "https://stayliadxb.com",
     summary: "A property-owner-focused website for a Dubai short-term rental management company.",
     challenge:
@@ -238,7 +238,7 @@ export const projects: Project[] = [
     type: "saas",
     disciplines: ["development"],
     country: "India",
-    year: 2025,
+    year: 2026,
     url: "https://zeqon.co",
     summary: "A motion-rich marketing site that turned attention into pipeline.",
     challenge: "Stand out in a crowded SaaS category and convert more visitors into qualified leads.",
@@ -256,7 +256,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "India",
-    year: 2024,
+    year: 2025,
     url: "https://kvsacademy.org",
     summary: "A mobile-first education website that loads in under two seconds.",
     challenge: "Most parents and students browse on phones, often on slow connections.",
@@ -275,7 +275,7 @@ export const projects: Project[] = [
     type: "ecommerce",
     disciplines: ["development", "ecommerce"],
     country: "India",
-    year: 2024,
+    year: 2025,
     url: "https://kedarshakti.com",
     summary: "A Shopify store for spiritual products with corporate bulk ordering built in.",
     challenge: "Serve both individual devotees and corporate buyers from a single store.",
@@ -294,7 +294,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "India",
-    year: 2024,
+    year: 2025,
     url: "https://goeverywheretrips.com",
     summary: "A travel website for treks, group tours and yatras from Dehradun.",
     challenge: "Present many trips and departures clearly while encouraging enquiries.",
@@ -312,7 +312,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "India",
-    year: 2024,
+    year: 2025,
     url: "https://quick-solutions.in",
     summary: "A corporate website for an IT infrastructure company with 500+ engineers.",
     challenge: "Communicate scale and reliability to enterprise buyers.",
@@ -331,7 +331,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "India",
-    year: 2024,
+    year: 2025,
     url: "https://shantasamanta.com",
     summary: "A quiet, image-first portfolio for a sculptor.",
     challenge: "Let the work speak, with nothing in the way.",
@@ -350,7 +350,7 @@ export const projects: Project[] = [
     type: "business",
     disciplines: ["development"],
     country: "India",
-    year: 2024,
+    year: 2025,
     url: "https://glowrithmmedia.com",
     summary: "A bright, modern website for a social media agency.",
     challenge: "Show creative range and convert enquiries.",
@@ -368,7 +368,7 @@ export const projects: Project[] = [
     type: "landing",
     disciplines: ["development"],
     country: "India",
-    year: 2025,
+    year: 2026,
     summary: "A focused landing page for a local transport service.",
     challenge: "Turn local search traffic into bookings.",
     solution: "A fast, single-purpose landing page with a clear call to action.",
@@ -391,7 +391,7 @@ export const projects: Project[] = [
     type: "landing",
     disciplines: ["development"],
     country: "India",
-    year: 2025,
+    year: 2026,
     summary: "Conversion-focused landing pages for MindMint Media, SkillOwl, FolkLane, Pawan Hardu and Krishi Global Industries.",
     challenge: "Each brand needed a single, sharp page that explains the offer and drives action.",
     solution: "Fast, focused pages with clear messaging and one primary call to action.",
