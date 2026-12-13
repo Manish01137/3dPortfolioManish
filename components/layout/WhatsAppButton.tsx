@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { getProject } from "@/content/projects";
 
 /** The pre-filled first message, tailored to the page the visitor is on. */
-function messageFor(path: string) {
+export function messageFor(path: string) {
   const slug = path.startsWith("/work/") ? path.split("/")[2] : "";
   const p = slug ? getProject(slug) : undefined;
   if (p) return `Hi Manish, I saw your ${p.title} project on your portfolio and I'd like something similar.`;
@@ -40,7 +40,7 @@ export function WhatsAppButton() {
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       data-cursor="CHAT"
-      className={`group fixed bottom-5 right-5 z-[80] flex h-14 items-center gap-0 overflow-hidden rounded-full bg-[#25D366] pl-4 pr-4 text-[#0b2e17] shadow-[0_12px_30px_-10px_rgba(0,0,0,.45)] transition-[opacity,transform,gap,padding] duration-300 hover:gap-2 hover:pr-5 focus-visible:gap-2 focus-visible:pr-5 motion-reduce:transition-none sm:bottom-6 sm:right-6 ${visible ? "" : "pointer-events-none translate-y-4 opacity-0"}`}
+      className={`group fixed bottom-5 right-5 z-[80] hidden h-14 md:flex items-center gap-0 overflow-hidden rounded-full bg-[#25D366] pl-4 pr-4 text-[#0b2e17] shadow-[0_12px_30px_-10px_rgba(0,0,0,.45)] transition-[opacity,transform,gap,padding] duration-300 hover:gap-2 hover:pr-5 focus-visible:gap-2 focus-visible:pr-5 motion-reduce:transition-none sm:bottom-6 sm:right-6 ${visible ? "" : "pointer-events-none translate-y-4 opacity-0"}`}
     >
       {/* WhatsApp glyph */}
       <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden className="shrink-0" fill="currentColor">

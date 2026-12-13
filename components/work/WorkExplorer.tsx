@@ -71,7 +71,7 @@ export function WorkExplorer() {
             <li key={p.slug} className="work-item border-b border-line" onMouseEnter={() => setHover(p.slug)} onMouseLeave={() => setHover(null)}>
               <Link href={`/work/${p.slug}`} data-cursor="OPEN" className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 md:grid-cols-[3rem_1.4fr_1fr_6rem]">
                 <span className="mono text-muted">{pad(i + 1)}</span>
-                <span className="font-display text-[clamp(1.6rem,3.6vw,3.2rem)] font-medium leading-none tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-4 group-hover:text-accent">{p.title}</span>
+                <span className="font-display text-[clamp(1.6rem,3.6vw,3.2rem)] font-medium leading-none tracking-[-0.04em] transition-transform duration-500 group-hover:translate-x-4 group-hover:text-sig-ink">{p.title}</span>
                 <span className="hidden text-muted md:block">{p.category}</span>
                 <span className="mono text-right text-muted">{p.year}</span>
               </Link>

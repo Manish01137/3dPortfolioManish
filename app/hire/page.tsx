@@ -53,8 +53,8 @@ export default function HirePage() {
                 {p.tags && p.tags.length > 0 && <ul className="flex flex-wrap gap-2 md:justify-end" aria-label={`${p.title} tags`}>{p.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}</ul>}
                 {(p.github || p.demo) && (
                   <p className="mono flex gap-6">
-                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-accent">Code ↗<span className="sr-only"> for {p.title}</span></a>}
-                    {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-accent">Demo ↗<span className="sr-only"> of {p.title}</span></a>}
+                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-sig-ink">Code ↗<span className="sr-only"> for {p.title}</span></a>}
+                    {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-sig-ink">Demo ↗<span className="sr-only"> of {p.title}</span></a>}
                   </p>
                 )}
               </div>
@@ -93,7 +93,7 @@ export default function HirePage() {
         <Eyebrow n="04">Real-world experience</Eyebrow>
         <h2 id="client-title" className="t-h2 mt-6 max-w-4xl">{site.projectsShipped} projects shipped for real clients since {site.since}.</h2>
         <p className="mt-6 max-w-2xl text-lg text-muted">Websites, Shopify stores and a multi-tenant SaaS, each taken from brief to launch. Every case study lists the problem, what I built and the stack.</p>
-        <div className="mt-10"><Link href="/work" className="mono inline-flex min-h-11 items-center gap-2 hover:text-accent">See the case studies →</Link></div>
+        <div className="mt-10"><Link href="/work" className="mono inline-flex min-h-11 items-center gap-2 hover:text-sig-ink">See the case studies →</Link></div>
       </section>
     </>
   );

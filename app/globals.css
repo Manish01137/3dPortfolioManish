@@ -11,6 +11,10 @@
   --line: rgba(15, 15, 15, 0.12);
   --accent: #002bba;
   --accent-fg: #ffffff;
+  /* Signature marigold: fill for primary buttons/dot/cursor; -ink is the AA-safe text shade (4.96:1 on --bg) */
+  --sig: #e8a317;
+  --sig-ink: #8a5a00;
+  --sig-fg: #121212;
   --pad: clamp(1.25rem, 4vw, 4rem);
   --section: clamp(6rem, 14vw, 12rem);
   color-scheme: light;
@@ -23,6 +27,9 @@
   --line: rgba(255, 255, 255, 0.12);
   --accent: #819ffe;
   --accent-fg: #0f0f0f;
+  --sig: #e8a317;
+  --sig-ink: #e8a317; /* 8.8:1 on the dark background */
+  --sig-fg: #121212;
   color-scheme: dark;
 }
 /* Always-dark band inside either theme */
@@ -35,6 +42,9 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-sig: var(--sig);
+  --color-sig-ink: var(--sig-ink);
+  --color-sig-fg: var(--sig-fg);
   --font-display: var(--f-display), system-ui, sans-serif;
   --font-sans: var(--f-display), system-ui, sans-serif;
   --font-mono: var(--f-mono), ui-monospace, monospace;
@@ -166,7 +176,7 @@ html[data-pre="seen"] .preloader { display: none; }
 /* Ring is a scaled pseudo-element (compositor-only) rather than an animated box-shadow, which repainted every frame. */
 @keyframes pulse-ring { from { transform: scale(1); opacity: 0.6; } to { transform: scale(3.5); opacity: 0; } }
 .pulse-dot { position: relative; }
-.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); animation: pulse-ring 1.6s ease-out infinite; }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--sig); animation: pulse-ring 1.6s ease-out infinite; }
 
 /* Touch screens: drop the full-screen grain layer (barely visible at phone size, costs a composite every frame). */
 @media (hover: none) { .grain { display: none; } }

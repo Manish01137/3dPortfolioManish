@@ -25,8 +25,8 @@ function Card({ t }: { t: Testimonial }) {
           </div>
         </div>
         <div className="mono flex flex-wrap gap-x-6">
-          {p && <Link href={`/work/${p.slug}`} className="inline-flex min-h-11 items-center hover:text-accent sm:min-h-0">{p.title} case study →</Link>}
-          {t.linkedin && <a href={t.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-muted hover:text-accent sm:min-h-0">LinkedIn ↗<span className="sr-only"> ({t.name}, opens in a new tab)</span></a>}
+          {p && <Link href={`/work/${p.slug}`} className="inline-flex min-h-11 items-center hover:text-sig-ink sm:min-h-0">{p.title} case study →</Link>}
+          {t.linkedin && <a href={t.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-muted hover:text-sig-ink sm:min-h-0">LinkedIn ↗<span className="sr-only"> ({t.name}, opens in a new tab)</span></a>}
         </div>
       </figcaption>
     </figure>

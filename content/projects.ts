@@ -35,6 +35,9 @@ export interface Project {
   stack: string[];
   /** Your part in it, e.g. "Design + full-stack development" or "Frontend lead, team of 3". Hidden when empty. */
   role?: string;
+  /** Optional before/after screenshots (paths in /public). The case study shows a comparison slider only when both are set. */
+  beforeImage?: string;
+  afterImage?: string;
   /** false while cover/mobile are designed cover artwork rather than real screenshots: hides the gallery. */
   screenshots: boolean;
   headline: string;

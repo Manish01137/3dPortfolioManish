@@ -9,7 +9,7 @@ const Row = () => (
     <span className="text-accent" aria-hidden>/</span>
     {site.socials.map((s) => (
       <span key={s.label} className="flex items-center">
-        <a href={s.href} target="_blank" rel="noopener noreferrer" data-cursor="OPEN" className="mx-[0.25em] transition-colors hover:text-accent">{s.label}</a>
+        <a href={s.href} target="_blank" rel="noopener noreferrer" data-cursor="OPEN" className="mx-[0.25em] transition-colors hover:text-sig-ink">{s.label}</a>
         <span className="text-accent" aria-hidden>/</span>
       </span>
     ))}

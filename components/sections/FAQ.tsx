@@ -23,7 +23,7 @@ export function FAQ({ n }: { n?: string }) {
       <div className="border-t border-line lg:col-span-7 lg:col-start-6">
         {faqs.map((f) => (
           <details key={f.q} className="group border-b border-line">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-medium transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-medium transition-colors hover:text-sig-ink [&::-webkit-details-marker]:hidden">
               {f.q}
               <span aria-hidden className="mono shrink-0 text-2xl transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">+</span>
             </summary>

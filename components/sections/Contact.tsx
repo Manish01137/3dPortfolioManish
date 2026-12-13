@@ -67,10 +67,10 @@ export function Contact({ eyebrow = true, n, headingAs = "h2" }: { eyebrow?: boo
       <SplitHeading as={headingAs} className="t-h2 mt-6">Just say hello.</SplitHeading>
       <div className="mt-16 grid gap-16 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-4">
-          <div><p className="mono text-muted">Email</p><a className="text-xl hover:text-accent break-all" href={`mailto:${site.email}`}>{site.email}</a></div>
+          <div><p className="mono text-muted">Email</p><a className="text-xl hover:text-sig-ink break-all" href={`mailto:${site.email}`}>{site.email}</a></div>
           <div>
             <p className="mono text-muted">Phone / WhatsApp</p>
-            <a className="text-xl hover:text-accent" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a><br />
+            <a className="text-xl hover:text-sig-ink" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a><br />
             <a className="mono mt-2 inline-flex min-h-11 items-center text-accent" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
           </div>
           {site.calLink && (
@@ -92,7 +92,7 @@ export function Contact({ eyebrow = true, n, headingAs = "h2" }: { eyebrow?: boo
               </svg>
               <style>{`@keyframes draw{to{stroke-dashoffset:0}}`}</style>
               <p className="font-display text-3xl font-semibold tracking-tight">Done! Thanks — I&apos;ll get back within 24 hours.</p>
-              <button type="button" onClick={() => { reset(); startedAt.current = Date.now(); setState("idle"); }} className="mono inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent">Send another message</button>
+              <button type="button" onClick={() => { reset(); startedAt.current = Date.now(); setState("idle"); }} className="mono inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sig-ink">Send another message</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={state === "sending"} className="grid gap-8 sm:grid-cols-2">

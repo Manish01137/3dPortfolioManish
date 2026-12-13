@@ -98,7 +98,7 @@ export function Timeline({ n }: { n?: string }) {
                       </div>
                       <div className="lg:mt-4">
                         <p className="mono text-accent">{when(p)}</p>
-                        <h3 className="font-display mt-1 text-xl font-medium leading-tight tracking-[-0.03em] transition-colors group-hover:text-accent lg:text-2xl">{p.title}</h3>
+                        <h3 className="font-display mt-1 text-xl font-medium leading-tight tracking-[-0.03em] transition-colors group-hover:text-sig-ink lg:text-2xl">{p.title}</h3>
                         <p className="mt-1 text-sm text-muted">{p.category}</p>
                       </div>
                     </Link>

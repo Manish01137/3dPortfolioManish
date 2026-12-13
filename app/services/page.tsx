@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { services, packages, packagesNote } from "@/content/services";
 import { FAQ } from "@/components/sections/FAQ";
+import { PriceEstimator } from "@/components/sections/PriceEstimator";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -76,6 +77,7 @@ export default function ServicesPage() {
         </ul>
         <p className="mono mt-6 text-muted">{packagesNote}</p>
       </section>
+      <PriceEstimator />
       <Process />
       <FAQ />
       <CTA />

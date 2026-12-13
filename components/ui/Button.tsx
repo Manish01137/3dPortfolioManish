@@ -28,7 +28,7 @@ export function Button({ href, onClick, type = "button", disabled, children, var
   };
   const cls = cn(
     "group relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 text-[0.95rem] font-medium whitespace-nowrap transition-colors duration-300 disabled:opacity-60",
-    variant === "outline" ? "border border-fg/30 text-fg hover:border-accent hover:text-[var(--accent-fg)]" : "bg-fg text-bg hover:text-[var(--accent-fg)]",
+    variant === "outline" ? "border border-fg/30 text-fg hover:border-accent hover:text-[var(--accent-fg)]" : "bg-sig text-sig-fg hover:text-bg",
     className,
   );
   const inner = (

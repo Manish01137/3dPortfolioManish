@@ -13,6 +13,7 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { Cursor } from "@/components/ui/Cursor";
 import { Analytics } from "@/components/layout/Analytics";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
             <div className="grain" aria-hidden />
             <WhatsAppButton />
+            <MobileActionBar />
             {site.analytics.enabled && site.analytics.umamiWebsiteId && <Analytics websiteId={site.analytics.umamiWebsiteId} src={site.analytics.umamiSrc} />}
           </MenuProvider>
         </ThemeProvider>

@@ -49,7 +49,7 @@ export function ServicesList({ withHeading = true }: { withHeading?: boolean }) 
                 onClick={() => setOpenRow(isOpen ? null : i)}
                 className="group flex w-full items-start gap-4 py-7 text-left lg:pointer-events-none lg:py-10"
               >
-                <span className="mono mt-3 text-muted transition-colors group-hover:text-accent lg:mt-5">[{s.n}]</span>
+                <span className="mono mt-3 text-muted transition-colors group-hover:text-sig-ink lg:mt-5">[{s.n}]</span>
                 <span className="font-display flex-1 text-[clamp(1.7rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-tight transition-transform duration-500 lg:group-hover:translate-x-6">{s.title}</span>
                 <span aria-hidden className={`mono mt-3 text-lg transition-transform lg:hidden ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>

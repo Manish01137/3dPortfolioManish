@@ -37,7 +37,7 @@ export function ServicesStack({ n }: { n?: string }) {
           <Eyebrow n={n}>Services</Eyebrow>
           <SplitHeading className="t-h2 mt-6 max-w-4xl">Where design meets engineering.</SplitHeading>
         </div>
-        <Link href="/services" className="mono inline-flex min-h-11 items-center gap-2 hover:text-accent"><Scramble text="Pricing & FAQ" /> →</Link>
+        <Link href="/services" className="mono inline-flex min-h-11 items-center gap-2 hover:text-sig-ink"><Scramble text="Pricing & FAQ" /> →</Link>
       </div>
       <div>
         {services.map((s, i) => {

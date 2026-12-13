@@ -15,7 +15,7 @@ const shots = [
   ["go-everywhere-trips", "cover"], ["glowrithm-media", "cover"], ["veloura-jewels", "mobile"], ["quick-solutions", "cover"],
 ].map(([slug, kind]) => {
   const p = getProject(slug)!;
-  return { src: kind === "cover" ? p.cover : p.mobile, alt: `${p.title} ${kind === "cover" ? "desktop" : "mobile"} screenshot`, portrait: kind === "mobile" };
+  return { src: kind === "cover" ? p.cover : p.mobile, alt: `${p.title} ${kind === "cover" ? "desktop" : "mobile"} screenshot`, portrait: kind === "mobile", title: p.title, line: p.headline };
 });
 
 // Where each card sits in the tunnel (vw / vh offsets from centre). Kept off the centre line so the name stays readable.
@@ -50,6 +50,9 @@ export function Hero() {
     const base = cards.map((_, i) => -300 - i * (DEPTH / cards.length));
     const state = { p: 0, intro: reduce ? 0 : 1, t: 0 };
     const shown = cards.map(() => ({ op: -1, vis: "" }));
+    // desktop hover: the hovered card eases forward (lift 0→1), scales up and goes fully opaque
+    const lift = cards.map(() => 0);
+    let hovered = -1;
 
     // Plain style writes (no per-frame gsap.set parsing); opacity/visibility only touched when they change.
     const render = () => {
@@ -59,9 +62,14 @@ export function Hero() {
         const z = base[k] + state.p * TRAVEL - state.intro * 1600;
         const op = z < -3300 ? Math.max(0, (z + 4300) / 1000) : z > 450 ? Math.max(0, 1 - (z - 450) / 300) : 1;
         const bob = reduce || lite ? 0 : Math.sin(state.t * 0.6 + i) * 8;
-        c.style.transform = `translate3d(${(spots[i][0] * vw * spread).toFixed(1)}px,${(spots[i][1] * vh * spread + bob).toFixed(1)}px,${z.toFixed(1)}px) translate(-50%,-50%)`;
-        const s = shown[k], vis = op <= 0.01 ? "hidden" : "visible";
-        if (Math.abs(s.op - op) > 0.004) { c.style.opacity = op.toFixed(3); s.op = op; }
+        lift[k] += ((hovered === k ? 1 : 0) - lift[k]) * 0.14;
+        if (lift[k] < 0.001) lift[k] = 0;
+        const l = lift[k];
+        c.style.transform = `translate3d(${(spots[i][0] * vw * spread).toFixed(1)}px,${(spots[i][1] * vh * spread + bob).toFixed(1)}px,${(z + l * 260).toFixed(1)}px) translate(-50%,-50%) scale(${(1 + l * 0.12).toFixed(3)})`;
+        c.style.zIndex = l > 0.01 ? "5" : "";
+        const shownOp = op > 0.01 ? Math.max(op, l) : op;
+        const s = shown[k], vis = shownOp <= 0.01 ? "hidden" : "visible";
+        if (Math.abs(s.op - shownOp) > 0.004) { c.style.opacity = shownOp.toFixed(3); s.op = shownOp; }
         if (s.vis !== vis) { c.style.visibility = vis; s.vis = vis; }
       });
     };
@@ -77,6 +85,11 @@ export function Hero() {
     });
     const onDemand = lite ? render : undefined;
     if (lite) window.addEventListener("resize", render);
+
+    // desktop hover on a screenshot: bring it forward and show its project name + result line
+    const enter = (e: PointerEvent) => { hovered = cards.indexOf(e.currentTarget as HTMLElement); cards.forEach((c, k) => c.toggleAttribute("data-lit", k === hovered)); };
+    const leave = (e: PointerEvent) => { if (cards.indexOf(e.currentTarget as HTMLElement) === hovered) { hovered = -1; cards.forEach((c) => c.removeAttribute("data-lit")); } };
+    if (!lite) cards.forEach((c) => { c.addEventListener("pointerenter", enter); c.addEventListener("pointerleave", leave); });
 
     // mouse → rotate the whole 3D world
     let move: ((e: PointerEvent) => void) | undefined;
@@ -149,6 +162,7 @@ export function Hero() {
       off();
       gsap.ticker.remove(tick);
       window.removeEventListener("resize", render);
+      cards.forEach((c) => { c.removeEventListener("pointerenter", enter); c.removeEventListener("pointerleave", leave); });
       if (move) section.removeEventListener("pointermove", move);
       outro?.revert();
     };
@@ -159,11 +173,16 @@ export function Hero() {
     <div>
     <section ref={root} className="relative h-[100svh] overflow-hidden" aria-label="Introduction">
       {/* 3D tunnel of real project screenshots */}
-      <div aria-hidden className="absolute inset-0" style={{ perspective: "900px" }}>
-        <div ref={world} className="preserve-3d absolute inset-0">
+      {/* wrappers are click-through (they sit in front of the cards in 3D); only the cards take the hover */}
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ perspective: "900px" }}>
+        <div ref={world} className="preserve-3d pointer-events-none absolute inset-0">
           {shots.map((s, i) => (
-            <div key={i} className={`h3d-card invisible absolute left-1/2 top-1/2 overflow-hidden bg-elev ring-1 ring-line md:ring-0 md:shadow-[0_40px_80px_-30px_rgba(0,0,0,.45)] ${MOBILE_SKIP.has(i) ? "max-md:hidden" : ""} ${s.portrait ? "aspect-[390/844] w-[22vw] sm:w-[12vw] lg:w-[9vw]" : "aspect-[16/10] w-[46vw] sm:w-[30vw] lg:w-[22vw]"} max-w-[400px]`}>
+            <div key={i} className={`h3d-card group pointer-events-auto invisible absolute left-1/2 top-1/2 overflow-hidden bg-elev ring-1 ring-line transition-shadow duration-300 md:ring-0 md:shadow-[0_40px_80px_-30px_rgba(0,0,0,.45)] data-[lit]:shadow-[0_60px_120px_-30px_rgba(0,0,0,.6)] ${MOBILE_SKIP.has(i) ? "max-md:hidden" : ""} ${s.portrait ? "aspect-[390/844] w-[22vw] sm:w-[12vw] lg:w-[9vw]" : "aspect-[16/10] w-[46vw] sm:w-[30vw] lg:w-[22vw]"} max-w-[400px]`}>
               <Image src={s.src} alt="" fill sizes="(max-width:768px) 46vw, 22vw" quality={60} className="object-cover object-top" priority={i < 2} />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-3 pb-2.5 pt-8 text-left text-white opacity-0 transition duration-300 group-data-[lit]:translate-y-0 group-data-[lit]:opacity-100 motion-reduce:transition-none">
+                <p className="font-display text-sm font-semibold leading-tight">{s.title}</p>
+                <p className="mono mt-0.5 text-[0.58rem] leading-snug text-white/80">{s.line}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -178,7 +197,7 @@ export function Hero() {
             <p className="mono text-[0.66rem] text-muted sm:text-xs">[ Developer · E-commerce · AI tools ]<br />{site.intro}</p>
           </div>
           <p className="mono pointer-events-auto inline-flex items-center gap-3 rounded-full border border-line bg-bg/90 px-4 py-2 md:bg-bg/70 md:backdrop-blur">
-            <span className="pulse-dot h-2 w-2 rounded-full bg-accent" aria-hidden />
+            <span className="pulse-dot h-2 w-2 rounded-full bg-sig" aria-hidden />
             {site.availability}
           </p>
         </div>
@@ -196,7 +215,7 @@ export function Hero() {
           </h1>
           <div className="hero-outro persp-1000 absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0">
             <p className="mx-auto max-w-5xl font-display text-[clamp(2.2rem,6vw,5.75rem)] font-medium leading-[1] tracking-[-0.045em]">
-              Websites, stores &amp; AI tools that actually <em className="font-normal text-accent">grow</em> brands.
+              Websites, stores &amp; AI tools that actually <em className="font-normal text-sig-ink">grow</em> brands.
             </p>
           </div>
         </div>

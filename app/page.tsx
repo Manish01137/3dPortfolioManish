@@ -12,6 +12,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { Timeline } from "@/components/sections/Timeline";
+import { EstimatorTeaser } from "@/components/sections/EstimatorTeaser";
 import { showTestimonialsSection } from "@/content/testimonials";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
@@ -36,6 +37,7 @@ export default function Home() {
       <Timeline n={n()} />
       <ScaleReveal />
       <ServicesStack n={n()} />
+      <div className="pt-[var(--section)]"><EstimatorTeaser /></div>
       <Process n={n()} />
       <Journey n={n()} />
       <FAQ n={n()} />

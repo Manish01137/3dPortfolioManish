@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { ParallaxCover } from "@/components/work/ProjectHero";
 import { NextProject } from "@/components/work/NextProject";
+import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { TestimonialAvatar } from "@/components/ui/TestimonialAvatar";
 import { pageMeta, projectSeo } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -83,7 +84,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* 1 — hero */}
       <header className="container-x pb-12 pt-36 sm:pt-44">
-        <Link href="/work" className="mono inline-flex min-h-11 items-center text-muted hover:text-accent">← All work</Link>
+        <Link href="/work" className="mono inline-flex min-h-11 items-center text-muted hover:text-sig-ink">← All work</Link>
         <Eyebrow className="mt-8">{p.category}</Eyebrow>
         <SplitHeading as="h1" trigger="ready" className="h-hero mt-6 !text-[clamp(3rem,10vw,10rem)]">{p.title}</SplitHeading>
         <p className="mt-8 max-w-2xl text-xl text-muted">{p.summary}</p>
@@ -149,6 +150,13 @@ export default async function ProjectPage({ params }: Params) {
             ))}
           </ul>
           {p.results.some((r) => r.kind === "client") && <p className="mt-8 text-sm text-muted">“Client” figures describe the client&apos;s business, not outcomes of this project.</p>}
+        </Block>
+      )}
+
+      {/* before / after comparison (only when both images are set in the data) */}
+      {p.beforeImage && p.afterImage && (
+        <Block n={n()} label="Before & after">
+          <BeforeAfter before={p.beforeImage} after={p.afterImage} title={p.title} />
         </Block>
       )}
 

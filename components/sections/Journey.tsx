@@ -17,7 +17,7 @@ const List = ({ label, items }: { label: string; items: Entry[] }) => (
             {e.range && <p className="mono text-muted">{e.range}</p>}
             <h3 className="font-display mt-2 first:mt-0 text-2xl font-medium tracking-[-0.03em]">{e.title}</h3>
             <p className="mt-1">
-              {e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--line)] underline-offset-4 hover:text-accent">{e.org} ↗</a> : e.org}
+              {e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--line)] underline-offset-4 hover:text-sig-ink">{e.org} ↗</a> : e.org}
             </p>
             <p className="mt-2 text-muted">{e.text}</p>
           </div>
@@ -43,7 +43,7 @@ export function Journey({ eyebrow = true, n }: { eyebrow?: boolean; n?: string }
         {favouriteTools.map((t) => (
           <li key={t}>
             <Tilt max={14} scale={1.06} inner="flex aspect-square flex-col items-center justify-center gap-2 border border-line bg-elev p-2 text-center transition-colors duration-300 group-hover:border-accent">
-              <span aria-hidden className="font-mono text-xl text-fg transition-colors [transform:translateZ(30px)] group-hover:text-accent sm:text-2xl">{initials(t)}</span>
+              <span aria-hidden className="font-mono text-xl text-fg transition-colors [transform:translateZ(30px)] group-hover:text-sig-ink sm:text-2xl">{initials(t)}</span>
               <span className="mono text-[0.58rem] leading-tight text-muted [transform:translateZ(18px)]">{t}</span>
             </Tilt>
           </li>

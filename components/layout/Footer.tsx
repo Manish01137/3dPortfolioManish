@@ -97,24 +97,24 @@ export function Footer() {
       <div className="container-x grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-2">
           <p className={col}>/ Discover</p>
-          <ul className="space-y-1.5 text-lg">{site.nav.map((l) => <li key={l.href}><Link href={l.href} className="hover:text-accent">{l.label}</Link></li>)}</ul>
+          <ul className="space-y-1.5 text-lg">{site.nav.map((l) => <li key={l.href}><Link href={l.href} className="hover:text-sig-ink">{l.label}</Link></li>)}</ul>
         </div>
         <div className="lg:col-span-3">
           <p className={col}>/ Contact</p>
           <ul className="space-y-1.5 text-lg">
-            <li><a href={`mailto:${site.email}`} className="break-all hover:text-accent">{site.email}</a></li>
-            <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-accent">{site.phone}</a></li>
+            <li><a href={`mailto:${site.email}`} className="break-all hover:text-sig-ink">{site.email}</a></li>
+            <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-sig-ink">{site.phone}</a></li>
             <li className="text-muted">{site.location}</li>
           </ul>
           <p className={`${col} mt-10`}>/ Projects</p>
-          <ul className="space-y-1.5">{featured.slice(0, 5).map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`} className="hover:text-accent">{p.title}</Link></li>)}</ul>
+          <ul className="space-y-1.5">{featured.slice(0, 5).map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`} className="hover:text-sig-ink">{p.title}</Link></li>)}</ul>
         </div>
         <div className="sm:col-span-2 lg:col-span-6 lg:col-start-7">
           <p className={col}>/ Elsewhere</p>
           <ul className="border-t border-line">
             {site.socials.map((s, i) => (
               <li key={s.label} className="border-b border-line">
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center justify-between gap-4 py-3 text-lg hover:text-accent">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center justify-between gap-4 py-3 text-lg hover:text-sig-ink">
                   <span><span className="mono mr-4 text-muted">[{pad(i + 1)}]</span><Scramble text={s.label} /></span>
                   <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </a>
@@ -122,7 +122,7 @@ export function Footer() {
             ))}
           </ul>
           <div className="mt-8 flex justify-end">
-            <button onClick={scrollToTop} className="mono inline-flex min-h-11 items-center gap-2 hover:text-accent"><Scramble text="Back to top" /> <ArrowUp size={14} /></button>
+            <button onClick={scrollToTop} className="mono inline-flex min-h-11 items-center gap-2 hover:text-sig-ink"><Scramble text="Back to top" /> <ArrowUp size={14} /></button>
           </div>
         </div>
       </div>

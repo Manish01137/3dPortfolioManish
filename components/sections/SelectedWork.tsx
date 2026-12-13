@@ -37,7 +37,7 @@ export function SelectedWork({ n }: { n?: string }) {
           <Eyebrow n={n}>Selected work</Eyebrow>
           <SplitHeading className="t-h2 mt-6 max-w-4xl">A few recent builds, start to finish.</SplitHeading>
         </div>
-        <Link href="/work" className="mono inline-flex min-h-11 items-center gap-2 hover:text-accent">
+        <Link href="/work" className="mono inline-flex min-h-11 items-center gap-2 hover:text-sig-ink">
           <Scramble text={`All projects (${projects.length})`} /> →
         </Link>
       </div>

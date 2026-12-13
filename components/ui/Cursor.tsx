@@ -36,11 +36,16 @@ export function Cursor() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden mix-blend-difference [@media(hover:hover)_and_(pointer:fine)]:block">
-      <div ref={dot} className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-white opacity-0" />
-      <div ref={ring} className="absolute -left-12 -top-12 grid h-24 w-24 place-items-center rounded-full bg-white opacity-0">
-        <span className="mono text-[0.65rem] font-medium text-black">{label}</span>
+    <>
+      <div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden mix-blend-difference [@media(hover:hover)_and_(pointer:fine)]:block">
+        <div ref={ring} className="absolute -left-12 -top-12 grid h-24 w-24 place-items-center rounded-full bg-white opacity-0">
+          <span className="mono text-[0.65rem] font-medium text-black">{label}</span>
+        </div>
       </div>
-    </div>
+      {/* the dot sits outside the blend layer so it shows the true signature marigold */}
+      <div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[201] hidden [@media(hover:hover)_and_(pointer:fine)]:block">
+        <div ref={dot} className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-sig opacity-0" />
+      </div>
+    </>
   );
 }
