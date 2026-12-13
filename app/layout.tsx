@@ -14,6 +14,40 @@ import { Cursor } from "@/components/ui/Cursor";
 import { Analytics } from "@/components/layout/Analytics";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { site } from "@/content/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+// Site-wide structured data: who Manish is, and the freelance business clients hire.
+const personId = `${site.siteUrl}/#person`;
+const siteLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      url: site.siteUrl,
+      image: `${site.siteUrl}/me.jpg`,
+      jobTitle: "Freelance Web Developer",
+      email: `mailto:${site.email}`,
+      telephone: site.phone.replace(/\s/g, ""),
+      alumniOf: { "@type": "CollegeOrUniversity", name: site.university.name, url: site.university.url },
+      sameAs: site.socials.map((s) => s.href),
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.siteUrl}/#business`,
+      name: site.name,
+      url: site.siteUrl,
+      image: `${site.siteUrl}/me.jpg`,
+      telephone: site.phone.replace(/\s/g, ""),
+      email: `mailto:${site.email}`,
+      address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
+      areaServed: { "@type": "Country", name: "India" },
+      founder: { "@id": personId },
+      sameAs: site.socials.map((s) => s.href),
+    },
+  ],
+};
 
 // Manrope for display + body, JetBrains Mono for labels and the giant wordmarks.
 const display = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-display", display: "swap" });
@@ -23,7 +57,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", display:
 const title = "Manish Beniwal — Web, E-commerce & AI Developer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.siteUrl),
+  metadataBase: new URL("https://manishbeniwal.me"),
   title: { default: title, template: "%s — Manish Beniwal" },
   description: site.positioning,
   openGraph: { title, description: site.positioning, url: "/", type: "website", siteName: site.name, locale: "en_IN" },
@@ -36,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${mono.variable}`}>
       <body>
+        <JsonLd data={siteLd} />
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("mb-pre"))document.documentElement.dataset.pre="seen"}catch(e){}` }} />
         <noscript><style>{`.js-split,.split-ready{visibility:visible!important}`}</style></noscript>
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>

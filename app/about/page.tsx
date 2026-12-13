@@ -11,12 +11,12 @@ import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "About", description: "Manish Beniwal is a developer-founder in Bangalore building websites, Shopify stores and AI tools, and a B.Tech IT student at Alliance University.", path: "/about" });
+export const metadata = pageMeta({ title: "About Manish Beniwal | Web Developer in Bengaluru, India", description: "Manish Beniwal is a freelance web developer in Bengaluru, India, building websites, Shopify stores and web apps, and a B.Tech IT student at Alliance University.", path: "/about", absoluteTitle: true });
 
 export default function About() {
   return (
     <>
-      <PageIntro eyebrow="About" title={<>Developer.<br />Founder.</>} lead={`${site.role} — ${site.tagline}.`} />
+      <PageIntro eyebrow="About" title={<>Developer.{" "}<br />Founder.</>} lead={`${site.role} — ${site.tagline}.`} />
       <section className="container-x grid gap-12 pb-[var(--section)] lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Portrait priority />

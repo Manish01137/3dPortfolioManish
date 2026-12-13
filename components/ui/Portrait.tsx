@@ -23,7 +23,7 @@ export function Portrait({ className, priority, sizes = "(min-width:1024px) 40vw
   }, { scope: ref });
   return (
     <div ref={ref} className={cn("relative aspect-[4/5] overflow-hidden bg-[#141414]", className)}>
-      <Image src="/me.jpg" alt="Portrait of Manish Beniwal" fill priority={priority} sizes={sizes} className="object-cover object-top" />
+      <Image src="/me.jpg" alt="Portrait of Manish Beniwal, web developer in Bengaluru" fill priority={priority} sizes={sizes} className="object-cover object-top" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
     </div>
   );

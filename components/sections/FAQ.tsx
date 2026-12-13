@@ -1,6 +1,6 @@
 import { Eyebrow } from "../ui/Eyebrow";
 import { faqs } from "@/content/services";
-import { jsonLdScript } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@ const faqLd = {
 export function FAQ({ n }: { n?: string }) {
   return (
     <section id="faq" className="section container-x grid scroll-mt-20 gap-12 lg:grid-cols-12" aria-labelledby="faq-title">
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqLd)} />
+      <JsonLd data={faqLd} />
       <div className="lg:col-span-4">
         <Eyebrow n={n}>FAQ</Eyebrow>
         <h2 id="faq-title" className="t-h2 mt-6">Good questions.</h2>

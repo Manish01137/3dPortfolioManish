@@ -164,16 +164,15 @@ export function Hero() {
         </div>
 
         <div className="relative grid place-items-center text-center">
-          <h1 className="hero-name h-hero persp-1000 !text-[clamp(3.6rem,15vw,15rem)] !leading-[0.86]">
-            <span className="sr-only">{site.name}</span>
-            <span aria-hidden>
-              {NAME.map((word, w) => (
-                <Fragment key={word.text}>
-                  {w > 0 && <br />}
-                  {[...word.text].map((c, k) => <span key={k} className="hero-char preserve-3d inline-block"><span className="hero-char-in inline-block" style={{ ["--i" as string]: word.start + k }}>{c}</span></span>)}
-                </Fragment>
-              ))}
-            </span>
+          {/* The name is in the H1 exactly once (the animated letters themselves, with a real space between the words).
+              aria-label lets screen readers say it as one phrase instead of letter by letter. */}
+          <h1 aria-label={site.name} className="hero-name h-hero persp-1000 !text-[clamp(3.6rem,15vw,15rem)] !leading-[0.86]">
+            {NAME.map((word, w) => (
+              <Fragment key={word.text}>
+                {w > 0 && <>{" "}<br /></>}
+                {[...word.text].map((c, k) => <span key={k} className="hero-char preserve-3d inline-block"><span className="hero-char-in inline-block" style={{ ["--i" as string]: word.start + k }}>{c}</span></span>)}
+              </Fragment>
+            ))}
           </h1>
           <div className="hero-outro persp-1000 absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0">
             <p className="mx-auto max-w-5xl font-display text-[clamp(2.2rem,6vw,5.75rem)] font-medium leading-[1] tracking-[-0.045em]">

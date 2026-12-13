@@ -21,7 +21,6 @@ Requires Node 20+. TypeScript is pinned to 5.x (Next 15's config loader does not
 | `RESEND_API_KEY` | Sends contact-form emails via [Resend](https://resend.com). **Without it** the API returns 501 and the form opens a pre-filled `mailto:` instead. |
 | `CONTACT_TO` | Inbox that receives enquiries (defaults to the email in `content/site.ts`). |
 | `CONTACT_FROM` | Verified Resend sender, e.g. `Manish Beniwal <hello@yourdomain.com>`. |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL used for metadata, sitemap and JSON-LD. |
 
 ## Editing content
 
@@ -88,7 +87,7 @@ The detail page `/work/<slug>` is generated automatically (static params + metad
 1. Push the repo to GitHub.
 2. Import it in Vercel (framework preset: Next.js, no build settings to change).
 3. Add the environment variables above under Project → Settings → Environment Variables.
-4. Deploy. Point your domain at the project and update `NEXT_PUBLIC_SITE_URL`.
+4. Deploy. The canonical domain is fixed to https://manishbeniwal.me in `content/site.ts`; `netlify.toml` 301s the netlify.app and www hosts to it.
 
 Fully static export (`output: "export"`) is possible if you drop `app/api/contact` (use the mailto fallback) and set `images.unoptimized = true`.
 # 3dPortfolioManish

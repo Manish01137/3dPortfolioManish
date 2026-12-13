@@ -20,5 +20,21 @@ export function pageMeta({ title, description, path, absoluteTitle = false, imag
   };
 }
 
+/** Case-study title (< 60 chars) and a 140–160 char description built from the project's own summary. */
+export function projectSeo(p: { title: string; summary: string }) {
+  const tails = [
+    " Case study by Manish Beniwal, web developer in Bengaluru: the problem, what was built, the stack and screenshots.",
+    " Case study by Manish Beniwal, web developer in Bengaluru, India: the problem, the build and the stack.",
+    " Case study by Manish Beniwal, a web developer in Bengaluru, India: the problem and the build.",
+    " Case study by Manish Beniwal, web developer in Bengaluru, India.",
+    " A case study by Manish Beniwal, web developer in Bengaluru.",
+    " Built by Manish Beniwal in Bengaluru, India.",
+  ];
+  const fits = tails.map((t) => p.summary + t).find((d) => d.length >= 140 && d.length <= 160);
+  const fallback = (p.summary + tails[3]).length <= 160 ? p.summary + tails[0] : p.summary;
+  const description = fits ?? (fallback.length > 160 ? `${fallback.slice(0, 157).replace(/\s+\S*$/, "")}…` : fallback);
+  return { title: `${p.title} Case Study | Manish Beniwal`, description };
+}
+
 /** Renders a JSON-LD block. `<` is escaped so data can never close the script tag. */
 export const jsonLdScript = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });

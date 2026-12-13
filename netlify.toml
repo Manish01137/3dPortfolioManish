@@ -1,0 +1,24 @@
+# One canonical domain: everything else 301s to https://manishbeniwal.me (path preserved).
+[[redirects]]
+  from = "https://manishhhh.netlify.app/*"
+  to = "https://manishbeniwal.me/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://manishhhh.netlify.app/*"
+  to = "https://manishbeniwal.me/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.manishbeniwal.me/*"
+  to = "https://manishbeniwal.me/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.manishbeniwal.me/*"
+  to = "https://manishbeniwal.me/:splat"
+  status = 301
+  force = true

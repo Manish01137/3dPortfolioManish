@@ -53,7 +53,7 @@ export function CTA() {
       <div className="container-x text-center">
         <p className="mono text-muted"><span aria-hidden>[ </span>Next step<span aria-hidden> ]</span></p>
         <h2 className="mt-6 font-display text-[clamp(2.8rem,8vw,8.5rem)] font-medium leading-[0.95] tracking-[-0.055em]">
-          <span className="block overflow-hidden"><span className="cta-line block">Let&apos;s talk about</span></span>
+          <span className="block overflow-hidden"><span className="cta-line block">Let&apos;s talk about</span></span>{" "}
           <span className="block overflow-hidden"><span className="cta-line block">your <em className="font-normal text-accent">project</em></span></span>
         </h2>
         <div className="relative z-10 mt-12 flex justify-center">

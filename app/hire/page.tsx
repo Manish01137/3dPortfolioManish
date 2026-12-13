@@ -10,9 +10,10 @@ import { pad } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Hiring? Software engineer, graduating 2027",
-  description: `Manish Beniwal: final-year B.Tech IT student at Alliance University (CGPA 8.1), graduating 2027, with ${site.projectsShipped} shipped client projects. Open to full-time software engineering roles.`,
+  title: "Hire Manish Beniwal | Web Developer, Bengaluru, India",
+  description: `Web developer in Bengaluru, India and final-year B.Tech IT student graduating in 2027, with ${site.projectsShipped} shipped client projects. Open to full-time engineering roles.`,
   path: "/hire",
+  absoluteTitle: true,
 });
 
 const certifications = education.filter((e) => e.range === "Certification");
@@ -25,7 +26,7 @@ export default function HirePage() {
     <>
       <PageIntro
         eyebrow="For recruiters"
-        title={<>Graduating<br />2027.</>}
+        title={<>Graduating{" "}<br />2027.</>}
         lead={`Final-year B.Tech IT student at Alliance University (CGPA 8.1), graduating 2027. I've shipped ${site.projectsShipped} real projects for clients while studying. Open to full-time software engineering roles from 2027.`}
       />
 

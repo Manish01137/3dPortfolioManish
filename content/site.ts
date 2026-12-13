@@ -15,7 +15,8 @@ export const site = {
   email: "manish@manishbeniwal.me", // used everywhere: contact, footer, JSON-LD, /hire, form recipient default
   phone: "+91 82099 78891",
   whatsapp: "918209978891",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://manishbeniwal.me",
+  // Fixed on purpose: the only canonical domain (netlify.app and www 301 here via netlify.toml).
+  siteUrl: "https://manishbeniwal.me",
   university: { name: "Alliance University", url: "https://www.alliance.edu.in" },
   availability: "Available for new projects — Q1 2027",
   since: 2025, // first client launch year: drives the stats tile, hero badge, journey, About copy

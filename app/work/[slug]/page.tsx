@@ -12,7 +12,8 @@ import { Tag } from "@/components/ui/Tag";
 import { ParallaxCover } from "@/components/work/ProjectHero";
 import { NextProject } from "@/components/work/NextProject";
 import { TestimonialAvatar } from "@/components/ui/TestimonialAvatar";
-import { pageMeta, jsonLdScript } from "@/lib/seo";
+import { pageMeta, projectSeo } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
 
@@ -25,7 +26,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return pageMeta({ title: `${p.title} case study — ${p.category}`, description: `${p.summary} Case study: the problem, what was built, stack and screenshots.`, path: `/work/${p.slug}`, image: { url: `/work/${p.slug}/opengraph-image`, alt: `${p.title} case study by ${site.name}` } });
+  const seo = projectSeo(p);
+  return pageMeta({ title: seo.title, description: seo.description, absoluteTitle: true, path: `/work/${p.slug}`, image: { url: `/work/${p.slug}/opengraph-image`, alt: `${p.title} case study by ${site.name}` } });
 }
 
 const Block = ({ n, label, children }: { n: string; label: string; children: React.ReactNode }) => (
@@ -62,13 +64,22 @@ export default async function ProjectPage({ params }: Params) {
     image: `${site.siteUrl}${p.cover}`,
     dateCreated: String(p.year),
     keywords: p.tags.join(", "),
-    creator: { "@type": "Person", name: site.name, url: site.siteUrl },
+    creator: { "@type": "Person", "@id": `${site.siteUrl}/#person`, name: site.name, url: site.siteUrl },
     ...(p.url ? { sameAs: p.url } : {}),
   };
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(ld)} />
+      <JsonLd data={ld} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.siteUrl },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${site.siteUrl}/work` },
+          { "@type": "ListItem", position: 3, name: p.title, item: `${site.siteUrl}/work/${p.slug}` },
+        ],
+      }} />
 
       {/* 1 — hero */}
       <header className="container-x pb-12 pt-36 sm:pt-44">
@@ -87,7 +98,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      <div className="mb-[clamp(2rem,5vw,4rem)]"><ParallaxCover src={p.cover} alt={p.screenshots ? `Screenshot of the ${p.title} homepage on desktop` : `Cover artwork for ${p.title}`} /></div>
+      <div className="mb-[clamp(2rem,5vw,4rem)]"><ParallaxCover src={p.cover} alt={p.screenshots ? `Homepage of the ${p.title} website` : `Cover artwork for ${p.title}`} /></div>
 
       {/* 2 — the problem */}
       {p.challenge && (
@@ -146,10 +157,10 @@ export default async function ProjectPage({ params }: Params) {
         <Block n={n()} label="Screenshots">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="relative aspect-[16/10] overflow-hidden bg-elev md:col-span-8">
-              <Image src={p.cover} alt={`${p.title} website on a desktop screen`} fill sizes="(min-width:1024px) 45vw, (min-width:768px) 60vw, 92vw" className="object-cover object-top" />
+              <Image src={p.cover} alt={`Homepage of the ${p.title} website on a desktop screen`} fill sizes="(min-width:1024px) 45vw, (min-width:768px) 60vw, 92vw" className="object-cover object-top" />
             </div>
             <div className="relative mx-auto aspect-[390/844] w-2/3 overflow-hidden bg-elev md:col-span-4 md:w-full">
-              <Image src={p.mobile} alt={`${p.title} website on a phone screen`} fill sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 60vw" className="object-cover object-top" />
+              <Image src={p.mobile} alt={`Homepage of the ${p.title} website on a phone`} fill sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 60vw" className="object-cover object-top" />
             </div>
           </div>
         </Block>

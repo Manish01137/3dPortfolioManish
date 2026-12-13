@@ -15,22 +15,10 @@ import { Timeline } from "@/components/sections/Timeline";
 import { showTestimonialsSection } from "@/content/testimonials";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
-import { pageMeta, jsonLdScript } from "@/lib/seo";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "Manish Beniwal — Web, E-commerce & AI Developer", description: site.positioning, path: "/", absoluteTitle: true });
+export const metadata = pageMeta({ title: "Manish Beniwal | Freelance Web Developer in Bengaluru", description: "Freelance web developer in Bengaluru (Bangalore) building fast websites, Shopify stores and web apps for small businesses across India and abroad.", path: "/", absoluteTitle: true });
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: site.siteUrl,
-  jobTitle: site.role,
-  description: site.positioning,
-  email: `mailto:${site.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Bangalore", addressCountry: "IN" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: site.university.name, url: site.university.url },
-  sameAs: site.socials.map((s) => s.href),
-};
 
 
 export default function Home() {
@@ -39,7 +27,6 @@ export default function Home() {
   const n = () => pad(++i);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(person)} />
       <Hero />
       <AboutIntro n={n()} />
       <Stats />

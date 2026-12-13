@@ -27,7 +27,7 @@ export function AboutIntro({ n }: { n?: string }) {
         <div className="lg:col-span-4">
           <Tilt max={7}>
             <div className="portrait relative aspect-[4/5] overflow-hidden bg-[#141414]">
-              <Image src="/me.jpg" alt="Portrait of Manish Beniwal" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover object-top" />
+              <Image src="/me.jpg" alt="Portrait of Manish Beniwal, web developer in Bengaluru" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover object-top" />
             </div>
             <span className="mono absolute -bottom-4 left-4 bg-accent px-3 py-2 text-[var(--accent-fg)] [transform:translateZ(70px)]">Bangalore, IN</span>
           </Tilt>
