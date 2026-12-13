@@ -13,8 +13,6 @@ export const engineeringProjects: EngineeringProject[] = [
   { title: "SecureTask", context: "DevSecOps CI/CD pipeline", description: "", tags: ["DevSecOps", "CI/CD"], github: "" },
   { title: "ProjectLens", context: "Final-year capstone · AI project recommender · team of 4", description: "", tags: ["AI", "Recommender"], github: "" },
   { title: "EcoLoop", context: "AI circular-economy platform", description: "", tags: ["AI"], github: "" },
-  { title: "Urban Guardian AI", context: "Built at HackArena 2.0", description: "", tags: ["AI", "Hackathon"], github: "" },
-  { title: "RoadSafe India", context: "Finalist · IBM BOB National Hackathon", description: "", tags: ["Hackathon"], github: "" },
 ];
 
 // Grouped for recruiters. Add or remove freely; empty groups are hidden.
