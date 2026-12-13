@@ -91,6 +91,22 @@ export function Hero() {
     // (globals.css → .hero-char-in) so the heading paints with the first frame instead of waiting for JS;
     // GSAP only ever moves the outer one (scroll exit), so the two never read each other's transforms.
     const chars = gsap.utils.toArray<HTMLElement>(".hero-char", section);
+    // The letters' entrance is a CSS animation (it runs before JS loads). But the scroll pin below moves this
+    // section in the DOM, and moving an element restarts its CSS animations, which would blank the name.
+    // So hand each letter over to a script animation at exactly the same point: those survive DOM moves.
+    const inners = chars.map((c) => c.firstElementChild as HTMLElement);
+    inners.forEach((el) => {
+      const css = el.getAnimations()[0];
+      const at = typeof css?.currentTime === "number" ? css.currentTime : null;
+      const timing = css?.effect?.getComputedTiming();
+      el.style.animation = "none"; // stop the CSS version
+      if (at == null || !timing || css?.playState === "finished") return; // already done (or none): leave it at rest
+      const handoff = el.animate(
+        [{ opacity: 0, transform: "translateY(60%) rotateX(-90deg)" }, { opacity: 1, transform: "none" }],
+        { duration: Number(timing.duration), delay: Number(timing.delay), easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
+      );
+      handoff.currentTime = at;
+    });
 
     let outro: SplitText | undefined;
     let off = () => {};
@@ -106,9 +122,13 @@ export function Hero() {
       // entrance (after the preloader)
       off = whenReady(contextSafe!(() => {
         gsap.to(state, { intro: 0, duration: 2.2, ease: "expo.out", onUpdate: onDemand });
-        gsap.fromTo(".hero-fade", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08, delay: 0.5, ease: "power3.out", overwrite: "auto" });
-        // translate-only (never opacity 0) so the paragraph can register as LCP immediately
-        gsap.fromTo(".hero-bottom", { y: 40 }, { y: 0, duration: 1.2, delay: 0.55, ease: "power3.out" });
+        // On a slow phone the (CSS) preloader may have cleared well before JS arrived, so this text has already
+        // been on screen: don't blank it and fade it back in.
+        if (performance.now() < 1500) {
+          gsap.fromTo(".hero-fade", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08, delay: 0.5, ease: "power3.out", overwrite: "auto" });
+          // translate-only (never opacity 0) so the paragraph can register as LCP immediately
+          gsap.fromTo(".hero-bottom", { y: 40 }, { y: 0, duration: 1.2, delay: 0.55, ease: "power3.out" });
+        }
       }));
 
       // pinned fly-through: name breaks apart, cards rush past, tagline assembles
@@ -142,7 +162,7 @@ export function Hero() {
       <div aria-hidden className="absolute inset-0" style={{ perspective: "900px" }}>
         <div ref={world} className="preserve-3d absolute inset-0">
           {shots.map((s, i) => (
-            <div key={i} className={`h3d-card absolute left-1/2 top-1/2 overflow-hidden bg-elev ring-1 ring-line md:ring-0 md:shadow-[0_40px_80px_-30px_rgba(0,0,0,.45)] ${MOBILE_SKIP.has(i) ? "max-md:hidden" : ""} ${s.portrait ? "aspect-[390/844] w-[22vw] sm:w-[12vw] lg:w-[9vw]" : "aspect-[16/10] w-[46vw] sm:w-[30vw] lg:w-[22vw]"} max-w-[400px]`}>
+            <div key={i} className={`h3d-card invisible absolute left-1/2 top-1/2 overflow-hidden bg-elev ring-1 ring-line md:ring-0 md:shadow-[0_40px_80px_-30px_rgba(0,0,0,.45)] ${MOBILE_SKIP.has(i) ? "max-md:hidden" : ""} ${s.portrait ? "aspect-[390/844] w-[22vw] sm:w-[12vw] lg:w-[9vw]" : "aspect-[16/10] w-[46vw] sm:w-[30vw] lg:w-[22vw]"} max-w-[400px]`}>
               <Image src={s.src} alt="" fill sizes="(max-width:768px) 46vw, 22vw" quality={60} className="object-cover object-top" priority={i < 2} />
             </div>
           ))}
