@@ -4,7 +4,7 @@ import { Process } from "@/components/sections/Process";
 import { CTA } from "@/components/sections/CTA";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
-import { services } from "@/content/services";
+import { services, packages, packagesNote } from "@/content/services";
 import { FAQ } from "@/components/sections/FAQ";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -58,6 +58,23 @@ export default function ServicesPage() {
           ))}
         </ul>
         <p className="mono mt-6 text-muted">{site.paymentsNote}</p>
+      </section>
+      <section className="section container-x pt-0" aria-labelledby="packages-title">
+        <Eyebrow>Packages</Eyebrow>
+        <h2 id="packages-title" className="t-h2 mt-6">Pick a starting point.</h2>
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {packages.map((p) => (
+            <li key={p.name} className="flex flex-col justify-between gap-10 border border-line bg-elev p-8 transition-colors hover:border-accent">
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
+                <p className="font-display mt-3 text-xl font-semibold text-accent">{p.price}</p>
+                <ul className="mt-6 space-y-2 text-sm text-muted">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+              </div>
+              <div><Button href="/contact" magnetic={false}>Get a quote</Button></div>
+            </li>
+          ))}
+        </ul>
+        <p className="mono mt-6 text-muted">{packagesNote}</p>
       </section>
       <Process />
       <FAQ />

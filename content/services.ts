@@ -14,7 +14,7 @@ export const services: Service[] = [
     title: "Custom Website Development",
     description: "React, Next.js and Vite builds that are fast, SEO-ready and engineered around conversion.",
     tags: ["React", "Next.js", "Vite", "SEO"],
-    from: "From $499",
+    from: "From ₹15,000",
     image: "zeqon",
   },
   {
@@ -22,7 +22,7 @@ export const services: Service[] = [
     title: "Shopify E-Commerce",
     description: "Stores built for conversion — fast, mobile-first, and set up for tracking from day one.",
     tags: ["Custom themes", "Payments", "CRO"],
-    from: "From $499 · full e-commerce builds from $999",
+    from: "From ₹25,000",
     image: "veloura-jewels",
   },
   {
@@ -30,7 +30,7 @@ export const services: Service[] = [
     title: "WordPress Development",
     description: "CMS-driven sites and blogs with security hardening and SEO foundations built in.",
     tags: ["CMS", "Blogs", "Security", "SEO"],
-    from: "From $499",
+    from: "From ₹15,000",
     image: "go-everywhere-trips",
   },
   {
@@ -38,7 +38,7 @@ export const services: Service[] = [
     title: "Custom Web Apps & AI Tools",
     description: "SaaS products, CRMs, dashboards, AI agents and automations that take work off your plate.",
     tags: ["SaaS", "CRM", "Dashboards", "AI agents"],
-    from: "From $1,499",
+    from: "From ₹40,000",
     image: "joinetra",
   },
   {
@@ -61,6 +61,15 @@ export const services: Service[] = [
   },
 ];
 
+/** /services "Packages" block. Edit prices and inclusions here. */
+export const packages: { name: string; price: string; features: string[] }[] = [
+  { name: "Starter", price: "₹15,000", features: ["Up to 5 pages", "Mobile-friendly", "Contact form and WhatsApp button", "Basic SEO setup"] },
+  { name: "Business", price: "₹25,000", features: ["Up to 10 pages", "Blog or admin panel", "Google Analytics", "Speed optimisation"] },
+  { name: "Custom", price: "From ₹40,000", features: ["E-commerce", "Payments", "Web apps", "Dashboards"] },
+  { name: "Care plan", price: "₹3,000/month", features: ["Updates", "Backups", "Small changes", "Uptime checks"] },
+];
+export const packagesNote = "50% advance to start, 50% at launch. International clients: from $499.";
+
 // Shown on the home page and /services (with FAQPage JSON-LD).
 export const faqs = [
   {
@@ -69,7 +78,7 @@ export const faqs = [
   },
   {
     q: "How do payments work?",
-    a: "You get a fixed quote before any work starts, with the payment schedule written into it. I accept USD, AED, INR and more through Stripe and Razorpay.",
+    a: "You get a fixed quote before any work starts. Payment is 50% in advance to start and 50% at launch. In India you can pay by UPI, bank transfer or Razorpay.",
   },
   {
     q: "How many revisions do I get?",
