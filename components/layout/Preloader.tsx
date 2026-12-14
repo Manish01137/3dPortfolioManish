@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/lib/gsap";
 import { setReady } from "@/lib/ready";
 
+// 0–9 then 0 again, so each strip ends on "0" (→ "100")
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, i) => <span key={i}>{d}</span>);
+
 /**
  * First-visit intro. The whole animation is CSS (globals.css → .preloader / .pre-*), so it starts at first
  * paint and always clears ~1s later, however long JavaScript takes to arrive. JS only waits for the wipe to
@@ -37,8 +40,12 @@ export function Preloader() {
         </p>
       </div>
       <p className="mono absolute bottom-6 right-[var(--pad)] text-muted">
-        {/* the 000→100 count is a CSS counter driven by an animated integer (see .pre-count in globals.css) */}
-        <span className="pre-count font-display text-[clamp(2rem,6vw,4rem)] normal-case text-fg tabular-nums" />%
+        {/* the 000→100 count is a CSS odometer: three digit strips stepping upward (see .pre-digit in globals.css) */}
+        <span className="pre-count font-display text-[clamp(2rem,6vw,4rem)] normal-case text-fg tabular-nums">
+          <span className="pre-digit pre-hundreds"><span><span>0</span><span>1</span></span></span>
+          <span className="pre-digit pre-tens"><span>{DIGITS}</span></span>
+          <span className="pre-digit pre-ones"><span>{DIGITS}</span></span>
+        </span>%
       </p>
     </div>
   );

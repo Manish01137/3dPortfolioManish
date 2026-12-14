@@ -3,37 +3,73 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { Tilt } from "../ui/Tilt";
 
+// Desktop-only, motion-safe hover helpers (phones and reduced-motion get a static card).
+const HOVER = "[@media(hover:hover)_and_(pointer:fine)]:motion-safe";
+
 /**
- * Project card with a 3D tilt: the desktop screenshot sits in a CSS laptop frame and scrolls on hover;
- * a phone showing the mobile build lifts off the card (translateZ). On touch devices both are shown static.
+ * Editorial project card: a brand-tinted backdrop (radial glow + fine grain) inside a viewfinder frame with
+ * corner ticks, and the laptop/phone floating above it. The device sits forward in 3D, so the card's tilt
+ * gives a gentle parallax; on desktop hover it lifts, the glow brightens and the screenshot scrolls.
  */
 export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingLevel = "h3", sizes = "(min-width:1024px) 50vw, 92vw" }: { p: Project; index?: number; total?: number; aspect?: string; headingLevel?: "h2" | "h3"; sizes?: string }) {
   const H = headingLevel;
+  const { base, glow } = p.brand;
+  const tick = "absolute h-3 w-3 border-white/45";
   return (
     <Link href={`/work/${p.slug}`} data-cursor="VIEW" className="block">
       <Tilt>
-        <div className={`relative grid place-items-center overflow-hidden bg-elev ${aspect}`}>
-          {/* CSS-only laptop: bezel + screen + base. On hover the screenshot scrolls from top to bottom. */}
-          <div className="w-[84%] -translate-y-[3%]">
-            <div className="rounded-t-[10px] bg-[#141414] p-[1.6%] pb-[2.2%] shadow-[0_30px_60px_-25px_rgba(0,0,0,.45)]">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-[3px] bg-bg">
-                <Image src={p.cover} alt={p.screenshots ? `Homepage of the ${p.title} website` : `Cover artwork for ${p.title}`} fill sizes={sizes} className="object-cover object-[50%_0%] transition-[object-position] duration-[2500ms] ease-in-out motion-safe:group-hover:object-[50%_100%]" />
+        <div className={`relative ${aspect}`}>
+          {/* backdrop: brand base + soft glow + grain (clipped to the card) */}
+          <div aria-hidden className="absolute inset-0 overflow-hidden" style={{ backgroundColor: base }}>
+            <div
+              className={`absolute inset-0 opacity-80 transition-opacity duration-700 ${HOVER}:group-hover:opacity-100`}
+              style={{ background: `radial-gradient(60% 55% at 50% 46%, ${glow}73 0%, ${glow}26 45%, transparent 72%), radial-gradient(120% 80% at 50% 115%, ${glow}33 0%, transparent 60%)` }}
+            />
+            <div className="absolute inset-0 opacity-[0.14] mix-blend-overlay" style={{ backgroundImage: "url(/noise.png)", backgroundSize: "96px 96px" }} />
+            <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,transparent_55%,rgba(0,0,0,.35)_100%)]" />
+          </div>
+
+          {/* viewfinder frame: 1px border, corner ticks, index */}
+          <div aria-hidden className="pointer-events-none absolute inset-[10px] border border-white/15">
+            <span className={`${tick} -left-px -top-px border-l border-t`} />
+            <span className={`${tick} -right-px -top-px border-r border-t`} />
+            <span className={`${tick} -bottom-px -left-px border-b border-l`} />
+            <span className={`${tick} -bottom-px -right-px border-b border-r`} />
+          </div>
+          {index !== undefined && (
+            <span className="mono absolute left-5 top-4 text-[0.66rem] text-white/75 [transform:translateZ(40px)]">
+              {String(index + 1).padStart(2, "0")}{total ? ` / ${String(total).padStart(2, "0")}` : ""}
+            </span>
+          )}
+
+          {/* device: floats forward (parallax with the tilt) and lifts on hover */}
+          <div className={`absolute inset-0 grid place-items-center [transform:translateZ(36px)] transition-transform duration-700 ease-out ${HOVER}:group-hover:[transform:translateZ(36px)_translateY(-6px)]`}>
+            <div className="relative w-[78%] -translate-y-[2%]">
+              {/* long soft shadow under the laptop */}
+              <div aria-hidden className={`absolute -bottom-[9%] left-[4%] right-[4%] h-[14%] rounded-[50%] bg-black/55 blur-xl transition-opacity duration-700 ${HOVER}:group-hover:opacity-80`} />
+              <div className="relative rounded-t-[10px] bg-[#141414] p-[1.6%] pb-[2.2%] ring-1 ring-white/10">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[3px] bg-bg">
+                  <Image
+                    src={p.cover}
+                    alt={p.screenshots ? `${p.title} ${p.what} homepage on a laptop` : `${p.title} ${p.what} cover artwork on a laptop`}
+                    fill sizes={sizes}
+                    className={`object-cover object-[50%_0%] transition-[object-position] duration-[2500ms] ease-in-out ${HOVER}:group-hover:object-[50%_100%]`}
+                  />
+                </div>
+              </div>
+              {/* base with a glossy reflection */}
+              <div aria-hidden className="relative -mx-[7%] h-[clamp(7px,1.3vw,14px)] overflow-hidden rounded-b-[999px] bg-gradient-to-b from-[#e7e3de] via-[#bdb8b2] to-[#8f8a84]">
+                <span className="absolute inset-x-[10%] top-0 h-[38%] bg-gradient-to-b from-white/80 to-transparent" />
+                <span className="absolute left-1/2 top-0 h-[40%] w-[14%] -translate-x-1/2 rounded-b-md bg-[#8e8984]" />
               </div>
             </div>
-            <div aria-hidden className="relative -mx-[7%] h-[clamp(7px,1.3vw,14px)] rounded-b-[999px] bg-gradient-to-b from-[#dcd8d3] to-[#a8a39d] shadow-[0_12px_20px_-12px_rgba(0,0,0,.5)]">
-              <span className="absolute left-1/2 top-0 h-[40%] w-[14%] -translate-x-1/2 rounded-b-md bg-[#8e8984]" />
-            </div>
+          </div>
+
+          {/* phone: lifts off the card on hover; shown flat on touch screens */}
+          <div className="pointer-events-none absolute bottom-[-6%] right-[5%] aspect-[390/844] w-[20%] overflow-hidden rounded-[12%/5.5%] border-[3px] border-[#121212] bg-black opacity-0 shadow-[0_35px_60px_-15px_rgba(0,0,0,.6)] transition-all duration-700 ease-out [transform:translateZ(0px)_translateY(14%)] group-hover:opacity-100 group-hover:[transform:translateZ(110px)_translateY(0)] [@media(hover:none)]:opacity-100 [@media(hover:none)]:[transform:none] motion-reduce:opacity-100 motion-reduce:[transform:none]">
+            <Image src={p.mobile} alt="" fill sizes="160px" className="object-cover object-top" />
           </div>
         </div>
-        {/* floating phone */}
-        <div className="pointer-events-none absolute bottom-[-7%] right-[6%] aspect-[390/844] w-[21%] overflow-hidden rounded-[12%/5.5%] border-[3px] border-[#121212] bg-black opacity-0 shadow-[0_35px_60px_-15px_rgba(0,0,0,.55)] transition-all duration-700 ease-out [transform:translateZ(0px)_translateY(14%)] group-hover:opacity-100 group-hover:[transform:translateZ(110px)_translateY(0)] [@media(hover:none)]:opacity-100 [@media(hover:none)]:[transform:none]">
-          <Image src={p.mobile} alt="" aria-hidden fill sizes="160px" className="object-cover object-top" />
-        </div>
-        {index !== undefined && (
-          <span className="mono absolute left-4 top-4 bg-bg/85 px-2 py-1 text-fg backdrop-blur [transform:translateZ(60px)]">
-            {String(index + 1).padStart(2, "0")}{total ? ` / ${String(total).padStart(2, "0")}` : ""}
-          </span>
-        )}
       </Tilt>
       <div className="mt-6 flex items-start justify-between gap-6">
         <div>

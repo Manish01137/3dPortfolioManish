@@ -35,6 +35,10 @@ export interface Project {
   stack: string[];
   /** Your part in it, e.g. "Design + full-stack development" or "Frontend lead, team of 3". Hidden when empty. */
   role?: string;
+  /** Card backdrop: a deep brand-tinted base and a brand glow colour (hex). */
+  brand: { base: string; glow: string };
+  /** Short description for alt text, e.g. "travel CRM" → "Joinetra travel CRM homepage on a laptop". */
+  what: string;
   /** Optional before/after screenshots (paths in /public). The case study shows a comparison slider only when both are set. */
   beforeImage?: string;
   afterImage?: string;
@@ -104,6 +108,8 @@ export const projects: Project[] = [
     headline: "Multi-tenant CRM for travel agencies",
     role: "Founder and lead developer",
     featured: true,
+    brand: { base: "#160f3a", glow: "#6d4dff" },
+    what: "travel CRM",
   }),
   make({
     slug: "mershiltech",
@@ -132,6 +138,8 @@ export const projects: Project[] = [
     headline: "500+ clients in 70+ countries",
     headlineKind: "client",
     featured: true,
+    brand: { base: "#0b1428", glow: "#c9a24a" },
+    what: "AI agency website",
   }),
   make({
     slug: "zevolution",
@@ -162,6 +170,8 @@ export const projects: Project[] = [
     headline: "94+ products across 5 collections",
     headlineKind: "client",
     featured: true,
+    brand: { base: "#100e0b", glow: "#b8934f" },
+    what: "architectural materials catalogue",
   }),
   make({
     slug: "indicolas",
@@ -189,6 +199,8 @@ export const projects: Project[] = [
     headline: "12 flavours, one video-first storefront",
     headlineKind: "client",
     featured: true,
+    brand: { base: "#2a0c08", glow: "#ff6a3d" },
+    what: "craft soda store",
   }),
   make({
     slug: "veloura-jewels",
@@ -211,6 +223,8 @@ export const projects: Project[] = [
     headline: "+55% online sales in Q1",
     headlineKind: "result",
     featured: true,
+    brand: { base: "#2a0f16", glow: "#d98ca0" },
+    what: "jewellery store",
   }),
   make({
     slug: "staylia-dxb",
@@ -232,6 +246,8 @@ export const projects: Project[] = [
     headline: "85%+ occupancy, investor dashboards",
     headlineKind: "client",
     featured: true,
+    brand: { base: "#0d1a2b", glow: "#d9b98a" },
+    what: "Dubai holiday-rental website",
   }),
   make({
     slug: "zeqon",
@@ -250,6 +266,8 @@ export const projects: Project[] = [
     tags: ["SaaS", "Motion", "Lead gen"],
     headline: "Motion-rich SaaS marketing site",
     featured: false,
+    brand: { base: "#15110c", glow: "#e0b45a" },
+    what: "SaaS website",
   }),
   make({
     slug: "go-everywhere-trips",
@@ -268,6 +286,8 @@ export const projects: Project[] = [
     tags: ["Travel", "Tours"],
     headline: "Treks, group tours and yatras",
     featured: false,
+    brand: { base: "#08222a", glow: "#2bb3c0" },
+    what: "travel tours website",
   }),
   make({
     slug: "quick-solutions",
@@ -287,6 +307,8 @@ export const projects: Project[] = [
     tags: ["IT", "Corporate"],
     headline: "Corporate site for a 500+ engineer company",
     featured: false,
+    brand: { base: "#2a0b0d", glow: "#e53935" },
+    what: "IT services website",
   }),
   make({
     slug: "shanta-samanta",
@@ -305,6 +327,8 @@ export const projects: Project[] = [
     tags: ["Portfolio", "Art"],
     headline: "A sculptor's portfolio",
     featured: false,
+    brand: { base: "#2a2520", glow: "#c9b8a0" },
+    what: "sculptor portfolio",
     screenshots: false,
   }),
   make({
@@ -324,6 +348,8 @@ export const projects: Project[] = [
     tags: ["Agency", "Social media"],
     headline: "Agency website",
     featured: false,
+    brand: { base: "#1a0a0a", glow: "#ff4d4d" },
+    what: "social media agency website",
   }),
   make({
     slug: "jaldiride-connect",
@@ -346,6 +372,8 @@ export const projects: Project[] = [
     headline: "50+ cities, 10K+ monthly visits",
     headlineKind: "client",
     featured: false,
+    brand: { base: "#1c1600", glow: "#ffd400" },
+    what: "transport landing page",
     screenshots: false,
   }),
   make({
@@ -364,6 +392,8 @@ export const projects: Project[] = [
     tags: ["Landing pages"],
     headline: "Five focused landing pages",
     featured: false,
+    brand: { base: "#12132e", glow: "#8f9cff" },
+    what: "landing pages",
     screenshots: false,
   }),
 ];

@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      <div className="mb-[clamp(2rem,5vw,4rem)]"><ParallaxCover src={p.cover} alt={p.screenshots ? `Homepage of the ${p.title} website` : `Cover artwork for ${p.title}`} /></div>
+      <div className="mb-[clamp(2rem,5vw,4rem)]"><ParallaxCover src={p.cover} alt={p.screenshots ? `${p.title} ${p.what} homepage` : `${p.title} ${p.what} cover artwork`} /></div>
 
       {/* 2 — the problem */}
       {p.challenge && (
@@ -165,10 +165,10 @@ export default async function ProjectPage({ params }: Params) {
         <Block n={n()} label="Screenshots">
           <div className="grid gap-6 md:grid-cols-12">
             <div className="relative aspect-[16/10] overflow-hidden bg-elev md:col-span-8">
-              <Image src={p.cover} alt={`Homepage of the ${p.title} website on a desktop screen`} fill sizes="(min-width:1024px) 45vw, (min-width:768px) 60vw, 92vw" className="object-cover object-top" />
+              <Image src={p.cover} alt={`${p.title} ${p.what} homepage on a desktop screen`} fill sizes="(min-width:1024px) 45vw, (min-width:768px) 60vw, 92vw" className="object-cover object-top" />
             </div>
             <div className="relative mx-auto aspect-[390/844] w-2/3 overflow-hidden bg-elev md:col-span-4 md:w-full">
-              <Image src={p.mobile} alt={`Homepage of the ${p.title} website on a phone`} fill sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 60vw" className="object-cover object-top" />
+              <Image src={p.mobile} alt={`${p.title} ${p.what} homepage on a phone`} fill sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 60vw" className="object-cover object-top" />
             </div>
           </div>
         </Block>

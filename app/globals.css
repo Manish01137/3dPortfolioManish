@@ -138,17 +138,21 @@ html[data-pre="seen"] .hero-char-in { --hero-delay: 0.1s; }
 /* First-visit preloader, pure CSS: starts at first paint, gone ~1.03s later whether or not JS has loaded.
    Same timing/easing as the old GSAP timeline: letters rise (0.45s, 25ms stagger), count 000→100 (0.7s),
    word fades at 0.7s, panel wipes up 0.68s→1.03s. */
-@property --pre-n { syntax: "<integer>"; inherits: false; initial-value: 0; }
-@counter-style pre-pad3 { system: extends decimal; pad: 3 "0"; }
 @keyframes pre-rise { from { transform: translateY(110%); } to { transform: none; } }
-@keyframes pre-count { to { --pre-n: 100; } }
+/* 000→100 counter as an odometer: each digit is a strip of numbers moved in steps (works in every browser,
+   including Safari, which doesn't animate an @property integer inside counter-reset). */
+@keyframes pre-strip { from { transform: translateY(0); } to { transform: translateY(-10em); } }
+@keyframes pre-hundreds { 0%, 99.9% { transform: translateY(0); } 100% { transform: translateY(-1em); } }
 @keyframes pre-fade { to { opacity: 0; } }
 @keyframes pre-wipe { from { clip-path: inset(0 0 0% 0); } to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 .preloader { clip-path: inset(0 0 0% 0); animation: pre-wipe 0.35s cubic-bezier(0.77, 0, 0.175, 1) 0.68s forwards; }
 .pre-letter { animation: pre-rise 0.45s cubic-bezier(0.165, 0.84, 0.44, 1) both; animation-delay: calc(var(--i) * 25ms); }
 .pre-word { animation: pre-fade 0.15s linear 0.7s forwards; }
-.pre-count { counter-reset: pre var(--pre-n); animation: pre-count 0.7s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
-.pre-count::after { content: counter(pre, pre-pad3); }
+.pre-digit { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: bottom; }
+.pre-digit > span { display: flex; flex-direction: column; }
+.pre-hundreds > span { animation: pre-hundreds 0.7s linear forwards; }
+.pre-tens > span { animation: pre-strip 0.7s steps(10, end) forwards; }
+.pre-ones > span { animation: pre-strip 0.07s steps(10, end) 10 forwards; }
 
 /* Returning visitors and reduced-motion users never see the preloader, not even before hydration. */
 html[data-pre="seen"] .preloader { display: none; }
