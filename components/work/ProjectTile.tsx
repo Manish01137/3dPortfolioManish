@@ -3,13 +3,13 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { Tilt } from "../ui/Tilt";
 
-// Desktop-only, motion-safe hover helpers (phones and reduced-motion get a static card).
-const HOVER = "[@media(hover:hover)_and_(pointer:fine)]:motion-safe";
+// Hover classes are written out in full (Tailwind only generates class names it can read literally).
+// They apply on desktop pointers only and never under reduced motion.
 
 /**
  * Editorial project card: a brand-tinted backdrop (radial glow + fine grain) inside a viewfinder frame with
- * corner ticks, and the laptop/phone floating above it. The device sits forward in 3D, so the card's tilt
- * gives a gentle parallax; on desktop hover it lifts, the glow brightens and the screenshot scrolls.
+ * corner ticks, and the laptop/phone floating above it. On desktop hover the device moves forward in 3D
+ * (gentle parallax with the card's tilt) and lifts, the glow brightens and the screenshot scrolls; flat at rest so it stays sharp.
  */
 export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingLevel = "h3", sizes = "(min-width:1024px) 50vw, 92vw" }: { p: Project; index?: number; total?: number; aspect?: string; headingLevel?: "h2" | "h3"; sizes?: string }) {
   const H = headingLevel;
@@ -22,7 +22,7 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
           {/* backdrop: brand base + soft glow + grain (clipped to the card) */}
           <div aria-hidden className="absolute inset-0 overflow-hidden" style={{ backgroundColor: base }}>
             <div
-              className={`absolute inset-0 opacity-80 transition-opacity duration-700 ${HOVER}:group-hover:opacity-100`}
+              className={`absolute inset-0 opacity-80 transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-100`}
               style={{ background: `radial-gradient(60% 55% at 50% 46%, ${glow}73 0%, ${glow}26 45%, transparent 72%), radial-gradient(120% 80% at 50% 115%, ${glow}33 0%, transparent 60%)` }}
             />
             <div className="absolute inset-0 opacity-[0.14] mix-blend-overlay" style={{ backgroundImage: "url(/noise.png)", backgroundSize: "96px 96px" }} />
@@ -43,17 +43,17 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
           )}
 
           {/* device: floats forward (parallax with the tilt) and lifts on hover */}
-          <div className={`absolute inset-0 grid place-items-center [transform:translateZ(36px)] transition-transform duration-700 ease-out ${HOVER}:group-hover:[transform:translateZ(36px)_translateY(-6px)]`}>
+          <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 ease-out [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:[transform:translateZ(36px)_translateY(-6px)]`}>
             <div className="relative w-[78%] -translate-y-[2%]">
               {/* long soft shadow under the laptop */}
-              <div aria-hidden className={`absolute -bottom-[9%] left-[4%] right-[4%] h-[14%] rounded-[50%] bg-black/55 blur-xl transition-opacity duration-700 ${HOVER}:group-hover:opacity-80`} />
+              <div aria-hidden className={`absolute -bottom-[9%] left-[4%] right-[4%] h-[14%] rounded-[50%] bg-black/55 blur-xl transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-80`} />
               <div className="relative rounded-t-[10px] bg-[#141414] p-[1.6%] pb-[2.2%] ring-1 ring-white/10">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-[3px] bg-bg">
                   <Image
                     src={p.cover}
                     alt={p.screenshots ? `${p.title} ${p.what} homepage on a laptop` : `${p.title} ${p.what} cover artwork on a laptop`}
                     fill sizes={sizes}
-                    className={`object-cover object-[50%_0%] transition-[object-position] duration-[2500ms] ease-in-out ${HOVER}:group-hover:object-[50%_100%]`}
+                    className={`object-cover object-[50%_0%] transition-[object-position] duration-[2500ms] ease-in-out [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:object-[50%_100%]`}
                   />
                 </div>
               </div>

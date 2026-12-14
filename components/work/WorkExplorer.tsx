@@ -63,7 +63,7 @@ export function WorkExplorer() {
 
       {view === "grid" ? (
         <ul className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {list.map((p, i) => <li key={p.slug} className={`work-item ${i % 2 === 1 ? "md:mt-24" : ""}`}><ProjectTile p={p} headingLevel="h2" /></li>)}
+          {list.map((p, i) => <li key={p.slug} className={`work-item ${i % 2 === 1 ? "md:mt-24" : ""}`}><ProjectTile p={p} headingLevel="h2" index={i} total={list.length} /></li>)}
         </ul>
       ) : (
         <ul className="mt-10 border-t border-line">
