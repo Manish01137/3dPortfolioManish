@@ -1,95 +1,66 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion, isFinePointer } from "@/lib/gsap";
-import { Magnetic } from "../ui/Magnetic";
+import { gsap, useGSAP, prefersReducedMotion, SCRUB } from "@/lib/gsap";
+import { Button } from "../ui/Button";
+import { BrowserShot } from "../ui/BrowserShot";
 import { Marquee } from "../ui/Marquee";
 import { site } from "@/content/site";
-import { projects } from "@/content/projects";
+import { getProject } from "@/content/projects";
 
-// Real screenshots only for the ring
-const ring = ["veloura-jewels", "joinetra", "indicolas", "zevolution", "mershiltech", "staylia-dxb", "zeqon", "go-everywhere-trips", "glowrithm-media", "quick-solutions"]
-  .map((s) => projects.find((p) => p.slug === s)!);
+// Real screenshots, fanned out around the middle one (rot in degrees, y = drop in % of the card's height)
+const fan = [
+  { slug: "veloura-jewels", rot: -9, y: 30, z: 1, cls: "hidden md:block" },
+  { slug: "mershiltech", rot: -4.5, y: 10, z: 2, cls: "" },
+  { slug: "joinetra", rot: 0, y: 0, z: 3, cls: "" },
+  { slug: "go-everywhere-trips", rot: 4.5, y: 10, z: 2, cls: "" },
+  { slug: "indicolas", rot: 9, y: 30, z: 1, cls: "hidden md:block" },
+].map((f) => ({ ...f, p: getProject(f.slug)! }));
 
-/** Dark closing CTA with a rotating 3D ring of real project screenshots. */
+/** Dark closing call to action: one clear message and two buttons above a fan of real project screenshots. */
 export function CTA() {
   const root = useRef<HTMLElement>(null);
-  const wheel = useRef<HTMLDivElement>(null);
   useGSAP(() => {
-    gsap.from(".cta-line", { yPercent: 110, duration: 1.2, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: root.current, start: "top 70%", once: true } });
     if (prefersReducedMotion()) return;
-    // starts paused: the trigger below only plays it while the section is on screen (it used to spin from page load)
-    const spin = gsap.to(wheel.current, { rotationY: "-=360", duration: 60, repeat: -1, ease: "none", paused: true });
-    let hovering = false; // while the pointer is over the ring it eases to a stop, so cards are easy to click
-    // scroll velocity speeds the ring up for a moment
-    ScrollTrigger.create({
-      trigger: root.current, start: "top bottom", end: "bottom top",
-      onUpdate: (s) => {
-        if (hovering) return;
-        gsap.to(spin, { timeScale: 1 + Math.min(Math.abs(s.getVelocity()) / 250, 6), duration: 0.3, overwrite: true, onComplete: () => { gsap.to(spin, { timeScale: 1, duration: 1.4, ease: "power2.out" }); } });
-      },
-      onToggle: (s) => (s.isActive ? spin.play() : spin.pause()),
+    gsap.from(".cta-line", { yPercent: 115, duration: 1.2, stagger: 0.1, ease: "expo.out", scrollTrigger: { trigger: root.current, start: "top 70%", once: true } });
+    gsap.from(".cta-in", { y: 30, opacity: 0, duration: 1, stagger: 0.1, delay: 0.25, ease: "power3.out", scrollTrigger: { trigger: root.current, start: "top 70%", once: true } });
+    // the fan opens from a closed deck as it scrolls in
+    gsap.utils.toArray<HTMLElement>(".fan-card").forEach((c, i) => {
+      const off = i - (fan.length - 1) / 2;
+      gsap.fromTo(c, { xPercent: off * -62, yPercent: 45, rotation: 0 }, { xPercent: 0, yPercent: fan[i].y, rotation: fan[i].rot, ease: "none", scrollTrigger: { trigger: ".fan", start: "top 100%", end: "top 45%", scrub: SCRUB() } });
     });
-    if (!isFinePointer()) return;
-    const el = root.current!;
-    const stage = el.querySelector<HTMLElement>(".ring-stage")!;
-    const tilt = gsap.quickTo(".ring-tilt", "rotationX", { duration: 1, ease: "power3" });
-    const move = (e: PointerEvent) => tilt(-6 - (e.clientY / innerHeight - 0.5) * 12);
-    const enter = () => { hovering = true; gsap.to(spin, { timeScale: 0, duration: 0.8, ease: "power3.out", overwrite: true }); };
-    const leave = () => { hovering = false; gsap.to(spin, { timeScale: 1, duration: 1.2, ease: "power2.inOut", overwrite: true }); };
-    el.addEventListener("pointermove", move);
-    stage.addEventListener("pointerenter", enter);
-    stage.addEventListener("pointerleave", leave);
-    return () => {
-      el.removeEventListener("pointermove", move);
-      stage.removeEventListener("pointerenter", enter);
-      stage.removeEventListener("pointerleave", leave);
-    };
   }, { scope: root });
 
   return (
-    <section ref={root} aria-label="Start a project" className="theme-dark overflow-hidden pt-[var(--section)]">
-      <div className="container-x text-center">
+    <section ref={root} aria-label="Start a project" className="theme-dark relative overflow-hidden pt-[var(--section)]">
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[75%] bg-[radial-gradient(60%_75%_at_50%_100%,rgba(232,163,23,.34),rgba(232,163,23,.08)_55%,transparent_78%)]" />
+      <div className="container-x relative text-center">
         <p className="mono text-muted"><span aria-hidden>[ </span>Next step<span aria-hidden> ]</span></p>
         <h2 className="mt-6 font-display text-[clamp(2.8rem,8vw,8.5rem)] font-medium leading-[0.95] tracking-[-0.055em]">
-          <span className="block overflow-hidden"><span className="cta-line block">Let&apos;s talk about</span></span>{" "}
-          <span className="block overflow-hidden"><span className="cta-line block">your <em className="font-normal text-sig-ink">project</em></span></span>
+          <span className="-mb-[0.18em] block overflow-hidden pb-[0.18em]"><span className="cta-line block">Let&apos;s talk about</span></span>{" "}
+          <span className="-mb-[0.18em] block overflow-hidden pb-[0.18em]"><span className="cta-line block">your <em className="font-normal text-sig-ink">project</em></span></span>
         </h2>
-        <div className="relative z-10 mt-12 flex justify-center">
-          <Magnetic strength={0.4}>
-            <Link href="/contact" className="grid h-40 w-40 place-items-center rounded-full bg-accent text-center font-display text-lg font-medium text-[var(--accent-fg)] transition-transform duration-500 hover:scale-110 sm:h-48 sm:w-48">
-              Start a<br />project ↗
+        <p className="cta-in mx-auto mt-8 max-w-lg text-lg text-muted">Tell me what you need. You get a reply within 24 hours and a fixed quote before any work starts.</p>
+        <div className="cta-in mt-9 flex flex-wrap justify-center gap-3">
+          <Button href="/contact" variant="solid">Start a project ↗</Button>
+          <Button href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Manish, I saw your portfolio and I'd like to talk about a project.")}`} external>WhatsApp me</Button>
+        </div>
+      </div>
+
+      <div className="fan relative mx-auto mt-16 flex h-[clamp(170px,25vw,400px)] justify-center lg:mt-20">
+        {fan.map(({ p, rot, y, z, cls }) => (
+          <div key={p.slug} className={`fan-card relative -mx-[5vw] w-[46vw] shrink-0 md:-mx-[2.4vw] md:w-[26vw] ${cls}`} style={{ zIndex: z, transform: `translateY(${y}%) rotate(${rot}deg)` }}>
+            <Link href={`/work/${p.slug}`} data-cursor="OPEN" aria-label={`${p.title} case study`} className="block transition-transform duration-500 ease-out motion-safe:hover:-translate-y-5">
+              <BrowserShot src={p.cover} alt="" sizes="(min-width:768px) 28vw, 48vw" className="ring-1 ring-white/15" />
             </Link>
-          </Magnetic>
-        </div>
-      </div>
-
-      {/* 3D ring */}
-      <div className="ring-stage relative mt-4 h-[clamp(260px,34vw,520px)]" style={{ perspective: "1400px", ["--w" as string]: "clamp(150px, 19vw, 300px)" }}>
-        <div className="ring-tilt preserve-3d absolute inset-0" style={{ transform: "rotateX(-6deg)" }}>
-          <div ref={wheel} className="preserve-3d absolute left-1/2 top-1/2 h-0 w-0">
-            {ring.map((p, i) => (
-              <Link
-                key={p.slug}
-                href={`/work/${p.slug}`}
-                data-cursor="OPEN"
-                aria-label={p.title}
-                className="group absolute block aspect-[16/10] overflow-hidden backface-hidden"
-                style={{ width: "var(--w)", left: "calc(var(--w) / -2)", top: "calc(var(--w) * -0.3125)", transform: `rotateY(${(i * 360) / ring.length}deg) translateZ(calc(var(--w) * 1.72))` }}
-              >
-                <Image src={p.cover} alt="" aria-hidden fill sizes="(max-width:768px) 40vw, 20vw" quality={60} className="object-cover object-top transition-transform duration-700 group-hover:scale-110" />
-                <span className="mono absolute bottom-2 left-2 bg-black/70 px-2 py-1 text-[0.6rem] text-white opacity-0 transition-opacity group-hover:opacity-100">{p.title}</span>
-              </Link>
-            ))}
           </div>
-        </div>
+        ))}
       </div>
 
-      <div className="mt-10 border-y border-line py-6">
+      <div className="relative z-10 border-y border-line bg-bg py-6">
         <Marquee duration={45} className="mono text-sm text-muted sm:text-base">
           {site.serviceMarquee.map((s) => (
-            <span key={s} className="flex items-center"><span className="mx-6">{s}</span><span className="text-accent" aria-hidden>✦</span></span>
+            <span key={s} className="flex items-center"><span className="mx-6">{s}</span><span className="text-sig" aria-hidden>✦</span></span>
           ))}
         </Marquee>
       </div>

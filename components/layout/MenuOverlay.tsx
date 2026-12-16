@@ -4,7 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useMenu } from "@/lib/menu";
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { site } from "@/content/site";
 import { Scramble } from "../ui/Scramble";
 import { projects } from "@/content/projects";
@@ -22,23 +22,36 @@ export function MenuOverlay() {
   // close on route change
   useEffect(() => { setOpen(false); }, [path, setOpen]);
 
-  useEffect(() => {
+  // One timeline, played to open and reversed to close, so it can be interrupted at any point.
+  // A marigold circle grows out of the menu button, the dark panel follows it, then the letters rise.
+  const tl = useRef<gsap.core.Timeline | null>(null);
+  useGSAP(() => {
     const el = root.current!;
-    const reduce = prefersReducedMotion();
+    tl.current = gsap.timeline({ paused: true, onReverseComplete: () => { el.style.visibility = "hidden"; } })
+      .fromTo(".menu-wipe", { "--r": "0%" }, { "--r": "150%", duration: 1.05, ease: "power3.inOut" }, 0)
+      .fromTo(".menu-panel", { "--r": "0%" }, { "--r": "150%", duration: 1.05, ease: "power3.inOut" }, 0.13)
+      .fromTo(".menu-char", { yPercent: 115, rotation: 7 }, { yPercent: 0, rotation: 0, duration: 0.85, ease: "power4.out", stagger: { amount: 0.32 } }, 0.6)
+      .fromTo(".menu-no", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.05 }, 0.8)
+      .fromTo(".menu-preview", { clipPath: "inset(100% 0% 0% 0% round 20px)", y: 40 }, { clipPath: "inset(0% 0% 0% 0% round 20px)", y: 0, duration: 0.9, ease: "power4.out" }, 0.75)
+      .fromTo(".menu-foot", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.95);
+  }, { scope: root });
+
+  useEffect(() => {
+    const el = root.current!, t = tl.current!, reduce = prefersReducedMotion();
     if (open) {
+      const b = document.querySelector("[aria-controls='menu-overlay']")!.getBoundingClientRect();
+      el.style.setProperty("--cx", `${b.left + b.width / 2}px`);
+      el.style.setProperty("--cy", `${b.top + b.height / 2}px`);
       el.style.visibility = "visible";
       window.__lenis?.stop();
       document.body.style.overflow = "hidden";
-      const focusFirst = () => (el.querySelector("a") as HTMLElement | null)?.focus({ preventScroll: true });
-      gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: reduce ? 0 : 0.8, ease: "power4.inOut", onComplete: focusFirst });
-      if (!reduce) {
-        gsap.fromTo(".menu-line", { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.07, ease: "power4.out", delay: 0.35 });
-        gsap.fromTo(".menu-foot", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.7, stagger: 0.08 });
-      }
+      if (reduce) t.progress(1); else t.timeScale(1).play();
+      el.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     } else if (!first.current) {
       window.__lenis?.start();
       document.body.style.overflow = "";
-      gsap.to(el, { clipPath: "inset(0 0 100% 0)", duration: reduce ? 0 : 0.6, ease: "power4.inOut", onComplete: () => { el.style.visibility = "hidden"; } });
+      setHover(null);
+      if (reduce) { t.progress(0); el.style.visibility = "hidden"; } else t.timeScale(1.7).reverse();
     }
     first.current = false;
   }, [open]);
@@ -58,6 +71,8 @@ export function MenuOverlay() {
     return () => window.removeEventListener("keydown", key);
   }, [open, setOpen]);
 
+  const circle = { clipPath: "circle(var(--r, 0%) at var(--cx, 90%) var(--cy, 40px))" };
+  const shot = hover === null ? 0 : hover % thumbs.length;
   return (
     <div
       id="menu-overlay"
@@ -66,33 +81,38 @@ export function MenuOverlay() {
       aria-modal="true"
       aria-label="Site menu"
       aria-hidden={!open}
-      style={{ visibility: "hidden", clipPath: "inset(0 0 100% 0)" }}
-      className="fixed inset-0 z-50 overflow-hidden bg-bg"
+      data-theme="dark"
+      style={{ visibility: "hidden" }}
+      className="fixed inset-0 z-50 text-fg"
     >
-      {/* animated gradient backdrop (video-free fallback) */}
-      <div aria-hidden className="absolute inset-0 opacity-60" style={{ background: "linear-gradient(120deg, color-mix(in srgb, var(--accent) 22%, var(--bg)), var(--bg) 40%, color-mix(in srgb, var(--accent) 10%, var(--bg)) 80%)", backgroundSize: "300% 300%", animation: "gradient-pan 16s ease infinite", animationPlayState: open ? "running" : "paused" }} />
-      <div className="container-x relative flex h-full flex-col justify-between pb-8 pt-28">
+      <div aria-hidden className="menu-wipe absolute inset-0 bg-sig" style={circle} />
+      <div className="menu-panel absolute inset-0 overflow-y-auto bg-bg" style={circle}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_100%_0%,rgba(232,163,23,.16),transparent_70%)]" />
+      <div className="container-x relative flex min-h-full flex-col justify-between gap-8 pb-8 pt-24">
         <nav aria-label="Primary" className="my-auto">
-          <ul>
+          <ul className="group/nav" onMouseLeave={() => setHover(null)}>
             {site.nav.map((l, i) => (
-              <li key={l.href} className="overflow-hidden" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+              <li key={l.href} onMouseEnter={() => setHover(i)}>
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
+                  aria-label={l.label}
                   aria-current={path === l.href ? "page" : undefined}
-                  className="menu-line group flex items-baseline gap-4 py-1 font-display text-[clamp(2.5rem,12vw,8.5rem)] font-medium leading-[1.02] tracking-[-0.05em] transition-all duration-300 hover:translate-x-3 hover:text-sig-ink"
+                  className="group flex w-fit items-baseline gap-4 font-display text-[clamp(2.6rem,min(12vw,11.5svh),7.5rem)] font-medium leading-[1.02] tracking-[-0.05em] transition-[color,opacity] duration-300 hover:text-sig-ink group-has-[a:hover]/nav:[&:not(:hover)]:opacity-35 sm:gap-6"
                 >
-                  <span className="mono text-muted text-xs sm:text-sm">/ {pad(i + 1)}</span>
-                  {l.label}
-                  {path === l.href && <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />}
+                  <span aria-hidden className="menu-no mono w-8 text-xs tracking-normal text-muted sm:text-sm">{pad(i + 1)}</span>
+                  <span aria-hidden className="-mb-[0.14em] flex overflow-hidden pb-[0.14em] transition-transform duration-500 ease-out motion-safe:group-hover:translate-x-4">
+                    {[...l.label].map((c, k) => <span key={k} className="menu-char inline-block origin-bottom-left">{c}</span>)}
+                  </span>
+                  {path === l.href && <span className="h-2.5 w-2.5 self-center rounded-full bg-sig" aria-hidden />}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div aria-hidden className="pointer-events-none absolute right-[var(--pad)] top-1/2 hidden w-[26vw] max-w-md -translate-y-1/2 lg:block">
+        <div aria-hidden className="menu-preview pointer-events-none absolute right-[var(--pad)] top-[46%] hidden aspect-[16/10] w-[34vw] max-w-xl -translate-y-1/2 overflow-hidden rounded-[1.25rem] lg:block">
           {thumbs.map((p, i) => (
-            <Image key={p.slug} src={p.cover} alt="" width={800} height={500} sizes="26vw" className={`absolute inset-x-0 top-0 aspect-[16/10] w-full object-cover transition-all duration-500 ${hover === i ? "scale-100 opacity-100" : "scale-95 opacity-0"}`} />
+            <Image key={p.slug} src={p.cover} alt="" fill sizes="34vw" className={`object-cover object-top transition-[opacity,transform] duration-700 ease-out ${shot === i ? "scale-100 opacity-100" : "scale-110 opacity-0"}`} />
           ))}
         </div>
         <div className="menu-foot grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
@@ -109,6 +129,7 @@ export function MenuOverlay() {
           </div>
           <p className="max-w-xs text-muted sm:text-right sm:ml-auto">{site.menuTagline}</p>
         </div>
+      </div>
       </div>
     </div>
   );

@@ -17,6 +17,7 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   const [time, setTime] = useState("");
+  const [onDark, setOnDark] = useState(false); // a dark section is behind the header
   const last = useRef(0);
 
   useEffect(() => {
@@ -25,6 +26,7 @@ export function Header() {
       setSolid(y > 80);
       setHidden(y > last.current && y > 200);
       last.current = y;
+      setOnDark([...document.querySelectorAll("main .theme-dark")].some((s) => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }));
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -39,7 +41,8 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[60] transition-[transform,background-color] duration-500 ${hidden && !open ? "-translate-y-full" : ""} ${solid && !open ? "bg-bg/60 backdrop-blur-md" : ""}`}
+      data-theme={open || onDark ? "dark" : undefined}
+      className={`fixed inset-x-0 top-0 z-[60] text-fg transition-[transform,background-color,color] duration-500 ${hidden && !open ? "-translate-y-full" : ""} ${solid && !open ? "bg-bg/75 backdrop-blur-md" : ""}`}
     >
       <div className="container-x flex h-20 items-center justify-between">
         <Link href="/" aria-label="Manish Beniwal — home" onClick={() => setOpen(false)} data-cursor="HOME"><Brand /></Link>
@@ -57,10 +60,14 @@ export function Header() {
             onClick={() => setOpen(!open)}
             className="group flex h-11 items-center gap-3 rounded-full border border-line pl-5 pr-4 transition-colors hover:border-accent"
           >
-            <span className="mono hidden sm:inline">{open ? "Close" : "Menu"}</span>
+            {/* label rolls from Menu to Close; the two bars spin into a cross */}
+            <span className="mono hidden h-[1.4em] overflow-hidden leading-[1.4] sm:block" aria-hidden>
+              <span className={`flex flex-col transition-transform duration-700 ease-[cubic-bezier(.76,0,.24,1)] motion-reduce:transition-none ${open ? "-translate-y-1/2" : ""}`}><span>Menu</span><span>Close</span></span>
+            </span>
             <span className="relative block h-3 w-6" aria-hidden>
-              <span className={`absolute left-0 h-[1.5px] w-full bg-current transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 h-[1.5px] w-full bg-current transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-full"}`} />
+              {[0, 1].map((k) => (
+                <span key={k} className={`absolute left-0 top-1/2 h-[1.5px] w-full bg-current transition-transform duration-700 ease-[cubic-bezier(.76,0,.24,1)] motion-reduce:transition-none ${open ? (k ? "-rotate-[135deg]" : "rotate-[135deg] scale-x-100") : k ? "translate-y-[4px] group-hover:translate-x-1" : "-translate-y-[4px] group-hover:-translate-x-1"}`} />
+              ))}
             </span>
           </button>
         </div>
