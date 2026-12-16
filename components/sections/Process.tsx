@@ -1,11 +1,11 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, SCRUB } from "@/lib/gsap";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SplitHeading } from "../ui/SplitHeading";
 import { process } from "@/content/stats";
 
-/** Perspective list: rows rise in, then tip back in 3D (rotateX + blur) as they leave the top. */
+/** Perspective list: rows rise in, then tip back in 3D (rotateX + fade) as they leave the top. */
 export function Process({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
@@ -14,8 +14,8 @@ export function Process({ n }: { n?: string }) {
       const inner = item.querySelector(".persp-inner");
       gsap.fromTo(inner, { opacity: 0, y: 60, rotationX: -25 }, { opacity: 1, y: 0, rotationX: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: item, start: "top 85%", once: true } });
       gsap.to(inner, {
-        rotationX: 32, opacity: 0.25, filter: "blur(4px)", ease: "none",
-        scrollTrigger: { trigger: item, start: "top 22%", end: "bottom top", scrub: 0.6 },
+        rotationX: 32, opacity: 0.2, ease: "none",
+        scrollTrigger: { trigger: item, start: "top 22%", end: "bottom top", scrub: SCRUB() },
       });
     });
   }, { scope: root });

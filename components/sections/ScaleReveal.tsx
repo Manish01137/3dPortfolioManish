@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion, SCRUB } from "@/lib/gsap";
 import { Marquee } from "../ui/Marquee";
 import { site } from "@/content/site";
 import { getProject } from "@/content/projects";
@@ -18,7 +18,7 @@ export function ScaleReveal() {
     const mobile = window.innerWidth < 768;
     const start = mobile ? "inset(33% 16% 33% 16%)" : "inset(31% 37% 31% 37%)";
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: root.current, start: "top top", end: "+=140%", pin: true, scrub: 1 },
+      scrollTrigger: { trigger: root.current, start: "top top", end: "+=140%", pin: true, anticipatePin: 1, scrub: SCRUB() },
     });
     tl.fromTo(".sr-media", { clipPath: start }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 1 }, 0)
       .fromTo(".sr-media img", { scale: 1.45 }, { scale: 1, ease: "power2.inOut", duration: 1 }, 0)
@@ -39,7 +39,7 @@ export function ScaleReveal() {
         ))}
       </div>
       <div className="sr-media absolute inset-0 overflow-hidden">
-        <Image src={hero.cover} alt={`${hero.title} ${hero.what} homepage`} fill sizes="100vw" className="object-cover" />
+        <Image src={hero.cover} alt={`${hero.title} ${hero.what} homepage`} fill sizes="100vw" className="object-cover will-change-transform" />
         <div className="sr-shade absolute inset-0 bg-black/45" />
       </div>
       <div className="persp-1000 container-x relative z-10 grid h-full w-full grid-cols-2 items-center gap-6 text-white lg:grid-cols-3">

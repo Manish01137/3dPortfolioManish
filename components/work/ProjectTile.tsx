@@ -25,7 +25,7 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
               className={`absolute inset-0 opacity-80 transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-100`}
               style={{ background: `radial-gradient(60% 55% at 50% 46%, ${glow}73 0%, ${glow}26 45%, transparent 72%), radial-gradient(120% 80% at 50% 115%, ${glow}33 0%, transparent 60%)` }}
             />
-            <div className="absolute inset-0 opacity-[0.14] mix-blend-overlay" style={{ backgroundImage: "url(/noise.png)", backgroundSize: "96px 96px" }} />
+            <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "url(/noise.png)", backgroundSize: "96px 96px" }} />
             <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_50%,transparent_55%,rgba(0,0,0,.35)_100%)]" />
           </div>
 
@@ -46,7 +46,7 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
           <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 ease-out [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:[transform:translateZ(36px)_translateY(-6px)]`}>
             <div className="relative w-[78%] -translate-y-[2%]">
               {/* long soft shadow under the laptop */}
-              <div aria-hidden className={`absolute -bottom-[9%] left-[4%] right-[4%] h-[14%] rounded-[50%] bg-black/55 blur-xl transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-80`} />
+              <div aria-hidden className={`absolute -bottom-[13%] -left-[4%] -right-[4%] h-[24%] bg-[radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.28)_45%,transparent)] transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-80`} />
               <div className="relative rounded-t-[10px] bg-[#141414] p-[1.6%] pb-[2.2%] ring-1 ring-white/10">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-[3px] bg-bg">
                   <Image

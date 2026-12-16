@@ -39,7 +39,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[60] transition-all duration-500 ${hidden && !open ? "-translate-y-full" : ""} ${solid && !open ? "bg-bg/60 backdrop-blur-md" : ""}`}
+      className={`fixed inset-x-0 top-0 z-[60] transition-[transform,background-color] duration-500 ${hidden && !open ? "-translate-y-full" : ""} ${solid && !open ? "bg-bg/60 backdrop-blur-md" : ""}`}
     >
       <div className="container-x flex h-20 items-center justify-between">
         <Link href="/" aria-label="Manish Beniwal — home" onClick={() => setOpen(false)} data-cursor="HOME"><Brand /></Link>
