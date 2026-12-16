@@ -158,7 +158,7 @@ export function Hero() {
       // fromTo + immediateRender:false so this scrubbed exit never fights the entrance tween
       const exitChars = chars;
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: section, start: "top top", end: "+=220%", pin: true, anticipatePin: 1, scrub: SCRUB(), refreshPriority: 1, onUpdate: (s) => { state.p = s.progress; onDemand?.(); } },
+        scrollTrigger: { trigger: section, start: "top top", end: "+=140%", pin: true, anticipatePin: 1, scrub: SCRUB(), refreshPriority: 1, onUpdate: (s) => { state.p = s.progress; onDemand?.(); } },
       });
       tl.fromTo(exitChars, { opacity: 1, z: 0, rotationX: 0, yPercent: 0 }, { opacity: 0, z: 400, rotationX: 70, yPercent: -40, stagger: { each: 0.02, from: "center" }, duration: 0.35, ease: "power2.in", immediateRender: false }, 0.02)
         .fromTo(".hero-fade, .hero-bottom", { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, 0.05)

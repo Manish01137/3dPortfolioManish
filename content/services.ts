@@ -15,7 +15,7 @@ export const services: Service[] = [
     description: "React, Next.js and Vite builds that are fast, SEO-ready and engineered around conversion.",
     tags: ["React", "Next.js", "Vite", "SEO"],
     from: "From ₹15,000",
-    image: "zeqon",
+    image: "mershiltech",
   },
   {
     n: "02",

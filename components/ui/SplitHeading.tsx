@@ -20,6 +20,7 @@ export function SplitHeading({ as: Tag = "h2", id, className = "", children, tri
       split = SplitText.create(el, {
         type: "lines",
         mask: "lines",
+        linesClass: "sh-line", // → .sh-line-mask in globals.css leaves room for descenders (g, y, p)
         autoSplit: true,
         onSplit: (self) => {
           el.style.visibility = "visible";

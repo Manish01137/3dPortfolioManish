@@ -18,7 +18,7 @@ export function ScaleReveal() {
     const mobile = window.innerWidth < 768;
     const start = mobile ? "inset(33% 16% 33% 16%)" : "inset(31% 37% 31% 37%)";
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: root.current, start: "top top", end: "+=140%", pin: true, anticipatePin: 1, scrub: SCRUB() },
+      scrollTrigger: { trigger: root.current, start: "top top", end: "+=85%", pin: true, anticipatePin: 1, scrub: SCRUB() },
     });
     tl.fromTo(".sr-media", { clipPath: start }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.inOut", duration: 1 }, 0)
       .fromTo(".sr-media img", { scale: 1.45 }, { scale: 1, ease: "power2.inOut", duration: 1 }, 0)

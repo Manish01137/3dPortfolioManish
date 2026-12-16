@@ -23,7 +23,16 @@ export function MobileActionBar() {
     return () => io.disconnect();
   }, [path]);
 
-  const hidden = formInView || menuOpen;
+  // the first screen has its own buttons, so the bar waits until the visitor scrolls
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > window.innerHeight * 0.4);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [path]);
+
+  const hidden = !scrolled || formInView || menuOpen;
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(messageFor(path))}`;
   const btn = "flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full text-[0.95rem] font-medium";
 

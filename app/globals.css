@@ -127,6 +127,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* Split text: hidden until JS has split it (noscript restores) */
 .js-split { visibility: hidden; }
+.sh-line-mask { padding-bottom: 0.18em; margin-bottom: -0.18em; }
 html[data-pre="seen"] .split-ready { visibility: hidden; }
 /* Hero name entrance. Pure CSS so the heading is painted from the first frame (good LCP) instead of after JS.
    First visit: starts as the ~1s preloader wipes away. Returning visit (no preloader): starts at once. */

@@ -36,7 +36,7 @@ export function Timeline({ n }: { n?: string }) {
         x: () => -dist(),
         ease: "none",
         scrollTrigger: {
-          trigger: section, start: "top top", end: () => `+=${dist()}`, pin: true, anticipatePin: 1, scrub: SCRUB(), invalidateOnRefresh: true,
+          trigger: section, start: "top top", end: () => `+=${dist() * 0.65}`, pin: true, anticipatePin: 1, scrub: SCRUB(), invalidateOnRefresh: true,
           onUpdate: (s) => gsap.set(bar, { scaleX: s.progress }),
         },
       });

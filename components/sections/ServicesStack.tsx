@@ -2,69 +2,83 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SplitHeading } from "../ui/SplitHeading";
 import { Scramble } from "../ui/Scramble";
+import { Button } from "../ui/Button";
+import { Tag } from "../ui/Tag";
 import { services } from "@/content/services";
 import { getProject } from "@/content/projects";
 import { site } from "@/content/site";
 
-/** Full-screen service slides that stack: each pins, the next slides over, the previous sinks back in 3D. */
+/**
+ * Services as a stack of cards: text on one side, a crisp screenshot in a browser window on the other (never text over
+ * a photo). Desktop: cards stick and the next slides over while the previous eases back. Phones: a plain list.
+ */
 export function ServicesStack({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
-    if (prefersReducedMotion()) return;
-    const panels = gsap.utils.toArray<HTMLElement>(".svc-panel");
-    panels.forEach((panel, i) => {
-      const next = panels[i + 1];
-      const inner = panel.querySelector(".svc-inner");
-      if (next) {
-        gsap.to(inner, {
-          scale: 0.86, rotationX: 8, yPercent: -4, transformPerspective: 1400, transformOrigin: "50% 0%", ease: "none",
-          scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true },
-        });
-        gsap.to(panel.querySelector(".svc-dim"), { opacity: 0.75, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: true } });
-      }
-      gsap.fromTo(panel.querySelector(".svc-title"), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, ease: "power3.out", scrollTrigger: { trigger: panel, start: "top 70%", end: "top 10%", scrub: true } });
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>(".svc-card", root.current);
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        const st = { trigger: next, start: "top bottom", end: "top 20%", scrub: true as const };
+        if (next) gsap.to(card.querySelector(".svc-inner"), { scale: 0.94, transformOrigin: "50% 0%", ease: "none", scrollTrigger: st });
+        // the browser window glides up into place as its card arrives
+        gsap.from(card.querySelector(".svc-window"), { yPercent: 14, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top 20%", scrub: true } });
+      });
     });
+    return () => mm.revert();
   }, { scope: root });
 
   return (
     <section id="services" ref={root} className="scroll-mt-20 pt-[var(--section)]">
-      <div className="container-x mb-16 flex flex-wrap items-end justify-between gap-6">
+      <div className="container-x mb-12 flex flex-wrap items-end justify-between gap-6 lg:mb-16">
         <div>
           <Eyebrow n={n}>Services</Eyebrow>
           <SplitHeading className="t-h2 mt-6 max-w-4xl">Where design meets engineering.</SplitHeading>
         </div>
         <Link href="/services" className="mono inline-flex min-h-11 items-center gap-2 hover:text-sig-ink"><Scramble text="Pricing & FAQ" /> →</Link>
       </div>
-      <div>
+      <div className="container-x space-y-5 lg:space-y-[10svh]">
         {services.map((s, i) => {
           const p = getProject(s.image);
           return (
-            <article key={s.n} className="svc-panel sticky top-0 h-[100svh] overflow-hidden" aria-labelledby={`svc-t-${i}`}>
-              <div className="svc-inner theme-dark relative h-full w-full overflow-hidden">
-                {p && <Image src={p.cover} alt="" aria-hidden fill sizes="100vw" className="object-cover opacity-70" />}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75" />
-                <div className="svc-dim pointer-events-none absolute inset-0 bg-black opacity-0" />
-                <div className="container-x relative flex h-full w-full flex-col justify-between py-24 text-white sm:py-28">
-                  <div className="mono flex justify-between text-white/70"><span>[ {s.n} ]</span><span>{String(services.length).padStart(2, "0")} services</span></div>
-                  <div className="grid items-center gap-8 lg:grid-cols-12">
-                    <ul className="mono order-2 space-y-1 text-[0.7rem] text-white/75 lg:order-1 lg:col-span-3">{s.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                    <h3 id={`svc-t-${i}`} className="svc-title order-1 font-display text-[clamp(2.4rem,6vw,6rem)] font-medium leading-[0.95] tracking-[-0.05em] lg:order-2 lg:col-span-6 lg:text-center">{s.title}</h3>
-                    <div className="order-3 lg:col-span-3 lg:text-right">
-                      <p className="text-white/80">{s.description}</p>
-                      <p className="mono mt-4 text-[var(--accent)]">{s.from}</p>
-                    </div>
+            <article key={s.n} className="svc-card lg:sticky" style={{ top: `calc(13svh + ${i * 12}px)` }} aria-labelledby={`svc-t-${i}`}>
+              <div className="svc-inner grid overflow-hidden rounded-[1.25rem] border border-line bg-elev lg:h-[min(70svh,660px)] lg:grid-cols-12 lg:shadow-[0_-12px_40px_-24px_rgba(0,0,0,.3)]">
+                <div className="order-2 flex flex-col justify-between gap-8 p-6 sm:p-9 lg:order-1 lg:col-span-5 lg:p-12">
+                  <p className="mono text-muted">{s.n} / {String(services.length).padStart(2, "0")}</p>
+                  <div>
+                    <h3 id={`svc-t-${i}`} className="font-display text-[clamp(1.9rem,3.3vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.045em]">{s.title}</h3>
+                    <p className="mt-5 max-w-md text-muted lg:text-lg">{s.description}</p>
+                    <ul className="mt-6 flex flex-wrap gap-2">{s.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}</ul>
                   </div>
-                  <p className="mono text-white/75">{i === services.length - 1 ? site.paymentsNote : "Scroll ↓"}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-5 border-t border-line pt-6">
+                    <p className="font-display max-w-[16rem] text-xl font-medium leading-snug tracking-[-0.03em]">{s.from}</p>
+                    <Button href="/contact" magnetic={false}>Get a quote</Button>
+                  </div>
                 </div>
+                {p && (
+                  <div className="relative order-1 aspect-[4/3] overflow-hidden sm:aspect-[16/9] lg:order-2 lg:col-span-7 lg:aspect-auto" style={{ backgroundColor: p.brand.base, backgroundImage: `radial-gradient(80% 70% at 70% 20%, ${p.brand.glow}66, transparent 75%)` }}>
+                    <div className="svc-window absolute left-[9%] top-[14%] w-[112%] overflow-hidden rounded-xl bg-[#f4f2ef] shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)]">
+                      <div aria-hidden className="flex h-6 items-center gap-1.5 px-3 sm:h-8 sm:px-4">
+                        {[0, 1, 2].map((d) => <span key={d} className="h-2 w-2 rounded-full bg-black/15 sm:h-2.5 sm:w-2.5" />)}
+                      </div>
+                      <div className="relative aspect-[16/10]">
+                        <Image src={p.cover} alt={`${p.title} ${p.what} homepage`} fill sizes="(min-width:1024px) 65vw, 105vw" className="object-cover object-top" />
+                      </div>
+                    </div>
+                    <p className="mono absolute left-[9%] top-[5.5%] text-[0.62rem] text-white/75">{p.title}</p>
+                  </div>
+                )}
               </div>
             </article>
           );
         })}
       </div>
+      <p className="container-x mono mt-10 text-muted">{site.paymentsNote}</p>
     </section>
   );
 }
