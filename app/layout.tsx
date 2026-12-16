@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { MenuProvider } from "@/lib/menu";
@@ -51,9 +51,13 @@ const siteLd = {
 };
 
 // Manrope for display + body, JetBrains Mono for labels and the giant wordmarks.
-const display = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-display", display: "swap" });
+// Fonts live in app/fonts (SIL Open Font License), so builds never depend on Google Fonts being reachable.
+// The "-ext" files only hold extra characters, mainly ₹; unicode-range means they load just when one is used.
+const display = localFont({ src: "./fonts/Manrope.woff2", weight: "400 600", variable: "--f-display", display: "swap" });
+const displayExt = localFont({ src: "./fonts/Manrope-ext.woff2", weight: "400 600", variable: "--f-display-ext", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4" }] });
 // Variable (100–800) so the footer wordmark can animate weight; mono keeps every glyph the same width, so nothing reflows.
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", display: "swap" });
+const mono = localFont({ src: "./fonts/JetBrainsMono.woff2", weight: "100 800", variable: "--f-mono", display: "swap" });
+const monoExt = localFont({ src: "./fonts/JetBrainsMono-ext.woff2", weight: "100 800", variable: "--f-mono-ext", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4" }] });
 
 const title = "Manish Beniwal — Web, E-commerce & AI Developer";
 
@@ -69,7 +73,7 @@ export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${displayExt.variable} ${mono.variable} ${monoExt.variable}`}>
       <body>
         <JsonLd data={siteLd} />
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("mb-pre"))document.documentElement.dataset.pre="seen"}catch(e){}` }} />
