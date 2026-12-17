@@ -13,7 +13,12 @@ export function Tilt({ children, className, inner, max = 9, scale = 1.025, glare
   const card = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     const h = host.current, c = card.current;
-    if (!h || !c || !isFinePointer() || prefersReducedMotion()) return;
+    if (!h || !c || prefersReducedMotion()) return;
+    if (!isFinePointer()) {
+      const io = new IntersectionObserver(([e]) => h.toggleAttribute("data-live", e.isIntersecting), { rootMargin: "-32% 0px -32% 0px" });
+      io.observe(h);
+      return () => io.disconnect();
+    }
     gsap.set(c, { transformPerspective: 1100 });
     const rx = gsap.quickTo(c, "rotationX", { duration: 0.7, ease: "power3" });
     const ry = gsap.quickTo(c, "rotationY", { duration: 0.7, ease: "power3" });

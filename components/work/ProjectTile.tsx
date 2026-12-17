@@ -4,7 +4,7 @@ import type { Project } from "@/content/projects";
 import { Tilt } from "../ui/Tilt";
 
 // Hover classes are written out in full (Tailwind only generates class names it can read literally).
-// They apply on desktop pointers only and never under reduced motion.
+// On touch screens the same states play while a card is centred (data-live, set by Tilt). Never under reduced motion.
 
 /**
  * Editorial project card: a brand-tinted backdrop (radial glow + fine grain) inside a viewfinder frame with
@@ -22,7 +22,7 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
           {/* backdrop: brand base + soft glow + grain (clipped to the card) */}
           <div aria-hidden className="absolute inset-0 overflow-hidden" style={{ backgroundColor: base }}>
             <div
-              className={`absolute inset-0 opacity-80 transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-100`}
+              className={`absolute inset-0 opacity-80 transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-100 motion-safe:group-data-[live]:opacity-100`}
               style={{ background: `radial-gradient(60% 55% at 50% 46%, ${glow}73 0%, ${glow}26 45%, transparent 72%), radial-gradient(120% 80% at 50% 115%, ${glow}33 0%, transparent 60%)` }}
             />
             <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "url(/noise.png)", backgroundSize: "96px 96px" }} />
@@ -43,17 +43,17 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
           )}
 
           {/* device: floats forward (parallax with the tilt) and lifts on hover */}
-          <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 ease-out [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:[transform:translateZ(36px)_translateY(-6px)]`}>
+          <div className={`absolute inset-0 grid place-items-center transition-transform duration-700 ease-out [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:[transform:translateZ(36px)_translateY(-6px)] motion-safe:group-data-[live]:[transform:translateZ(36px)_translateY(-6px)]`}>
             <div className="relative w-[78%] -translate-y-[2%]">
               {/* long soft shadow under the laptop */}
-              <div aria-hidden className={`absolute -bottom-[13%] -left-[4%] -right-[4%] h-[24%] bg-[radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.28)_45%,transparent)] transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-80`} />
+              <div aria-hidden className={`absolute -bottom-[13%] -left-[4%] -right-[4%] h-[24%] bg-[radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.28)_45%,transparent)] transition-opacity duration-700 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:opacity-80 motion-safe:group-data-[live]:opacity-80`} />
               <div className="relative rounded-t-[10px] bg-[#141414] p-[1.6%] pb-[2.2%] ring-1 ring-white/10">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-[3px] bg-bg">
                   <Image
                     src={p.cover}
                     alt={p.screenshots ? `${p.title} ${p.what} homepage on a laptop` : `${p.title} ${p.what} cover artwork on a laptop`}
                     fill sizes={sizes}
-                    className={`object-cover object-[50%_0%] transition-[object-position] duration-[2500ms] ease-in-out [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:object-[50%_100%]`}
+                    className={`object-cover object-[50%_0%] transition-[object-position] duration-[2500ms] ease-in-out [@media(hover:hover)_and_(pointer:fine)]:motion-safe:group-hover:object-[50%_100%] motion-safe:group-data-[live]:object-[50%_100%]`}
                   />
                 </div>
               </div>
@@ -66,7 +66,7 @@ export function ProjectTile({ p, index, total, aspect = "aspect-[4/3]", headingL
           </div>
 
           {/* phone: lifts off the card on hover; shown flat on touch screens */}
-          <div className="pointer-events-none absolute bottom-[-6%] right-[5%] aspect-[390/844] w-[20%] overflow-hidden rounded-[12%/5.5%] border-[3px] border-[#121212] bg-black opacity-0 shadow-[0_35px_60px_-15px_rgba(0,0,0,.6)] transition-all duration-700 ease-out [transform:translateZ(0px)_translateY(14%)] group-hover:opacity-100 group-hover:[transform:translateZ(110px)_translateY(0)] [@media(hover:none)]:opacity-100 [@media(hover:none)]:[transform:none] motion-reduce:opacity-100 motion-reduce:[transform:none]">
+          <div className="pointer-events-none absolute bottom-[-6%] right-[5%] aspect-[390/844] w-[20%] overflow-hidden rounded-[12%/5.5%] border-[3px] border-[#121212] bg-black opacity-0 shadow-[0_35px_60px_-15px_rgba(0,0,0,.6)] transition-all duration-700 ease-out [transform:translateZ(0px)_translateY(14%)] group-hover:opacity-100 group-hover:[transform:translateZ(110px)_translateY(0)] [@media(hover:none)]:opacity-100 [@media(hover:none)]:[transform:translateY(6%)] motion-safe:[@media(hover:none)]:group-data-[live]:[transform:translateY(-4%)] motion-reduce:opacity-100 motion-reduce:[transform:none]">
             <Image src={p.mobile} alt="" fill sizes="160px" className="object-cover object-top" />
           </div>
         </div>

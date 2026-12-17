@@ -17,15 +17,15 @@ const perYear = years.map((y) => `${ordered.filter((p) => p.year === y).length} 
 
 /**
  * Every project in launch order, as a row of brand-coloured cards.
- * Desktop: the section pins, the row glides sideways with the scroll, and the year + counter follow along.
- * Phones and reduced motion: the same row as a native swipe carousel.
+ * The section pins, the row glides sideways with the scroll, and the year + counter follow along.
+ * Reduced motion: the same row as a native swipe carousel.
  */
 export function Timeline({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const section = root.current!;
       const q = <T extends HTMLElement>(s: string) => section.querySelector<T>(s)!;
       const viewport = q(".tl-viewport"), track = q(".tl-track"), bar = q(".tl-bar"), year = q(".tl-year"), count = q(".tl-count");
@@ -50,7 +50,7 @@ export function Timeline({ n }: { n?: string }) {
       };
       const slide = gsap.to(track, {
         x: () => -dist(), ease: "none",
-        scrollTrigger: { trigger: section, start: "top top", end: () => `+=${dist() * 0.6}`, pin: true, anticipatePin: 1, scrub: SCRUB(), invalidateOnRefresh: true, onUpdate: (s) => follow(s.progress) },
+        scrollTrigger: { trigger: section, start: "top top", end: () => `+=${dist() * (innerWidth < 1024 ? 0.5 : 0.6)}`, pin: true, anticipatePin: 1, scrub: SCRUB(), invalidateOnRefresh: true, onUpdate: (s) => follow(s.progress) },
       });
       gsap.from(items.slice(0, 5), { y: 90, opacity: 0, duration: 1.1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: section, start: "top 60%", once: true } });
 
@@ -69,21 +69,21 @@ export function Timeline({ n }: { n?: string }) {
 
   const card = "tl-item w-[80vw] max-w-[26rem] shrink-0 snap-start lg:w-[27rem] lg:max-w-none";
   return (
-    <section id="timeline" ref={root} className="relative scroll-mt-20 overflow-hidden border-y border-line py-[var(--section)] lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:gap-[5svh] lg:py-0 lg:pt-16" aria-labelledby="timeline-title">
-      <div className="container-x flex w-full flex-wrap items-end justify-between gap-6">
+    <section id="timeline" ref={root} className="relative scroll-mt-20 overflow-hidden border-y border-line py-[var(--section)] motion-safe:flex motion-safe:h-[100svh] motion-safe:flex-col motion-safe:justify-center motion-safe:gap-[4svh] motion-safe:py-0 motion-safe:pb-20 lg:gap-[5svh] lg:motion-safe:pb-0 lg:motion-safe:pt-16" aria-labelledby="timeline-title">
+      <div className="container-x flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
           <Eyebrow n={n}>Timeline</Eyebrow>
           <h2 id="timeline-title" className="t-h2 mt-6">Launch by launch.</h2>
           <p className="mt-4 text-muted">Every project here, in the order it shipped: {perYear}.</p>
         </div>
-        {/* follows the scroll (pinned desktop mode only) */}
-        <div aria-hidden className="hidden items-end gap-8 motion-safe:lg:flex">
+        {/* follows the scroll */}
+        <div aria-hidden className="hidden items-end gap-8 motion-safe:flex max-lg:w-full max-lg:flex-row-reverse max-lg:justify-between">
           <p className="mono pb-2 text-muted"><span className="tl-count text-fg">01</span> / {pad(ordered.length)}</p>
-          <p className="overflow-hidden font-display text-[clamp(4rem,7.5vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.06em] tabular-nums"><span className="tl-year block">{years[0]}</span></p>
+          <p className="overflow-hidden font-display text-[clamp(3.25rem,7.5vw,7.5rem)] font-medium leading-[0.95] tracking-[-0.06em] tabular-nums"><span className="tl-year block">{years[0]}</span></p>
         </div>
       </div>
 
-      <div className="tl-viewport mt-10 w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-[var(--pad)] pb-2 [scrollbar-width:none] lg:mt-0 lg:snap-none">
+      <div className="tl-viewport mt-10 w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-[var(--pad)] pb-2 [scrollbar-width:none] motion-safe:mt-0 motion-safe:snap-none">
         <ol className="tl-track relative flex w-max gap-4 px-[var(--pad)] lg:gap-6">
           {ordered.map((p, i) => (
             <li key={p.slug} className={card}>
@@ -106,7 +106,7 @@ export function Timeline({ n }: { n?: string }) {
         </ol>
       </div>
 
-      <div aria-hidden className="container-x hidden w-full motion-safe:lg:block">
+      <div aria-hidden className="container-x hidden w-full motion-safe:block">
         <div className="relative h-px bg-[var(--line)]"><span className="tl-bar absolute -top-px h-[3px] w-full origin-left scale-x-0 rounded-full bg-fg" /></div>
       </div>
     </section>

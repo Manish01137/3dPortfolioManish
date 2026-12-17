@@ -20,13 +20,13 @@ export function Cursor() {
       const t = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor], a, button, input, textarea, select, label");
       const l = t?.dataset.cursor ?? "";
       setLabel(l);
-      gsap.to(ring.current, { scale: l ? 1 : t ? 0.6 : 0.35, duration: 0.35, ease: "power3.out" });
+      gsap.to(ring.current, { scale: l ? 1 : t ? 0.7 : 0.45, duration: 0.35, ease: "power3.out" });
     };
     const out = () => gsap.to([dot.current, ring.current], { opacity: 0, duration: 0.2 });
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerover", over);
     document.documentElement.addEventListener("mouseleave", out);
-    gsap.set(ring.current, { scale: 0.35 });
+    gsap.set(ring.current, { scale: 0.45 });
     return () => {
       document.body.classList.remove("has-cursor");
       window.removeEventListener("pointermove", move);
@@ -35,16 +35,17 @@ export function Cursor() {
     };
   }, []);
 
+  const layer = "pointer-events-none fixed left-0 top-0 hidden [@media(hover:hover)_and_(pointer:fine)]:block";
   return (
     <>
-      <div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[200] hidden mix-blend-difference [@media(hover:hover)_and_(pointer:fine)]:block">
-        <div ref={ring} className="absolute -left-12 -top-12 grid h-24 w-24 place-items-center rounded-full bg-white opacity-0">
-          <span className="mono text-[0.65rem] font-medium text-black">{label}</span>
+      {/* thin outline that never alters what's under it; fills in only to carry a label */}
+      <div aria-hidden className={`${layer} z-[200]`}>
+        <div ref={ring} className={`absolute -left-10 -top-10 grid h-20 w-20 place-items-center rounded-full border-2 opacity-0 transition-colors duration-200 ${label ? "border-sig bg-sig" : "border-sig bg-transparent shadow-[0_0_0_2px_rgba(255,255,255,.55)]"}`}>
+          <span className="mono text-[0.65rem] font-medium text-sig-fg">{label}</span>
         </div>
       </div>
-      {/* the dot sits outside the blend layer so it shows the true signature marigold */}
-      <div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[201] hidden [@media(hover:hover)_and_(pointer:fine)]:block">
-        <div ref={dot} className="absolute -left-1 -top-1 h-2 w-2 rounded-full bg-sig opacity-0" />
+      <div aria-hidden className={`${layer} z-[201]`}>
+        <div ref={dot} className={`absolute -left-1 -top-1 h-2 w-2 rounded-full bg-sig opacity-0 shadow-[0_0_0_2px_#fff,0_0_6px_2px_rgba(0,0,0,.25)] ${label ? "hidden" : ""}`} />
       </div>
     </>
   );

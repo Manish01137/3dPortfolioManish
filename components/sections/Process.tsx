@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { gsap, useGSAP, prefersReducedMotion, SCRUB } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion, SCRUB } from "@/lib/gsap";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SplitHeading } from "../ui/SplitHeading";
 import { process } from "@/content/stats";
@@ -10,7 +10,8 @@ export function Process({ n }: { n?: string }) {
   const root = useRef<HTMLElement>(null);
   useGSAP(() => {
     if (prefersReducedMotion()) return;
-    gsap.from(".step", { y: 70, opacity: 0, duration: 1.1, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".steps", start: "top 85%", once: true } });
+    gsap.set(".step", { y: 70, opacity: 0 });
+    ScrollTrigger.batch(".step", { start: "top 92%", once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, stagger: 0.12, ease: "expo.out" }) });
     gsap.fromTo(".step-line", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".steps", start: "top 75%", end: "top 25%", scrub: SCRUB() } });
   }, { scope: root });
   return (

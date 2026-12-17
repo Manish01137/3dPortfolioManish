@@ -195,3 +195,9 @@ html[data-pre="seen"] .preloader { display: none; }
 @media (hover: hover) and (pointer: fine) {
   body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor [data-cursor] { cursor: none; }
 }
+
+/* Review deck: words of the front quote light up with the scroll */
+@media (prefers-reduced-motion: no-preference) {
+  .q-word { opacity: 0.34; transition: opacity 0.35s ease; }
+  .q-word.is-lit { opacity: 1; }
+}
