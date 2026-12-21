@@ -45,9 +45,9 @@ export const services: Service[] = [
     n: "05",
     title: "Performance Marketing",
     description:
-      "Meta Ads from $349/mo and Google Ads (Search, Display, Performance Max) from $449/mo — strategy, targeting and A/B testing.",
+      "Meta Ads from ₹15,000/month and Google Ads (Search, Display, Performance Max) from ₹20,000/month — strategy, targeting and A/B testing.",
     tags: ["Meta Ads", "Google Ads", "Performance Max", "A/B testing"],
-    from: "Meta from $349/mo · Google from $449/mo",
+    from: "Meta from ₹15,000/mo · Google from ₹20,000/mo",
     image: "indicolas",
   },
   {
@@ -61,14 +61,69 @@ export const services: Service[] = [
   },
 ];
 
-/** /services "Packages" block. Edit prices and inclusions here. */
-export const packages: { name: string; price: string; features: string[] }[] = [
-  { name: "Starter", price: "₹15,000", features: ["Up to 5 pages", "Mobile-friendly", "Contact form and WhatsApp button", "Basic SEO setup"] },
-  { name: "Business", price: "₹25,000", features: ["Up to 10 pages", "Blog or admin panel", "Google Analytics", "Speed optimisation"] },
-  { name: "Custom", price: "From ₹40,000", features: ["E-commerce", "Payments", "Web apps", "Dashboards"] },
-  { name: "Care plan", price: "₹3,000/month", features: ["Updates", "Backups", "Small changes", "Uptime checks"] },
+/** /services "Packages" pricing cards. Edit prices and inclusions here; "Get started" opens WhatsApp naming the package. */
+export const packages: { name: string; price: string; forWho: string; popular?: boolean; features: string[] }[] = [
+  {
+    name: "Starter",
+    price: "₹15,000",
+    forWho: "For small businesses, clinics and local shops.",
+    features: [
+      "Up to 5 pages",
+      "Mobile-friendly design",
+      "WhatsApp button and Google Maps",
+      "Contact form that sends enquiries to your email",
+      "Basic SEO and Google Business setup help",
+      "2 rounds of changes",
+      "Delivered in 7–10 days",
+    ],
+  },
+  {
+    name: "Business",
+    price: "₹25,000",
+    forWho: "For growing businesses that take bookings or enquiries.",
+    popular: true,
+    features: [
+      "Everything in Starter",
+      "Up to 10 pages",
+      "Booking or enquiry system",
+      "Simple admin panel to update content and blog",
+      "Speed and on-page SEO setup",
+      "Google Analytics",
+      "3 rounds of changes",
+      "Delivered in 2–3 weeks",
+    ],
+  },
+  {
+    name: "Custom",
+    price: "From ₹40,000",
+    forWho: "For stores, platforms and custom tools.",
+    features: [
+      "Online store with payments, CRM, booking platform or client portal",
+      "Custom features and integrations",
+      "Full admin dashboard",
+      "User logins",
+      "Scope and timeline agreed in writing",
+    ],
+  },
 ];
-export const packagesNote = "50% advance to start, 50% at launch. International clients: from $499.";
+export const carePlan = "Care plan: ₹3,000/month for hosting checks, backups, small updates and security.";
+export const packagesNote = "50% advance to start, 50% before launch. Extra pages or features quoted separately. International clients: quoted separately.";
+
+/** Short FAQ under the pricing cards (no JSON-LD here; the main FAQ on the page already has it). */
+export const pricingFaqs = [
+  {
+    q: "How long does it take?",
+    a: "Starter sites go live in 7–10 days and Business sites in 2–3 weeks. Custom projects get a timeline in writing before work starts.",
+  },
+  {
+    q: "What do I need to provide?",
+    a: "Your logo, photos, the text for your services and your contact details. If you don't have some of it, I'll help you put it together.",
+  },
+  {
+    q: "Can I upgrade later?",
+    a: "Yes. You can start with Starter and move to Business or Custom later. New pages or features are quoted separately when you need them.",
+  },
+];
 
 // Shown on the home page and /services (with FAQPage JSON-LD).
 export const faqs = [

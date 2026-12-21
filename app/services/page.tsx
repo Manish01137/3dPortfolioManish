@@ -4,7 +4,7 @@ import { Process } from "@/components/sections/Process";
 import { CTA } from "@/components/sections/CTA";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
-import { services, packages, packagesNote } from "@/content/services";
+import { services, packages, packagesNote, carePlan, pricingFaqs } from "@/content/services";
 import { FAQ } from "@/components/sections/FAQ";
 import { PriceEstimator } from "@/components/sections/PriceEstimator";
 import { site } from "@/content/site";
@@ -60,22 +60,52 @@ export default function ServicesPage() {
         </ul>
         <p className="mono mt-6 text-muted">{site.paymentsNote}</p>
       </section>
-      <section className="section container-x pt-0" aria-labelledby="packages-title">
+      <section id="pricing" className="section container-x scroll-mt-20 pt-0" aria-labelledby="packages-title">
         <Eyebrow>Packages</Eyebrow>
         <h2 id="packages-title" className="t-h2 mt-6">Pick a starting point.</h2>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {packages.map((p) => (
-            <li key={p.name} className="flex flex-col justify-between gap-10 border border-line bg-elev p-8 transition-colors hover:border-accent">
-              <div>
-                <h3 className="font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
-                <p className="font-display mt-3 text-xl font-semibold text-accent">{p.price}</p>
-                <ul className="mt-6 space-y-2 text-sm text-muted">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
-              </div>
-              <div><Button href="/contact" magnetic={false}>Get a quote</Button></div>
-            </li>
-          ))}
+        <ul className="mt-12 grid gap-4 lg:grid-cols-3">
+          {packages.map((p) => {
+            const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Manish, I'm interested in the ${p.name} package (${p.price}) from your website.`)}`;
+            return (
+              <li
+                key={p.name}
+                className={`relative flex flex-col justify-between gap-10 border bg-elev p-8 transition-colors hover:border-accent ${p.popular ? "border-accent" : "border-line"}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4">
+                    <h3 className="font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
+                    {p.popular && <span className="mono rounded-full bg-sig px-3 py-1 text-xs text-sig-fg">Most popular</span>}
+                  </div>
+                  <p className="font-display mt-3 text-3xl font-semibold text-accent">{p.price}</p>
+                  <p className="mt-2 text-sm text-muted">{p.forWho}</p>
+                  <ul className="mt-6 space-y-2 border-t border-line pt-6 text-sm">
+                    {p.features.map((f) => (
+                      <li key={f} className="flex gap-3"><span aria-hidden className="text-accent">✓</span><span>{f}</span></li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <Button href={wa} external magnetic={false} variant={p.popular ? "solid" : "outline"} aria-label={`Get started with the ${p.name} package on WhatsApp (opens in a new tab)`}>
+                    Get started ↗
+                  </Button>
+                </div>
+              </li>
+            );
+          })}
         </ul>
-        <p className="mono mt-6 text-muted">{packagesNote}</p>
+        <p className="mt-6 text-sm">{carePlan}</p>
+        <p className="mono mt-2 text-muted">{packagesNote}</p>
+        <div className="mt-12 max-w-3xl border-t border-line">
+          {pricingFaqs.map((f) => (
+            <details key={f.q} className="group border-b border-line">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors hover:text-sig-ink [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span aria-hidden className="mono shrink-0 text-2xl transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">+</span>
+              </summary>
+              <p className="max-w-2xl pb-5 text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
       <PriceEstimator />
       <Process />
