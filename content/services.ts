@@ -45,9 +45,9 @@ export const services: Service[] = [
     n: "05",
     title: "Performance Marketing",
     description:
-      "Meta Ads from $349/mo and Google Ads (Search, Display, Performance Max) from $449/mo — strategy, targeting and A/B testing.",
+      "Meta Ads from ₹15,000/month and Google Ads (Search, Display, Performance Max) from ₹20,000/month — strategy, targeting and A/B testing.",
     tags: ["Meta Ads", "Google Ads", "Performance Max", "A/B testing"],
-    from: "Meta from $349/mo · Google from $449/mo",
+    from: "Meta from ₹15,000/mo · Google from ₹20,000/mo",
     image: "indicolas",
   },
   {
@@ -107,7 +107,7 @@ export const packages: { name: string; price: string; forWho: string; popular?: 
   },
 ];
 export const carePlan = "Care plan: ₹3,000/month for hosting checks, backups, small updates and security.";
-export const packagesNote = "50% advance to start, 50% before launch. Extra pages or features quoted separately. International clients: from $499.";
+export const packagesNote = "50% advance to start, 50% before launch. Extra pages or features quoted separately. International clients: quoted separately.";
 
 /** Short FAQ under the pricing cards (no JSON-LD here; the main FAQ on the page already has it). */
 export const pricingFaqs = [
