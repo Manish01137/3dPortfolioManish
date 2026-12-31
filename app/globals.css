@@ -201,3 +201,10 @@ html[data-pre="seen"] .preloader { display: none; }
   .q-word { opacity: 0.34; transition: opacity 0.35s ease; }
   .q-word.is-lit { opacity: 1; }
 }
+
+/* New Year 2027 note (components/layout/NewYearGreeting.tsx) */
+.ny-shimmer { background: linear-gradient(90deg, transparent, var(--sig), #f5c451, var(--sig), transparent); background-size: 200% 100%; animation: ny-shimmer 3.5s linear infinite; }
+@keyframes ny-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.ny-spark { animation: ny-spark 2.4s ease-in-out infinite; }
+@keyframes ny-spark { 0%, 100% { transform: scale(.8) rotate(0); opacity: .7; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ny-shimmer, .ny-spark { animation: none; } }
