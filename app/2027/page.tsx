@@ -24,21 +24,21 @@ export default function NewYearPage() {
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted">Type your business name, pick a style and share it with your customers. Free, and nothing leaves your phone.</p>
       </section>
-      <section aria-label="New Year card maker" className="container-x py-16">
+      <section id="card" aria-label="New Year card maker" className="container-x scroll-mt-24 py-16">
         <WishCard />
       </section>
       <WeekOnly>
         <section aria-labelledby="lantern-title" className="border-t border-line">
           <div className="container-x grid gap-12 py-20 lg:grid-cols-2 lg:items-center">
-            <div>
+            <div id="lantern" className="scroll-mt-24">
               <Eyebrow>Wish lantern</Eyebrow>
               <h2 id="lantern-title" className="t-h2 mt-6">Make a wish for your business.</h2>
               <p className="mt-4 max-w-md text-muted">Type it and let it float up. Nothing is saved; it's just for you.</p>
               <div className="mt-8"><WishLantern /></div>
             </div>
-            <div>
+            <div id="scratch" className="scroll-mt-24">
               <Eyebrow>Gold scratch card</Eyebrow>
-              <p className="mt-4 text-muted">Scratch to see what 2027 holds for your website.</p>
+              <p className="mt-4 text-muted">Everyone wins. Scratch to see your free 2027 reward.</p>
               <div className="mt-6"><ScratchCard /></div>
             </div>
           </div>

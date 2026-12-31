@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { Stats } from "@/components/sections/Stats";
 import { YearInNumbers } from "@/components/seasonal/YearInNumbers";
+import { NewYearCorner } from "@/components/seasonal/NewYearCorner";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { ScaleReveal } from "@/components/sections/ScaleReveal";
 import { ServicesStack } from "@/components/sections/ServicesStack";
@@ -30,6 +31,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <NewYearCorner />
       <AboutIntro n={n()} />
       <Stats />
       <YearInNumbers />
