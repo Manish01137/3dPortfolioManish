@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { whenReady } from "@/lib/ready";
 import { prefersReducedMotion } from "@/lib/gsap";
+import { NewYearFx, MUTE_KEY, isMuted } from "./NewYearFx";
 
 /**
  * New Year 2027 moment. Live only from midnight Jan 1 to the end of Jan 7 (IST), then it switches itself off,
@@ -10,7 +11,9 @@ import { prefersReducedMotion } from "@/lib/gsap";
  *  1. First visit: a short full-screen intro. "2026" rolls to "2027" like the preloader's odometer, a light
  *     sweeps across it, gold fireworks burst, the greeting fades in, then the screen wipes up. Skippable
  *     (button, click, Esc) and shown once per visitor. Skipped entirely for reduced motion.
- *  2. After it: a slim glass pill with a slowly turning gold edge and a WhatsApp CTA. Dismissal is remembered.
+ *  2. After it: a slim glass pill with a slowly turning gold edge, a WhatsApp CTA and a sound switch.
+ *     Closing it is remembered; the sound switch then stays as a small round button.
+ *  3. NewYearFx: crackers on tap, sparks on hover, soft sounds, gold accents across the site.
  * Client-only (renders nothing on the server), so the date check never causes a hydration mismatch.
  */
 const START = Date.UTC(2026, 11, 31, 18, 30); // Jan 1 2027, 00:00 IST
@@ -23,77 +26,119 @@ const store = {
   set: (k: string) => { try { localStorage.setItem(k, "1"); } catch {} },
 };
 
-type Phase = "off" | "intro" | "pill" | "gone";
+type Phase = "off" | "intro" | "pill" | "closed";
 
 export function NewYearGreeting() {
+  const [live, setLive] = useState(false);
   const [phase, setPhase] = useState<Phase>("off");
   const [pillIn, setPillIn] = useState(false);
+  const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     const now = Date.now();
     if (now < START || now >= END) return;
+    setLive(true);
+    setMuted(isMuted());
     const introSeen = !!store.get(INTRO_KEY) || prefersReducedMotion();
     const pillClosed = !!store.get(PILL_KEY);
-    if (introSeen && pillClosed) return;
     let t: ReturnType<typeof setTimeout>;
     const stop = whenReady(() => {
       if (!introSeen) setPhase("intro");
+      else if (pillClosed) setPhase("closed");
       else t = setTimeout(() => setPhase("pill"), 1400);
     });
-    const end = setTimeout(() => setPhase("gone"), Math.min(END - now, 2 ** 31 - 1));
+    // if the tab stays open past the end of Jan 7, take everything down
+    const end = setTimeout(() => setLive(false), Math.min(END - now, 2 ** 31 - 1));
     return () => { stop(); clearTimeout(t); clearTimeout(end); };
   }, []);
 
   useEffect(() => {
     if (phase !== "pill") return;
-    if (store.get(PILL_KEY)) return setPhase("gone");
+    if (store.get(PILL_KEY)) return setPhase("closed");
     const r = requestAnimationFrame(() => requestAnimationFrame(() => setPillIn(true)));
     return () => cancelAnimationFrame(r);
   }, [phase]);
 
-  const introDone = useCallback(() => { store.set(INTRO_KEY); setPhase("pill"); }, []);
-  const closePill = () => { store.set(PILL_KEY); setPillIn(false); setTimeout(() => setPhase("gone"), 600); };
+  const introDone = useCallback(() => { store.set(INTRO_KEY); setPhase(store.get(PILL_KEY) ? "closed" : "pill"); }, []);
+  const closePill = () => { store.set(PILL_KEY); setPillIn(false); setTimeout(() => setPhase("closed"), 600); };
+  const toggleSound = () => {
+    const m = !muted;
+    setMuted(m);
+    try { localStorage.setItem(MUTE_KEY, m ? "1" : "0"); } catch {}
+  };
 
-  if (phase === "off" || phase === "gone") return null;
+  if (!live) return null;
   if (phase === "intro") return <Intro onDone={introDone} />;
 
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Manish, I saw your New Year note. I'd like to start 2027 with a new website.")}`;
-  return (
-    <aside
-      aria-label="New Year greeting"
-      className={`ny-pill fixed inset-x-3 z-[85] mx-auto w-fit max-w-[calc(100vw-1.5rem)] rounded-full p-px transition-[opacity,transform] duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none md:inset-x-auto md:left-6 md:bottom-6 md:mx-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] ${pillIn ? "" : "pointer-events-none translate-y-6 opacity-0"}`}
+  const soundBtn = (
+    <button
+      onClick={toggleSound}
+      data-ny-quiet
+      aria-pressed={!muted}
+      aria-label={muted ? "Turn New Year sounds on" : "Turn New Year sounds off"}
+      title={muted ? "Sounds off" : "Sounds on"}
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg"
     >
-      <div className="flex items-center gap-1 rounded-full bg-bg/70 py-1.5 pl-4 pr-1.5 text-fg backdrop-blur-xl">
-        <span aria-hidden className="ny-spark text-sig-ink"><Spark /></span>
-        <p className="font-display ml-1.5 whitespace-nowrap text-sm font-semibold tracking-[-0.02em]">
-          Happy <span className="ny-gold-text">2027</span>
-        </p>
-        <span aria-hidden className="mx-2 h-4 w-px bg-line" />
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={pillIn ? 0 : -1}
-          data-cursor="CHAT"
-          className="group inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-sm text-muted transition-colors hover:text-fg"
+      <SpeakerIcon off={muted} />
+    </button>
+  );
+
+  return (
+    <>
+      <NewYearFx />
+      {phase === "closed" && (
+        <div className="ny-pill fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-3 z-[85] rounded-full p-px md:bottom-6 md:left-6">
+          <div className="rounded-full bg-bg/70 backdrop-blur-xl">{soundBtn}</div>
+        </div>
+      )}
+      {phase === "pill" && (
+        <aside
+          aria-label="New Year greeting"
+          className={`ny-pill fixed inset-x-3 z-[85] mx-auto w-fit max-w-[calc(100vw-1.5rem)] rounded-full p-px transition-[opacity,transform] duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none md:inset-x-auto md:left-6 md:bottom-6 md:mx-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] ${pillIn ? "" : "pointer-events-none translate-y-6 opacity-0"}`}
         >
-          <span className="hidden sm:inline">Start the year with a new website</span>
-          <span className="sm:hidden">New website for 2027</span>
-          <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
-          <span className="sr-only"> (opens WhatsApp in a new tab)</span>
-        </a>
-        <button
-          onClick={closePill}
-          tabIndex={pillIn ? 0 : -1}
-          aria-label="Close New Year greeting"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg"
-        >
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-      </div>
-    </aside>
+          <div className="flex items-center gap-1 rounded-full bg-bg/70 py-1.5 pl-4 pr-1.5 text-fg backdrop-blur-xl">
+            <span aria-hidden className="ny-spark text-sig-ink"><Spark /></span>
+            <p className="font-display ml-1.5 whitespace-nowrap text-sm font-semibold tracking-[-0.02em]">
+              Happy <span className="ny-gold-text">2027</span>
+            </p>
+            <span aria-hidden className="mx-2 h-4 w-px bg-line" />
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={pillIn ? 0 : -1}
+              data-cursor="CHAT"
+              className="group inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-sm text-muted transition-colors hover:text-fg"
+            >
+              <span className="hidden sm:inline">Start the year with a new website</span>
+              <span className="sm:hidden">New site for 2027</span>
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
+              <span className="sr-only"> (opens WhatsApp in a new tab)</span>
+            </a>
+            {soundBtn}
+            <button
+              onClick={closePill}
+              data-ny-quiet
+              tabIndex={pillIn ? 0 : -1}
+              aria-label="Close New Year greeting"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+        </aside>
+      )}
+    </>
   );
 }
+
+const SpeakerIcon = ({ off }: { off: boolean }) => (
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+    {off ? <path d="m16 9 5 6m0-6-5 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />}
+  </svg>
+);
 
 const Spark = () => (
   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden fill="currentColor">

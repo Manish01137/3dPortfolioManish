@@ -224,4 +224,6 @@ html[data-pre="seen"] .preloader { display: none; }
 @keyframes ny-turn { to { --ny-a: 360deg; } }
 .ny-spark { display: inline-flex; animation: ny-spark 2.4s ease-in-out infinite; }
 @keyframes ny-spark { 0%, 100% { transform: scale(.8) rotate(0); opacity: .7; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+html.ny27 .scroll-bar { background: linear-gradient(90deg, #a86d00, #e8a317 40%, #f5c451 70%, #ffe29a); box-shadow: 0 0 10px rgba(245, 196, 81, .6); }
+html.ny27 ::selection { background: #e8a317; color: #121212; }
 @media (prefers-reduced-motion: reduce) { .ny-pill, .ny-spark { animation: none; } }
