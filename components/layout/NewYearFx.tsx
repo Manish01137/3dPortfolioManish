@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 /**
  * Site-wide New Year touches, mounted by NewYearGreeting only inside the Jan 1-7 window:
  *  - a tap or click anywhere sets off a small cracker burst (canvas, no DOM nodes), with a soft pop + crackle
- *  - hovering links and buttons with a mouse leaves a faint trail of gold sparks
+ *  - a mouse leaves a faint gold sparkler trail everywhere, a little fuller over links and buttons
  *  - html.ny27 turns the scroll bar and text selection gold (globals.css)
  * One fixed canvas; its animation loop only runs while sparks are alive. Off for reduced motion.
  * Sound is made with Web Audio (no files to download) and only starts after the visitor's own tap,
@@ -111,9 +111,10 @@ export function NewYearFx() {
       if (e.pointerType !== "mouse") return;
       const now = performance.now();
       if (now - lastSpark < 40) return;
-      if (!(e.target as HTMLElement).closest?.("a, button")) return;
+      const onLink = !!(e.target as HTMLElement).closest?.("a, button");
+      if (!onLink && now - lastSpark < 70) return; // sparkler cursor: a lighter trail everywhere else
       lastSpark = now;
-      for (let i = 0; i < 2 && ps.length < cap; i++) {
+      for (let i = 0; i < (onLink ? 2 : 1) && ps.length < cap; i++) {
         ps.push({ x: e.clientX + (Math.random() - 0.5) * 8, y: e.clientY + (Math.random() - 0.5) * 8, vx: (Math.random() - 0.5) * 0.8, vy: -0.4 - Math.random() * 0.6, life: 0, max: 26 + Math.random() * 14, col: COLORS[(Math.random() * 3) | 0], s: 1 + Math.random() * 1.4, trail: true });
       }
       kick();

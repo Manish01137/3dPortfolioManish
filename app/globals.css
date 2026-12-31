@@ -232,6 +232,11 @@ html[data-pre="seen"] .preloader { display: none; }
 .ny-ticket { filter: drop-shadow(0 6px 10px rgba(168, 109, 0, .35)); animation: ny-wiggle 5s ease-in-out infinite; }
 @keyframes ny-wiggle { 0%, 90%, 100% { transform: rotate(8deg); } 93% { transform: rotate(-4deg) scale(1.08); } 96% { transform: rotate(12deg); } }
 @media (prefers-reduced-motion: reduce) { .ny-ticket { animation: none; } }
+.ny-lantern { animation: ny-float 9s cubic-bezier(.3, .1, .4, 1) forwards; }
+.ny-lantern-body { background: radial-gradient(60% 60% at 50% 45%, #fff3c4, #ffb347 60%, #e8730c); box-shadow: 0 0 40px 10px rgba(255, 170, 60, .45), 0 0 90px 20px rgba(255, 140, 30, .2); animation: ny-flicker 1.6s ease-in-out infinite alternate; }
+@keyframes ny-float { 0% { transform: translate(0, 0) scale(.9); opacity: 0; } 8% { opacity: 1; } 100% { transform: translate(var(--drift), -120vh) scale(.55); opacity: 0; } }
+@keyframes ny-flicker { to { filter: brightness(1.12); } }
+@media (prefers-reduced-motion: reduce) { .ny-lantern { animation-duration: 3s; } .ny-lantern-body { animation: none; } }
 html.ny27 .scroll-bar { background: linear-gradient(90deg, #a86d00, #e8a317 40%, #f5c451 70%, #ffe29a); box-shadow: 0 0 10px rgba(245, 196, 81, .6); }
 html.ny27 ::selection { background: #e8a317; color: #121212; }
 @media (prefers-reduced-motion: reduce) { .ny-pill, .ny-spark { animation: none; } }
