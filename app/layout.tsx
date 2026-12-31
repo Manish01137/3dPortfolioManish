@@ -14,6 +14,7 @@ import { Cursor } from "@/components/ui/Cursor";
 import { Analytics } from "@/components/layout/Analytics";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { NewYearGreeting } from "@/components/layout/NewYearGreeting";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="grain" aria-hidden />
             <WhatsAppButton />
             <MobileActionBar />
+            <NewYearGreeting />
             {site.analytics.enabled && site.analytics.umamiWebsiteId && <Analytics websiteId={site.analytics.umamiWebsiteId} src={site.analytics.umamiSrc} />}
           </MenuProvider>
         </ThemeProvider>

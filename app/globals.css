@@ -201,3 +201,29 @@ html[data-pre="seen"] .preloader { display: none; }
   .q-word { opacity: 0.34; transition: opacity 0.35s ease; }
   .q-word.is-lit { opacity: 1; }
 }
+
+/* New Year 2027 moment (components/layout/NewYearGreeting.tsx). Intro timing: roll 0.9s, sweep 1.4s, text 1.9s+ */
+@property --ny-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ny-gold-text { background: linear-gradient(180deg, #ffe29a 0%, #f5c451 35%, #e8a317 70%, #a86d00 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ny-intro { background-image: radial-gradient(60% 50% at 50% 55%, rgba(232, 163, 23, .14), transparent 70%); animation: ny-in .6s ease-out both; }
+.ny-intro.ny-leave { animation: ny-out .85s cubic-bezier(.76, 0, .24, 1) forwards; pointer-events: none; }
+@keyframes ny-in { from { opacity: 0; } }
+@keyframes ny-out { to { clip-path: inset(0 0 100% 0); } }
+.ny-intro-kicker { animation: ny-up .7s .2s cubic-bezier(.22, 1, .36, 1) both; }
+.ny-year { animation: ny-up .9s .1s cubic-bezier(.22, 1, .36, 1) both; }
+.ny-roll-strip { animation: ny-roll .9s .9s cubic-bezier(.76, 0, .24, 1) both; }
+@keyframes ny-roll { to { transform: translateY(-50%); } }
+.ny-roll { filter: drop-shadow(0 0 0 rgba(232, 163, 23, 0)); animation: ny-glow 1.6s 1.6s ease-out both; }
+@keyframes ny-glow { 40% { filter: drop-shadow(0 0 40px rgba(245, 196, 81, .55)); } to { filter: drop-shadow(0 0 18px rgba(232, 163, 23, .3)); } }
+.ny-sweep { background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); background-size: 250% 100%; background-position: 150% 0; mix-blend-mode: overlay; animation: ny-sweep 1.1s 1.4s ease-in-out both; }
+@keyframes ny-sweep { to { background-position: -100% 0; } }
+.ny-intro-line { animation: ny-up .9s 1.9s cubic-bezier(.22, 1, .36, 1) both; }
+.ny-intro-sub { animation: ny-up .9s 2.15s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes ny-up { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
+.ny-pill { background: conic-gradient(from var(--ny-a), rgba(232, 163, 23, .15), #f5c451, rgba(232, 163, 23, .15) 30%, rgba(129, 159, 254, .35) 60%, rgba(232, 163, 23, .15)); animation: ny-turn 6s linear infinite; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45); }
+@keyframes ny-turn { to { --ny-a: 360deg; } }
+.ny-spark { display: inline-flex; animation: ny-spark 2.4s ease-in-out infinite; }
+@keyframes ny-spark { 0%, 100% { transform: scale(.8) rotate(0); opacity: .7; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+html.ny27 .scroll-bar { background: linear-gradient(90deg, #a86d00, #e8a317 40%, #f5c451 70%, #ffe29a); box-shadow: 0 0 10px rgba(245, 196, 81, .6); }
+html.ny27 ::selection { background: #e8a317; color: #121212; }
+@media (prefers-reduced-motion: reduce) { .ny-pill, .ny-spark { animation: none; } }
