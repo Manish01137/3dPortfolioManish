@@ -224,6 +224,11 @@ html[data-pre="seen"] .preloader { display: none; }
 @keyframes ny-turn { to { --ny-a: 360deg; } }
 .ny-spark { display: inline-flex; animation: ny-spark 2.4s ease-in-out infinite; }
 @keyframes ny-spark { 0%, 100% { transform: scale(.8) rotate(0); opacity: .7; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+.ny-check { background: conic-gradient(from var(--ny-a), rgba(232, 163, 23, .25), #f5c451, rgba(232, 163, 23, .25) 35%, rgba(129, 159, 254, .4) 65%, rgba(232, 163, 23, .25)); animation: ny-turn 6s linear infinite; }
+.ny-strip { background-image: radial-gradient(40% 120% at 0% 50%, rgba(232, 163, 23, .08), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .ny-check { animation: none; } }
+.ny-goal { animation: ny-up .8s var(--d, 0ms) cubic-bezier(.22, 1, .36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .ny-goal { animation: none; } }
 html.ny27 .scroll-bar { background: linear-gradient(90deg, #a86d00, #e8a317 40%, #f5c451 70%, #ffe29a); box-shadow: 0 0 10px rgba(245, 196, 81, .6); }
 html.ny27 ::selection { background: #e8a317; color: #121212; }
 @media (prefers-reduced-motion: reduce) { .ny-pill, .ny-spark { animation: none; } }

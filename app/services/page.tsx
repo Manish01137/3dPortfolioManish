@@ -1,4 +1,5 @@
 import { PageIntro } from "@/components/work/PageIntro";
+import { StartOffer } from "@/components/seasonal/StartOffer";
 import { ServicesList } from "@/components/sections/ServicesList";
 import { Process } from "@/components/sections/Process";
 import { CTA } from "@/components/sections/CTA";
@@ -63,6 +64,7 @@ export default function ServicesPage() {
       <section id="pricing" className="section container-x scroll-mt-20 pt-0" aria-labelledby="packages-title">
         <Eyebrow>Packages</Eyebrow>
         <h2 id="packages-title" className="t-h2 mt-6">Pick a starting point.</h2>
+        <StartOffer />
         <ul className="mt-12 grid gap-4 lg:grid-cols-3">
           {packages.map((p) => {
             const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Manish, I'm interested in the ${p.name} package (${p.price}) from your website.`)}`;
