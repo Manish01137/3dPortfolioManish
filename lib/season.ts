@@ -16,3 +16,5 @@ export function useBefore(end: number) {
   }, [end]);
   return on;
 }
+
+export const NY_WEEK_END = Date.UTC(2027, 0, 7, 18, 30); // Jan 8 2027, 00:00 IST
