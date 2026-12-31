@@ -1,6 +1,6 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { site } from "@/content/site";
 import { whenReady } from "@/lib/ready";
 import { prefersReducedMotion } from "@/lib/gsap";
 import { NewYearFx, MUTE_KEY, isMuted } from "./NewYearFx";
@@ -11,7 +11,7 @@ import { NewYearFx, MUTE_KEY, isMuted } from "./NewYearFx";
  *  1. First visit: a short full-screen intro. "2026" rolls to "2027" like the preloader's odometer, a light
  *     sweeps across it, gold fireworks burst, the greeting fades in, then the screen wipes up. Skippable
  *     (button, click, Esc) and shown once per visitor. Skipped entirely for reduced motion.
- *  2. After it: a slim glass pill with a slowly turning gold edge, a WhatsApp CTA and a sound switch.
+ *  2. After it: a slim glass pill with a slowly turning gold edge, a link to the /2027 card maker and a sound switch.
  *     Closing it is remembered; the sound switch then stays as a small round button.
  *  3. NewYearFx: crackers on tap, sparks on hover, soft sounds, gold accents across the site.
  * Client-only (renders nothing on the server), so the date check never causes a hydration mismatch.
@@ -70,7 +70,6 @@ export function NewYearGreeting() {
   if (!live) return null;
   if (phase === "intro") return <Intro onDone={introDone} />;
 
-  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Manish, I saw your New Year note. I'd like to start 2027 with a new website.")}`;
   const soundBtn = (
     <button
       onClick={toggleSound}
@@ -103,19 +102,15 @@ export function NewYearGreeting() {
               Happy <span className="ny-gold-text">2027</span>
             </p>
             <span aria-hidden className="mx-2 h-4 w-px bg-line" />
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/2027"
               tabIndex={pillIn ? 0 : -1}
-              data-cursor="CHAT"
               className="group inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-sm text-muted transition-colors hover:text-fg"
             >
-              <span className="hidden sm:inline">Start the year with a new website</span>
-              <span className="sm:hidden">New site for 2027</span>
+              <span className="hidden sm:inline">Make your free 2027 card</span>
+              <span className="sm:hidden">Make your 2027 card</span>
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
-              <span className="sr-only"> (opens WhatsApp in a new tab)</span>
-            </a>
+            </Link>
             {soundBtn}
             <button
               onClick={closePill}
