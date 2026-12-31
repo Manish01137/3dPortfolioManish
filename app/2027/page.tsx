@@ -3,6 +3,10 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { WishCard } from "@/components/seasonal/WishCard";
 import { GoalWall } from "@/components/seasonal/GoalWall";
 import { FreeCheckButton } from "@/components/seasonal/FreeCheck";
+import { WishLantern } from "@/components/seasonal/WishLantern";
+import { ScratchCard } from "@/components/seasonal/ScratchCard";
+import { Trends } from "@/components/seasonal/Trends";
+import { WeekOnly } from "@/components/seasonal/WeekOnly";
 
 export const metadata = pageMeta({
   title: "Happy 2027: make your New Year card",
@@ -23,6 +27,23 @@ export default function NewYearPage() {
       <section aria-label="New Year card maker" className="container-x py-16">
         <WishCard />
       </section>
+      <WeekOnly>
+        <section aria-labelledby="lantern-title" className="border-t border-line">
+          <div className="container-x grid gap-12 py-20 lg:grid-cols-2 lg:items-center">
+            <div>
+              <Eyebrow>Wish lantern</Eyebrow>
+              <h2 id="lantern-title" className="t-h2 mt-6">Make a wish for your business.</h2>
+              <p className="mt-4 max-w-md text-muted">Type it and let it float up. Nothing is saved; it's just for you.</p>
+              <div className="mt-8"><WishLantern /></div>
+            </div>
+            <div>
+              <Eyebrow>Gold scratch card</Eyebrow>
+              <p className="mt-4 text-muted">Scratch to see what 2027 holds for your website.</p>
+              <div className="mt-6"><ScratchCard /></div>
+            </div>
+          </div>
+        </section>
+      </WeekOnly>
       <section aria-labelledby="goals-title" className="border-t border-line">
         <div className="container-x py-20">
           <Eyebrow>2027 goal wall</Eyebrow>
@@ -31,6 +52,7 @@ export default function NewYearPage() {
           <div className="mt-12"><GoalWall /></div>
         </div>
       </section>
+      <Trends />
       <section className="container-x pb-28">
         <div className="flex flex-col gap-6 rounded-2xl border border-line p-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-2xl font-semibold tracking-tight">Want your website ready for 2027?</p>
