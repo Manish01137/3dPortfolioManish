@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Year } from "../ui/Year";
 import { useRef } from "react";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion, isFinePointer } from "@/lib/gsap";
@@ -135,7 +136,7 @@ export function Footer() {
         </p>
       </div>
       <div className="container-x flex flex-wrap items-center justify-between gap-4 pb-24 pt-6">
-        <p className="mono text-muted" suppressHydrationWarning>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        <p className="mono text-muted">© <Year initial={2027} /> {site.name}. All rights reserved.</p>
         <p className="mono text-muted">Designed &amp; built by Manish Beniwal</p>
       </div>
     </footer>

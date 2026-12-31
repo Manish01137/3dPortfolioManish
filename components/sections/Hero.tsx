@@ -1,12 +1,14 @@
 "use client";
 import Image from "next/image";
-import { Fragment, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP, isFinePointer, prefersReducedMotion, fontsReady, SCRUB } from "@/lib/gsap";
 import { whenReady } from "@/lib/ready";
 import { Button } from "../ui/Button";
 import { CircularBadge } from "../ui/CircularBadge";
 import { site } from "@/content/site";
 import { getProject } from "@/content/projects";
+import { NightSky } from "../seasonal/NightSky";
+import { NY_WEEK_END, useBefore } from "@/lib/season";
 
 // Real screenshots only (sites that rendered), mixing desktop + mobile captures.
 const shots = [
@@ -35,6 +37,9 @@ const DEPTH = 3800; // spacing of the tunnel
 const TRAVEL = DEPTH + 1100; // how far cards travel over the pinned scroll
 
 export function Hero() {
+  // New Year week: the hero turns into a midnight sky (dark theme for this section only), then goes back by itself.
+  const night = useBefore(NY_WEEK_END);
+  useEffect(() => { window.dispatchEvent(new Event("scroll")); }, [night]); // let the header re-check what is behind it
   const root = useRef<HTMLElement>(null);
 
   useGSAP((_ctx, contextSafe) => {
@@ -181,7 +186,8 @@ export function Hero() {
   // The wrapper div keeps React's parent stable while ScrollTrigger wraps the section in a pin-spacer.
   return (
     <div>
-    <section ref={root} className="relative h-[100svh] overflow-hidden" aria-label="Introduction">
+    <section ref={root} className={`relative isolate h-[100svh] overflow-hidden ${night ? "theme-dark" : ""}`} aria-label="Introduction">
+      {night && <NightSky />}
       {/* 3D tunnel of real project screenshots */}
       <div aria-hidden className="pointer-events-none absolute inset-0 isolate">
         <div className="pointer-events-none absolute inset-0">

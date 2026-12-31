@@ -152,3 +152,10 @@ export const faqs = [
     a: "Yes — clients in India, UAE, Australia, the USA, UK, Singapore and Saudi Arabia so far. I work async-first, so time zones are rarely a problem, and calls are scheduled to suit you.",
   },
 ];
+
+/** "Start 2027" offer shown above the pricing cards until Jan 31 2027 (components/seasonal/StartOffer.tsx). */
+export const startOffer = {
+  label: "Start 2027 offer · ends Jan 31",
+  headline: "Book any website package this January and get your first month of the Care plan free.",
+  terms: "Worth ₹3,000. Book with the 50% advance by Jan 31, 2027. One per business.",
+};

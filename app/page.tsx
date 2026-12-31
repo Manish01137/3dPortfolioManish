@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { AboutIntro } from "@/components/sections/AboutIntro";
 import { Stats } from "@/components/sections/Stats";
+import { YearInNumbers } from "@/components/seasonal/YearInNumbers";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { ScaleReveal } from "@/components/sections/ScaleReveal";
 import { ServicesStack } from "@/components/sections/ServicesStack";
@@ -31,6 +32,7 @@ export default function Home() {
       <Hero />
       <AboutIntro n={n()} />
       <Stats />
+      <YearInNumbers />
       <SelectedWork n={n()} />
       {/* hidden entirely until at least 2 testimonials are approved in content/testimonials.ts */}
       {showTestimonialsSection && <Testimonials n={n()} />}

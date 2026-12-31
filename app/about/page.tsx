@@ -10,6 +10,7 @@ import { values } from "@/content/resume";
 import { site } from "@/content/site";
 import { pad } from "@/lib/utils";
 import { pageMeta } from "@/lib/seo";
+import { GoldenTicket } from "@/components/seasonal/GoldenTicket";
 
 export const metadata = pageMeta({ title: "About Manish Beniwal | Web Developer in Bengaluru, India", description: "Manish Beniwal is a freelance web developer in Bengaluru, India, building websites, Shopify stores and web apps, and a B.Tech IT student at Alliance University.", path: "/about", absoluteTitle: true });
 
@@ -34,8 +35,10 @@ export default function About() {
         </div>
       </section>
       <Stats />
-      <section className="section container-x" aria-label="Values">
+      <section className="section container-x relative" aria-label="Values">
         <Eyebrow>Approach &amp; philosophy</Eyebrow>
+        {/* hidden New Year easter egg, until Jan 31 2027 */}
+        <GoldenTicket className="absolute right-[var(--pad)] top-[calc(var(--section)-0.5rem)] rotate-[8deg] opacity-80 hover:opacity-100" />
         <ul className="mt-12 grid gap-px border border-line bg-[var(--line)] sm:grid-cols-2">
           {values.map((v, i) => (
             <li key={v.title} className="bg-bg p-8 sm:p-10">
