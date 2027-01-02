@@ -49,8 +49,8 @@ export function ServicesList({ withHeading = true }: { withHeading?: boolean }) 
                 onClick={() => setOpenRow(isOpen ? null : i)}
                 className="group flex w-full items-start gap-4 py-7 text-left lg:pointer-events-none lg:py-10"
               >
-                <span className="mono mt-3 text-muted transition-colors group-hover:text-sig-ink lg:mt-5">[{s.n}]</span>
-                <span className="font-display flex-1 text-[clamp(1.7rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-tight transition-transform duration-500 lg:group-hover:translate-x-6">{s.title}</span>
+                <span className="mono mt-3 text-muted transition-colors group-hover:text-sig-ink lg:mt-5">{s.n}</span>
+                <span className="font-display flex-1 text-[clamp(1.7rem,4.8vw,4.5rem)] font-normal leading-[1.02] tracking-[-0.05em] transition-transform duration-500 lg:group-hover:translate-x-6">{s.title}</span>
                 <span aria-hidden className={`mono mt-3 text-lg transition-transform lg:hidden ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>
               <div id={`svc-${i}`} className={`grid transition-[grid-template-rows] duration-500 lg:!grid-rows-[1fr] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
@@ -72,7 +72,7 @@ export function ServicesList({ withHeading = true }: { withHeading?: boolean }) 
       <div ref={float} aria-hidden className="pointer-events-none fixed left-0 top-0 z-40 hidden h-[200px] w-[320px] opacity-0 [@media(hover:hover)_and_(pointer:fine)]:block">
         {services.map((s, i) => {
           const p = getProject(s.image);
-          return p ? <Image key={s.n} src={p.cover} alt="" fill sizes="320px" className={`object-cover transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`} /> : null;
+          return p ? <Image key={s.n} src={p.scene} alt="" fill sizes="320px" className={`object-cover transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-0"}`} /> : null;
         })}
       </div>
     </section>

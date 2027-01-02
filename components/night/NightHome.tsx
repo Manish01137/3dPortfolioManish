@@ -9,10 +9,10 @@ import { services } from "@/content/services";
 import { approvedTestimonials, byline } from "@/content/testimonials";
 import { education } from "@/content/resume";
 import { Mark } from "./Mark";
+import { CopyEmail } from "./CopyEmail";
 import type { NightScene } from "@/lib/night/scene";
 import type { Cloth } from "@/lib/night/cloth";
 import { NightSound } from "@/lib/night/sound";
-import "./night.css";
 
 /** Desktop placement on the 12-column grid: [first col, last col + 1, row, aspect ratio, drop in vw, portrait?] */
 type Slot = [number, number, number, number, number, boolean?];
@@ -24,32 +24,17 @@ const degree = education[0];
 
 function Case({ p, slot }: { p: Project; slot: Slot }) {
   const [a, b, row, ratio, drop, tall] = slot;
-  const src = tall ? p.mobile : p.cover;
+  const src = tall ? p.tall : p.scene;
   return (
     <figure className="nt-frame" data-tall={tall || undefined} style={{ "--a": a, "--b": b, "--row": row, "--ratio": ratio, "--drop": drop } as React.CSSProperties}>
       <Link href={`/work/${p.slug}`} className="nt-box" data-cloth-host data-dot="+" aria-label={`View case: ${p.title}`}>
-        <span className="nt-img" data-cloth={src} data-fit={tall ? "top" : undefined}>
-          <img src={src} alt={`${p.title} ${p.what}`} loading="lazy" decoding="async" style={tall ? { objectPosition: "top" } : undefined} />
+        <span className="nt-img" data-cloth={src} >
+          <img src={src} alt={`${p.title} ${p.what}`} loading="lazy" decoding="async" />
         </span>
         <span className="nt-pill nt-view">View case <b aria-hidden>+</b></span>
       </Link>
       <figcaption className="nt-cap">{p.title} — {p.headline}</figcaption>
     </figure>
-  );
-}
-
-function CopyEmail({ big }: { big?: boolean }) {
-  const [done, setDone] = useState(false);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(site.email); setDone(true); setTimeout(() => setDone(false), 1800); } catch { window.location.href = `mailto:${site.email}`; }
-  };
-  return big ? (
-    <div className="nt-mail" data-in>
-      <button type="button" onClick={copy} aria-label={`Copy ${site.email}`} data-dot="copy">{site.email}</button>
-      <span className="nt-note" role="status">{done ? "Email address copied!" : ""}</span>
-    </div>
-  ) : (
-    <button type="button" onClick={copy} className="nt-pill"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden><rect x="3.5" y=".5" width="8" height="10" rx="1.5" fill="none" stroke="#fff" /><rect y="3" width="8" height="11" rx="1.5" fill="#fff" /></svg><span aria-live="polite">{done ? "Email address copied!" : "Copy email address"}</span></button>
   );
 }
 
@@ -333,7 +318,7 @@ export function NightHome() {
         <footer className="nt-legal"><span>© 2027 {site.name}</span><span>{site.location}</span><Link href="/hire">Hiring?</Link></footer>
       </section>
 
-      <div className="nt-peek" aria-hidden>{featured.map((p) => <img key={p.slug} src={p.cover} alt="" loading="lazy" />)}</div>
+      <div className="nt-peek" aria-hidden>{featured.map((p) => <img key={p.slug} src={p.scene} alt="" loading="lazy" />)}</div>
       <div className="nt-dot" aria-hidden><b /></div>
 
       <div className="nt-reel" data-open={reel || undefined} role="dialog" aria-modal="true" aria-label="Showreel" aria-hidden={!reel} inert={!reel}>

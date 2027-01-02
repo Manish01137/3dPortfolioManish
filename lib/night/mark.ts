@@ -1,21 +1,27 @@
-// The "MB" mark: one set of strokes, drawn as an SVG in the header and as glowing tubes in the 3D scene.
-// Units: y is up, letter height is 2. Each stroke is a polyline ("L") or a stem-to-stem bowl ("bowl").
-export type Stroke = { line: [number, number][] } | { bowl: { x: number; y0: number; y1: number; reach: number } };
-export const STROKES: Stroke[] = [
-  { line: [[0, 2], [0, 0]] },
-  { line: [[0, 2], [0.86, 0.82]] },
-  { line: [[0.86, 0.82], [1.72, 2]] },
-  { line: [[1.72, 2], [1.72, 0]] },
-  { bowl: { x: 1.72, y0: 1.06, y1: 2, reach: 0.46 } },
-  { bowl: { x: 1.72, y0: 0, y1: 1.06, reach: 0.58 } },
-];
-export const MARK_W = 2.83;
-export const MARK_R = 0.2;
+// The "MB" mark: one unbroken ribbon. The M's last stroke rises and folds over into the B, and the
+// B's two bars are cut at the same angle, so every gap is parallel. One outline drives both the flat
+// SVG (header, loader, icon) and the 3D metal version. Artwork units: 100 tall, y down.
+type Pt = [number, number];
+const arc = (cx: number, cy: number, r: number, from: number, to: number, n = 22): Pt[] =>
+  Array.from({ length: n + 1 }, (_, i) => { const a = from + ((to - from) * i) / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
+const Q = Math.PI / 2;
+// where the two outer bowls meet
+const U = { x: 138, y: 28, r: 28 }, D = { x: 140, y: 71, r: 29 };
+const meet = (() => {
+  const dx = D.x - U.x, dy = D.y - U.y, d = Math.hypot(dx, dy), a = (U.r ** 2 - D.r ** 2 + d * d) / (2 * d), h = Math.sqrt(U.r ** 2 - a * a);
+  return [U.x + (a * dx) / d + (h * dy) / d, U.y + (a * dy) / d - (h * dx) / d] as Pt;
+})();
+const ang = (c: { x: number; y: number }, p: Pt) => Math.atan2(p[1] - c.y, p[0] - c.x);
 
-/** SVG path data for the whole mark, in a viewBox of `-0.25 -0.25 3.35 2.5`. */
-export const markPath = STROKES.map((s) => {
-  if ("line" in s) return "M" + s.line.map(([x, y]) => `${x} ${2 - y}`).join("L");
-  const { x, y0, y1, reach } = s.bowl;
-  const r = (y1 - y0) / 2;
-  return `M${x} ${2 - y1}H${x + reach}A${r} ${r} 0 0 1 ${x + reach} ${2 - y0}H${x}`;
-}).join("");
+export const OUTLINE: Pt[] = [
+  [0, 100], [0, 0], [20, 0], [58, 52], [96, 0],
+  ...arc(U.x, U.y, U.r, -Q, ang(U, meet)),
+  ...arc(D.x, D.y, D.r, ang(D, meet), Q).slice(1),
+  [57.5, 100], [72.5, 80],
+  ...arc(139, 69.5, 10.5, Q, -Q, 16),
+  [88.25, 59], [101.75, 41],
+  ...arc(137, 30.5, 10.5, Q, -Q, 16),
+  [106, 20], [58, 84], [20, 33], [20, 100],
+];
+export const MARK_ART_W = 169;
+export const markPath = "M" + OUTLINE.map(([x, y]) => `${+x.toFixed(2)} ${+y.toFixed(2)}`).join("L") + "Z";

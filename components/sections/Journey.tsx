@@ -42,8 +42,8 @@ export function Journey({ eyebrow = true, n }: { eyebrow?: boolean; n?: string }
       <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 xl:grid-cols-12">
         {favouriteTools.map((t) => (
           <li key={t}>
-            <Tilt max={14} scale={1.06} inner="flex aspect-square flex-col items-center justify-center gap-2 border border-line bg-elev p-2 text-center transition-colors duration-300 group-hover:border-accent">
-              <span aria-hidden className="font-mono text-xl text-fg transition-colors [transform:translateZ(30px)] group-hover:text-sig-ink sm:text-2xl">{initials(t)}</span>
+            <Tilt max={14} scale={1.06} inner="flex aspect-square flex-col items-center justify-center gap-2 glass !rounded-2xl p-2 text-center">
+              <span aria-hidden className="font-display text-xl text-fg transition-colors [transform:translateZ(30px)] group-hover:text-sig-ink sm:text-2xl">{initials(t)}</span>
               <span className="mono text-[0.58rem] leading-tight text-muted [transform:translateZ(18px)]">{t}</span>
             </Tilt>
           </li>

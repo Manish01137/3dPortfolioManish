@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import { PageIntro } from "@/components/work/PageIntro";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { WishCard } from "@/components/seasonal/WishCard";
 import { GoalWall } from "@/components/seasonal/GoalWall";
@@ -17,13 +18,7 @@ export const metadata = pageMeta({
 export default function NewYearPage() {
   return (
     <>
-      <section className="container-x pt-40">
-        <Eyebrow>Happy New Year</Eyebrow>
-        <h1 className="font-display mt-6 max-w-4xl text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
-          Make your <span className="ny-gold-text">2027</span> card in 10 seconds.
-        </h1>
-        <p className="mt-6 max-w-xl text-lg text-muted">Type your business name, pick a style and share it with your customers. Free, and nothing leaves your phone.</p>
-      </section>
+      <PageIntro eyebrow="Happy New Year" title={<>Your <span className="ny-gold-text">2027</span>{" "}<br />card.</>} lead="Make a New Year card in 10 seconds: type your business name, pick a style and share it with your customers. Free, and nothing leaves your phone." />
       <section id="card" aria-label="New Year card maker" className="container-x scroll-mt-24 py-16">
         <WishCard />
       </section>

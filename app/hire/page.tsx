@@ -66,9 +66,9 @@ export default function HirePage() {
       <section className="container-x border-t border-line py-[clamp(3.5rem,8vw,7rem)]" aria-labelledby="skills-title">
         <Eyebrow n="02">Skills</Eyebrow>
         <h2 id="skills-title" className="sr-only">Skills</h2>
-        <div className="mt-12 grid gap-px border border-line bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.filter((g) => g.items.length > 0).map((g) => (
-            <div key={g.label} className="bg-bg p-8">
+            <div key={g.label} className="glass p-8">
               <h3 className="font-display text-2xl font-medium tracking-[-0.03em]">{g.label}</h3>
               <ul className="mt-5 space-y-2 text-muted">{g.items.map((s) => <li key={s}>{s}</li>)}</ul>
             </div>
@@ -81,7 +81,7 @@ export default function HirePage() {
         <h2 id="certs-title" className="sr-only">Certifications</h2>
         <ul className="mt-12 grid gap-6 sm:grid-cols-2">
           {certifications.map((c) => (
-            <li key={c.title} className="border border-line bg-elev p-8">
+            <li key={c.title} className="glass p-8">
               <p className="font-display text-2xl font-medium tracking-[-0.03em]">{c.title}</p>
               <p className="mono mt-3 text-muted">{c.org}</p>
             </li>

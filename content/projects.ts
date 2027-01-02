@@ -48,13 +48,17 @@ export interface Project {
   /** Set when the headline is a number, so cards can label it "Result" or "Client". */
   headlineKind?: "result" | "client";
   featured: boolean;
+  /** Raw screenshots, desktop and phone. */
   cover: string;
   mobile: string;
+  /** 3D photos made from them by studio/photos.js: 16:10 and 3:4. */
+  scene: string;
+  tall: string;
   gallery: string[];
   feedback?: { quote: string; name: string; role: string };
 }
 
-type Input = Omit<Project, "cover" | "mobile" | "gallery" | "results" | "services" | "stack" | "feedback" | "screenshots"> &
+type Input = Omit<Project, "cover" | "mobile" | "scene" | "tall" | "gallery" | "results" | "services" | "stack" | "feedback" | "screenshots"> &
   Partial<Pick<Project, "results" | "services" | "stack" | "feedback" | "screenshots">>;
 
 const stacks: Record<ProjectType, string[]> = {
@@ -78,6 +82,8 @@ const make = (p: Input): Project => ({
   ...p,
   cover: `/projects/${p.slug}/cover.webp`,
   mobile: `/projects/${p.slug}/mobile.webp`,
+  scene: `/projects/${p.slug}/scene.webp`,
+  tall: `/projects/${p.slug}/tall.webp`,
   gallery: [`/projects/${p.slug}/cover.webp`, `/projects/${p.slug}/mobile.webp`],
 });
 

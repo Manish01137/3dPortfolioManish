@@ -39,10 +39,10 @@ export default function About() {
         <Eyebrow>Approach &amp; philosophy</Eyebrow>
         {/* hidden New Year easter egg, until Jan 31 2027 */}
         <GoldenTicket className="absolute right-[var(--pad)] top-[calc(var(--section)-0.5rem)] rotate-[8deg] opacity-80 hover:opacity-100" />
-        <ul className="mt-12 grid gap-px border border-line bg-[var(--line)] sm:grid-cols-2">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
           {values.map((v, i) => (
-            <li key={v.title} className="bg-bg p-8 sm:p-10">
-              <p className="mono text-accent">[{pad(i + 1)}]</p>
+            <li key={v.title} className="glass p-8 sm:p-10">
+              <p className="mono text-accent">{pad(i + 1)}</p>
               <h2 className="font-display mt-6 text-3xl font-medium tracking-[-0.03em]">{v.title}</h2>
               <p className="mt-3 text-muted">{v.text}</p>
             </li>

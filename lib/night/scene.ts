@@ -3,7 +3,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { STROKES, MARK_R, MARK_W } from "./mark";
+import { studioEnv, markPlates } from "./metal";
 
 /** Everything that drives a frame. Same input, same picture, so the reel can be rendered frame by frame. */
 export interface NightState {
@@ -14,6 +14,8 @@ export interface NightState {
   light?: number; // 0 → 1: exposure, so the mark cools like an ember instead of fading to grey
   mx: number; // pointer, -1 … 1
   my: number;
+  side?: number; // inner pages: how far the mark sits to the right, in world units
+  yaw?: number; // inner pages: walk the camera round the valley
 }
 
 const NOISE = /* glsl */ `
@@ -63,13 +65,12 @@ export class NightScene {
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(34, 1, 0.1, 90);
   mark = new THREE.Group();
-  private pieces: { m: THREE.Object3D; from: THREE.Vector3; rot: THREE.Vector3; delay: number }[] = [];
+  plates!: ReturnType<typeof markPlates>;
   private composer: EffectComposer;
-  private bloom: UnrealBloomPass;
-  private glow: THREE.PointLight;
-  private halo: THREE.Sprite;
-  private sparks: THREE.Points;
-  private tube: THREE.MeshBasicMaterial;
+  bloom: UnrealBloomPass;
+  glow: THREE.PointLight;
+  halo: THREE.Sprite;
+  sparks: THREE.Points;
   private aspect = 1;
   lite = false;
   /** Lets the reel take over the camera after the default framing is set. */
@@ -188,36 +189,12 @@ export class NightScene {
     const moonHalo = sprite("#3f6f9c", 9, 0.55);
     moonHalo.position.copy(moonPos);
     scene.add(moonHalo);
-    this.halo = sprite("#a8604a", 8.5, 0.34);
+    this.halo = sprite("#a8604a", 9.5, 0.5);
+    (this.halo.material as THREE.SpriteMaterial).depthTest = true; // the metal stays clean in front of its own glow
 
-    // ── The mark ──
-    this.tube = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.62, 1.5), fog: false });
-    const holder = new THREE.Group();
-    holder.position.set(-MARK_W / 2 + MARK_R * 0.4, -1, 0);
-    STROKES.forEach((s, i) => {
-      const path = new THREE.CurvePath<THREE.Vector3>();
-      let a: THREE.Vector3, b: THREE.Vector3;
-      if ("line" in s) {
-        a = new THREE.Vector3(...s.line[0], 0); b = new THREE.Vector3(...s.line[1], 0);
-        path.add(new THREE.LineCurve3(a, b));
-      } else {
-        const { x, y0, y1, reach } = s.bowl;
-        const rad = (y1 - y0) / 2, cy = (y0 + y1) / 2;
-        a = new THREE.Vector3(x, y1, 0); b = new THREE.Vector3(x, y0, 0);
-        const arc: THREE.Vector3[] = [];
-        for (let k = 0; k <= 24; k++) { const an = Math.PI / 2 - (k / 24) * Math.PI; arc.push(new THREE.Vector3(x + reach + Math.cos(an) * rad, cy + Math.sin(an) * rad, 0)); }
-        path.add(new THREE.LineCurve3(a, arc[0]));
-        path.add(new THREE.CatmullRomCurve3(arc));
-        path.add(new THREE.LineCurve3(arc[24], b));
-      }
-      const g = new THREE.Group();
-      g.add(new THREE.Mesh(new THREE.TubeGeometry(path as unknown as THREE.Curve<THREE.Vector3>, 72, MARK_R, 20), this.tube));
-      for (const c of [a, b]) { const cap = new THREE.Mesh(new THREE.SphereGeometry(MARK_R, 20, 16), this.tube); cap.position.copy(c); g.add(cap); }
-      holder.add(g);
-      const an = (i / STROKES.length) * Math.PI * 2 + 0.6;
-      this.pieces.push({ m: g, from: new THREE.Vector3(Math.cos(an) * 4.5, Math.sin(an) * 3 + 1, 1.5 + (i % 3)), rot: new THREE.Vector3(0.6 - (i % 2) * 1.6, 1.4, 1.8 * (i % 2 ? 1 : -1)), delay: i * 0.055 });
-    });
-    this.mark.add(holder);
+    // ── The mark: two polished plates around a core of light ──
+    this.plates = markPlates(studioEnv(r), small);
+    this.mark.add(this.plates.group);
     scene.add(this.halo, this.mark);
 
     // ── Sparks ──
@@ -287,24 +264,17 @@ export class NightScene {
     const { t } = s;
     this.renderer.toneMappingExposure = 1.05 * (0.12 + 0.88 * Math.pow(s.light ?? 1, 1.6));
     const end = smooth(s.end), hero = smooth(s.hero) * (1 - end), tall = clamp01((1.1 - this.aspect) / 0.6);
-    // pieces fly in and lock together
-    for (const p of this.pieces) {
-      const k = 1 - outExpo((s.intro - p.delay) / 0.68);
-      p.m.position.copy(p.from).multiplyScalar(k);
-      p.m.rotation.set(p.rot.x * k, p.rot.y * k, p.rot.z * k);
-    }
     const y = 2.5 + Math.sin(t * 0.7) * 0.07 + hero * 1.3;
     this.mark.position.set(0, y, 0);
-    this.mark.rotation.set(-0.06 + s.my * 0.16 + Math.sin(t * 0.5) * 0.03 - hero * 0.5, s.mx * 0.34 + Math.sin(t * 0.37) * 0.1 + hero * 0.7, Math.sin(t * 0.43) * 0.025 - hero * 0.16);
-    this.mark.scale.setScalar(mix(1, 0.64, tall) * mix(0.95, 0.8, end));
+    this.mark.rotation.set(-0.06 + s.my * 0.2 + Math.sin(t * 0.5) * 0.04 - hero * 0.5, s.mx * 0.42 + Math.sin(t * 0.37) * 0.24 - (1 - outExpo(s.intro)) * 2.2 + hero * 0.7, Math.sin(t * 0.43) * 0.025 - hero * 0.16);
+    this.mark.scale.setScalar(mix(1, 0.64, tall) * mix(0.95, 0.8, end) * (1 - 0.09 * (s.side ?? 0) * (1 - tall)));
     const flick = 1 + 0.025 * Math.sin(t * 9) * Math.sin(t * 2.3);
     const lit = smooth(s.intro * 1.4);
     this.glow.position.set(0, y - 0.15, 0.7);
     this.glow.intensity = 30 * flick * lit;
-    this.halo.position.copy(this.mark.position);
-    (this.halo.material as THREE.SpriteMaterial).opacity = 0.34 * flick * lit;
-    const b = (0.25 + 0.75 * lit) * flick;
-    this.tube.color.setRGB(2.3 * b, 1.85 * b, 1.66 * b);
+    this.halo.position.copy(this.mark.position).z -= 1;
+    (this.halo.material as THREE.SpriteMaterial).opacity = 0.5 * flick * lit;
+    this.plates.set(s.intro, t, flick);
 
     const u = (this.sparks.material as THREE.ShaderMaterial).uniforms;
     u.uT.value = t; u.uIn.value = smooth(s.intro * 1.2); u.uC.value.copy(this.mark.position); u.uM.value.set(s.mx, -s.my);
@@ -313,7 +283,9 @@ export class NightScene {
     const cam = this.camera;
     cam.fov = mix(34, 46, tall);
     cam.position.set(s.mx * 0.32, mix(2.15, 1.15, end) - s.my * 0.14 + hero * 0.25, mix(8.6, 9.2, end) + tall * 0.6 - hero * 2.1 + (1 - outExpo(s.intro)) * 1.6);
-    cam.lookAt(0, mix(1.98, 1.7, end) + hero * 0.35, 0);
+    const side = (s.side ?? 0) * (1 - tall), yaw = s.yaw ?? 0;
+    if (yaw) { const { x, z } = cam.position; cam.position.x = x * Math.cos(yaw) + z * Math.sin(yaw); cam.position.z = z * Math.cos(yaw) - x * Math.sin(yaw); }
+    cam.lookAt(-side * Math.cos(yaw), mix(1.98, 1.7, end) + hero * 0.35, side * Math.sin(yaw));
     cam.updateProjectionMatrix();
     this.onFrame?.(s);
     this.composer.render();

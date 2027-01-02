@@ -18,7 +18,7 @@ export default async function OG({ params }: { params: Promise<{ slug: string }>
   let shot: string | null = null;
   try {
     // Satori can't read WebP, so convert the cover to PNG at build time.
-    const png = await sharp(await readFile(path.join(process.cwd(), "public", p.cover))).resize(760, 475, { fit: "cover", position: "top" }).png().toBuffer();
+    const png = await sharp(await readFile(path.join(process.cwd(), "public", p.scene))).resize(760, 475, { fit: "cover", position: "top" }).png().toBuffer();
     shot = `data:image/png;base64,${png.toString("base64")}`;
   } catch { /* no cover yet: text-only card */ }
 

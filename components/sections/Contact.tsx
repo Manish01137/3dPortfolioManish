@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Eyebrow } from "../ui/Eyebrow";
 import { SplitHeading } from "../ui/SplitHeading";
+import { PageIntro } from "../work/PageIntro";
 import { Button } from "../ui/Button";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
@@ -62,9 +63,10 @@ export function Contact({ eyebrow = true, n, headingAs = "h2" }: { eyebrow?: boo
   };
 
   return (
-    <section id="contact" className="section container-x scroll-mt-20">
+    <section id="contact" className="container-x scroll-mt-20 pb-[var(--section)]">
+      {headingAs === "h1" ? <div className="-mx-[var(--pad)]"><PageIntro eyebrow="Contact" title="Just say hello." lead={`Replies within 24 hours. ${site.availability}.`} /></div> : <>
       {eyebrow && <Eyebrow n={n}>Contact</Eyebrow>}
-      <SplitHeading as={headingAs} className="t-h2 mt-6">Just say hello.</SplitHeading>
+      <SplitHeading as={headingAs} className="t-h2 mt-6">Just say hello.</SplitHeading></>}
       <div className="mt-16 grid gap-16 lg:grid-cols-12">
         <div className="space-y-8 lg:col-span-4">
           <div><p className="mono text-muted">Email</p><a className="text-xl hover:text-sig-ink break-all" href={`mailto:${site.email}`}>{site.email}</a></div>
@@ -85,7 +87,7 @@ export function Contact({ eyebrow = true, n, headingAs = "h2" }: { eyebrow?: boo
 
         <div className="lg:col-span-7 lg:col-start-6">
           {state === "done" ? (
-            <div role="status" className="flex flex-col items-start gap-6 border border-line bg-elev p-10">
+            <div role="status" className="flex flex-col items-start gap-6 glass p-10">
               <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden>
                 <circle cx="36" cy="36" r="34" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="214" strokeDashoffset="214" style={{ animation: "draw .7s ease forwards" }} />
                 <path d="M22 37l10 10 18-20" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeDasharray="50" strokeDashoffset="50" style={{ animation: "draw .5s .6s ease forwards" }} />

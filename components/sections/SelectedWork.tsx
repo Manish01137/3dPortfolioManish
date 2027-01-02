@@ -44,7 +44,7 @@ export function SelectedWork({ n }: { n?: string }) {
       <ul className="container-x mt-20 grid gap-x-10 gap-y-20 md:grid-cols-2 lg:grid-cols-12">
         {featured.map((p, i) => (
           <li key={p.slug} className={`work-tile ${layout[i % layout.length]}`}>
-            <ProjectTile p={p} index={i} total={featured.length} aspect={i % 3 === 2 ? "aspect-[16/10]" : "aspect-[4/3]"} />
+            <ProjectTile p={p} aspect={i % 3 === 2 ? "aspect-[16/10]" : "aspect-[4/3]"} />
           </li>
         ))}
       </ul>

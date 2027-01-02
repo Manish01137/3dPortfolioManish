@@ -74,10 +74,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .section { padding-block: var(--section); }
 .font-display { font-family: var(--f-display-ext), var(--f-display), sans-serif; }
 
+/* Small labels: same voice as the home page */
 .mono {
-  font-family: var(--f-mono-ext), var(--f-mono), ui-monospace, monospace;
+  font-family: var(--f-display-ext), var(--f-display), system-ui, sans-serif;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   font-size: 0.75rem;
   line-height: 1.4;
 }
@@ -103,6 +105,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
   line-height: 0.85;
   text-transform: uppercase;
 }
+.eyebrow { font-size: 0.8125rem; }
+.eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 14px; border-radius: 50%; background: currentColor; vertical-align: 0.15em; }
+/* Dark glass card */
+.glass { background: rgba(28, 28, 28, .6); backdrop-filter: blur(8px); border-radius: 1.5rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); transition: background .3s, box-shadow .3s; }
+.glass:hover { background: rgba(40, 40, 40, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.glass-hot { box-shadow: inset 0 0 0 1px rgba(255, 210, 189, .6), 0 0 60px -20px rgba(255, 190, 150, .45); }
 /* "[ LABEL ]" bracket labels */
 .bracket::before { content: "[ "; }
 .bracket::after { content: " ]"; }

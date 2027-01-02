@@ -63,7 +63,7 @@ export function WorkExplorer() {
 
       {view === "grid" ? (
         <ul className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {list.map((p, i) => <li key={p.slug} className={`work-item ${i % 2 === 1 ? "md:mt-24" : ""}`}><ProjectTile p={p} headingLevel="h2" index={i} total={list.length} /></li>)}
+          {list.map((p, i) => <li key={p.slug} className={`work-item ${i % 2 === 1 ? "md:mt-24" : ""}`}><ProjectTile p={p} headingLevel="h2" /></li>)}
         </ul>
       ) : (
         <ul className="mt-10 border-t border-line">
@@ -80,7 +80,7 @@ export function WorkExplorer() {
         </ul>
       )}
       <div ref={float} aria-hidden className={`pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[16/10] w-[340px] overflow-hidden transition-opacity duration-300 [@media(hover:hover)_and_(pointer:fine)]:block ${view === "list" && hover ? "opacity-100" : "opacity-0"}`}>
-        {list.map((p) => <Image key={p.slug} src={p.cover} alt="" fill sizes="340px" className={`object-cover ${hover === p.slug ? "opacity-100" : "opacity-0"}`} />)}
+        {list.map((p) => <Image key={p.slug} src={p.scene} alt="" fill sizes="340px" className={`object-cover ${hover === p.slug ? "opacity-100" : "opacity-0"}`} />)}
       </div>
     </div>
   );

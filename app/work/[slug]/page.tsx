@@ -9,7 +9,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
-import { ParallaxCover } from "@/components/work/ProjectHero";
+import { CaseHero } from "@/components/work/CaseHero";
 import { NextProject } from "@/components/work/NextProject";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
 import { TestimonialAvatar } from "@/components/ui/TestimonialAvatar";
@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: Params) {
     headline: p.headline,
     description: p.summary,
     url: `${site.siteUrl}/work/${p.slug}`,
-    image: `${site.siteUrl}${p.cover}`,
+    image: `${site.siteUrl}${p.scene}`,
     dateCreated: String(p.year),
     keywords: p.tags.join(", "),
     creator: { "@type": "Person", "@id": `${site.siteUrl}/#person`, name: site.name, url: site.siteUrl },
@@ -82,24 +82,20 @@ export default async function ProjectPage({ params }: Params) {
         ],
       }} />
 
-      {/* 1 — hero */}
-      <header className="container-x pb-12 pt-36 sm:pt-44">
-        <Link href="/work" className="mono inline-flex min-h-11 items-center text-muted hover:text-sig-ink">← All work</Link>
-        <Eyebrow className="mt-8">{p.category}</Eyebrow>
-        <SplitHeading as="h1" trigger="ready" className="h-hero mt-6 !text-[clamp(3rem,10vw,10rem)]">{p.title}</SplitHeading>
-        <p className="mt-8 max-w-2xl text-xl text-muted">{p.summary}</p>
+      {/* 1 — hero: the 3D photo, then the facts */}
+      <CaseHero p={p} />
+      <div className="container-x pb-[clamp(3rem,7vw,6rem)]">
+        <p className="max-w-4xl text-[clamp(1.5rem,3.2vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.045em]">{p.summary}</p>
         {p.tags.length > 0 && <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tags">{p.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}</ul>}
-        <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 border-y border-line py-5">
+        <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6">
           <dl className="mono flex flex-wrap gap-x-10 gap-y-3">
             {[["Year", String(p.year)], ["Client", p.client], ["Country", p.country]].map(([k, v]) => (
               <div key={k} className="flex gap-3"><dt className="text-muted">{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
-          {p.url && <div className="sm:ml-auto"><Button href={p.url} external variant="solid">Visit live site ↗</Button></div>}
+          <div className="flex flex-wrap gap-3 sm:ml-auto"><Button href="/work">All work</Button>{p.url && <Button href={p.url} external variant="solid">Visit live site ↗</Button>}</div>
         </div>
-      </header>
-
-      <div className="mb-[clamp(2rem,5vw,4rem)]"><ParallaxCover src={p.cover} alt={p.screenshots ? `${p.title} ${p.what} homepage` : `${p.title} ${p.what} cover artwork`} /></div>
+      </div>
 
       {/* 2 — the problem */}
       {p.challenge && (
@@ -164,10 +160,10 @@ export default async function ProjectPage({ params }: Params) {
       {p.screenshots && (
         <Block n={n()} label="Screenshots">
           <div className="grid gap-6 md:grid-cols-12">
-            <div className="relative aspect-[16/10] overflow-hidden bg-elev md:col-span-8">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-elev md:col-span-8">
               <Image src={p.cover} alt={`${p.title} ${p.what} homepage on a desktop screen`} fill sizes="(min-width:1024px) 45vw, (min-width:768px) 60vw, 92vw" className="object-cover object-top" />
             </div>
-            <div className="relative mx-auto aspect-[390/844] w-2/3 overflow-hidden bg-elev md:col-span-4 md:w-full">
+            <div className="relative mx-auto aspect-[390/844] w-2/3 overflow-hidden rounded-[1.6rem] bg-elev md:col-span-4 md:w-full">
               <Image src={p.mobile} alt={`${p.title} ${p.what} homepage on a phone`} fill sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 60vw" className="object-cover object-top" />
             </div>
           </div>

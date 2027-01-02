@@ -5,7 +5,7 @@ import { Button } from "../ui/Button";
 import { estimator, estimate, inr } from "@/content/estimator";
 import { site } from "@/content/site";
 
-const box = "flex min-h-11 cursor-pointer items-center gap-3 border border-line bg-elev px-4 py-3 transition-colors hover:border-fg has-[:checked]:border-sig-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)]";
+const box = "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-elev px-4 py-3 transition-colors hover:border-fg has-[:checked]:border-sig-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)]";
 const tick = "h-4 w-4 shrink-0 accent-[var(--sig-ink)]";
 
 /** Live "Estimated from ₹…" calculator. Prices come from content/estimator.ts. */
@@ -58,7 +58,7 @@ export function PriceEstimator() {
           </fieldset>
         </form>
 
-        <div className="flex flex-col justify-between gap-8 border border-line bg-elev p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between gap-8 glass p-8 lg:col-span-5">
           <div>
             <p className="mono text-muted">Estimate</p>
             <p className="font-display mt-4 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-none tracking-tight" aria-live="polite">

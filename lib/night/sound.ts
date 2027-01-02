@@ -7,13 +7,14 @@ export class NightSound {
     const c = (this.ctx = new AudioContext());
     const m = (this.master = c.createGain()); m.gain.value = 0; m.connect(c.destination);
     const d = (this.echo = c.createDelay(2)); d.delayTime.value = 0.62;
-    const fb = c.createGain(); fb.gain.value = 0.52; const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1700;
+    const fb = c.createGain(); fb.gain.value = 0.45; const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1700;
     d.connect(lp).connect(fb).connect(d); lp.connect(m);
-    const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 420; f.Q.value = 0.6; f.connect(m);
-    const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.06; lg.gain.value = 190; lfo.connect(lg).connect(f.frequency); lfo.start();
-    for (const [hz, g] of [[55, 0.1], [110, 0.06], [164.8, 0.045], [220.6, 0.03], [246.9, 0.022]]) for (const det of [-5, 5]) {
-      const o = c.createOscillator(), og = c.createGain(); o.type = hz < 100 ? "sine" : "sawtooth"; o.frequency.value = hz; o.detune.value = det; og.gain.value = g; o.connect(og).connect(f); o.start();
-    }
+    // pure, slightly detuned sines that swell one after another. No noise source and no filter sweep, so nothing hisses or "breathes".
+    [[55, 0.1], [110, 0.075], [164.8, 0.05], [220, 0.036], [277.2, 0.022], [329.6, 0.018]].forEach(([hz, g], i) => [-3, 3].forEach((det) => {
+      const o = c.createOscillator(), og = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.frequency.value = hz!; o.detune.value = det; og.gain.value = g!; l.frequency.value = 0.03 + i * 0.011; lg.gain.value = g! * 0.4;
+      l.connect(lg).connect(og.gain); o.connect(og).connect(m); o.start(); l.start();
+    }));
   }
   private start() {
     this.on = true;

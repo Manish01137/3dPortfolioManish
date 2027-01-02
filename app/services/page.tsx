@@ -46,9 +46,9 @@ export default function ServicesPage() {
         <h2 className="t-h2 mt-6">Clear starting points.</h2>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <li key={s.n} className="flex flex-col justify-between gap-10 border border-line bg-elev p-8 transition-colors hover:border-accent">
+            <li key={s.n} className="flex flex-col justify-between gap-10 glass p-8">
               <div>
-                <p className="mono text-muted">[{s.n}]</p>
+                <p className="mono text-muted">{s.n}</p>
                 <h3 className="font-display mt-4 text-2xl font-semibold tracking-tight">{s.title}</h3>
                 <p className="mt-3 text-sm text-muted">{s.description}</p>
               </div>
@@ -71,7 +71,7 @@ export default function ServicesPage() {
             return (
               <li
                 key={p.name}
-                className={`relative flex flex-col justify-between gap-10 border bg-elev p-8 transition-colors hover:border-accent ${p.popular ? "border-accent" : "border-line"}`}
+                className={`relative flex flex-col justify-between gap-10 glass p-8 ${p.popular ? "glass-hot" : ""}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">

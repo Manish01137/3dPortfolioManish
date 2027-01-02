@@ -4,8 +4,9 @@ import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { MenuProvider } from "@/lib/menu";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import "@/components/night/night.css";
+import { Backdrop } from "@/components/night/Backdrop";
 import { Header } from "@/components/layout/Header";
-import { MenuOverlay } from "@/components/layout/MenuOverlay";
 import { Footer } from "@/components/layout/Footer";
 import { Preloader } from "@/components/layout/Preloader";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
@@ -14,7 +15,6 @@ import { Cursor } from "@/components/ui/Cursor";
 import { Analytics } from "@/components/layout/Analytics";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
-import { NewYearGreeting } from "@/components/layout/NewYearGreeting";
 import { site } from "@/content/site";
 import { OffHome } from "@/components/layout/OffHome";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -87,15 +87,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <PageTransition />
             <OffHome><ScrollProgress /><Cursor /></OffHome>
             <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[400] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-[var(--accent-fg)]">Skip to content</a>
-            <OffHome><Header /></OffHome>
-            <MenuOverlay />
-            <main id="main">{children}</main>
+            <OffHome><Backdrop /><Header /></OffHome>
+            <main id="main" className="relative z-[1]">{children}</main>
             <OffHome>
               <Footer />
-              <div className="grain" aria-hidden />
               <WhatsAppButton />
               <MobileActionBar />
-              <NewYearGreeting />
             </OffHome>
             {site.analytics.enabled && site.analytics.umamiWebsiteId && <Analytics websiteId={site.analytics.umamiWebsiteId} src={site.analytics.umamiSrc} />}
           </MenuProvider>
