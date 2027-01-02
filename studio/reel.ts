@@ -57,7 +57,7 @@ const EMBER = new THREE.Color("#ffd0b6"), HALO = new THREE.Color("#a8604a");
 
   const col = new THREE.Color();
   s.onFrame = ({ t }) => {
-    const c = s.camera, u = (s.sparks.material as THREE.ShaderMaterial).uniforms;
+    const c = s.camera, u = s.sparks.mesh.material.uniforms;
     const q = (t - T0) / STEP, i = Math.min(ORDER.length - 1, Math.max(0, Math.floor(q)));
     const inMid = io((t - T0 + 0.55) / 1.1), outMid = io((t - WALL + 0.35) / 1.3), mid = inMid * (1 - outMid);
     // which shot, with a fast swing between neighbours
@@ -86,7 +86,7 @@ const EMBER = new THREE.Color("#ffd0b6"), HALO = new THREE.Color("#a8604a");
 
     // up close the metal needs less light and less bloom, or it burns out
     s.bloom.strength = mix(0.07, 0.26, o); s.plates.chrome.envMapIntensity = mix(0.55, 1.25, o);
-    u.uIn.value *= mix(1, 0.5, mid);
+    u.uOn!.value *= mix(1, 0.5, mid);
 
     // brand light
     col.copy(sets[0].tint); for (let k = 1; k < ORDER.length; k++) col.lerp(sets[k].tint, io((q - k + 0.2) / 0.5));
@@ -96,7 +96,7 @@ const EMBER = new THREE.Color("#ffd0b6"), HALO = new THREE.Color("#a8604a");
     { const [a, b] = rot(3, -2.2, yaw); rim.position.set(a, 2.6, b); const [d, g] = rot(0, 2.4, yaw); fill.position.set(d, 0.5, g); }
     const hm = s.halo.material as THREE.SpriteMaterial; hm.color.copy(HALO).lerp(tint.clone().multiplyScalar(0.75), mid); hm.opacity = mix(hm.opacity, 0.6, mid);
     { const [a, b] = rot(0.3, -2.4, yaw); s.halo.position.lerp(new THREE.Vector3(a, 2.6, b), mid); }
-    { const [a, b] = rot(0, -3.4, yaw); u.uC.value.lerp(new THREE.Vector3(a, 2.4, b), mid); }
+    { const [a, b] = rot(0, -3.4, yaw); (s.swarm ??= new THREE.Vector3()).copy(s.mark.position).lerp(new THREE.Vector3(a, 2.4, b), mid); }
 
     sets.forEach(({ scr, ph }, k) => {
       const z = q - k; scr.g.visible = ph.g.visible = z > -0.16 && z < 1.14;

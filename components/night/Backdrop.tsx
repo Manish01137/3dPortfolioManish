@@ -91,9 +91,10 @@ export function Backdrop() {
   useEffect(() => {
     const c = canvas.current!, wrap = c.parentElement!, still = prefersReducedMotion();
     const small = innerWidth < 760, t0 = performance.now();
-    let scene: NightScene | null = null, raf = 0, alive = true, prev = t0, mx = 0, my = 0, tx = 0, ty = 0, slow = 0, lite = false, key = "";
+    let scene: NightScene | null = null, raf = 0, alive = true, prev = t0, mx = 0, my = 0, tx = 0, ty = 0, slow = 0, lite = false, key = "", seen = false, lastY = -1;
     const size = () => { scene?.resize(wrap.clientWidth, wrap.clientHeight); cloth.current?.resize(); key = ""; };
-    const move = (e: PointerEvent) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; };
+    const move = (e: PointerEvent) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; seen = e.pointerType !== "touch"; };
+    const gone = () => { seen = false; };
     const scan = () => cloth.current?.scan(document.body);
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
@@ -114,13 +115,16 @@ export function Backdrop() {
         yaw = v.yaw - 0.5 * Math.sign(side || 1) * ((vh - b.top) / (vh + b.height) - 0.5) * 1.6;
       }
       if (end * end > light) { light = end * end; e = end * end * (3 - 2 * end); hero = 1; yaw = v.yaw * (1 - e); side = 0; }
-      wrap.style.opacity = Math.min(1, light * 1.5).toFixed(3);
+      // wherever the valley is not in shot, the camera looks down at its stones
+      const q = clamp01((light - 0.06) / 0.34), floor = still ? 0 : 1 - q * q * (3 - 2 * q);
+      if (!still) light = Math.max(light, 0.62 * floor - 0.2 * Math.sin(Math.PI * floor));
+      wrap.style.opacity = Math.min(1, light * 1.65).toFixed(3);
       wrap.style.visibility = light > 0.012 ? "visible" : "hidden";
       if (light <= 0.012) return;
       const k = `${light.toFixed(3)}${hero.toFixed(3)}${e.toFixed(3)}${yaw.toFixed(3)}`;
-      if (still && k === key) return;
-      key = k;
-      scene.render({ t: still ? 4 : (now - t0) / 1000, intro: still ? 1 : clamp01((now - v.fresh) / 2200), hero, end: e, light, mx: still ? 0 : mx, my: still ? 0 : my, yaw, side, tint: e > 0 ? undefined : v.tint });
+      if (still ? k === key : floor === 1 && scene.calm && k === key && y === lastY && Math.abs(tx - mx) + Math.abs(ty - my) < 0.004) return;
+      key = k; lastY = y;
+      scene.render({ t: still ? 4 : (now - t0) / 1000, intro: still ? 1 : clamp01((now - v.fresh) / 2200), hero, end: e, light, mx: still ? 0 : mx, my: still ? 0 : my, yaw, side, floor, travel: y / vh, ptr: { x: tx, y: ty, on: seen && !still }, tint: e > 0 ? undefined : v.tint });
       if (!lite && now - t0 > 4000) { slow = dt > 0.045 ? slow + dt : Math.max(0, slow - dt); if (slow > 2.5) { lite = true; scene.setLite(true); size(); } } // slower machines drop the glow pass by themselves
     };
     (async () => {
@@ -133,8 +137,8 @@ export function Backdrop() {
       } catch { wrap.dataset.flat = "1"; }
     })();
     raf = requestAnimationFrame(loop);
-    addEventListener("resize", size); addEventListener("pointermove", move); addEventListener("night:scan", scan);
-    return () => { alive = false; cancelAnimationFrame(raf); removeEventListener("resize", size); removeEventListener("pointermove", move); removeEventListener("night:scan", scan); scene?.dispose(); cloth.current?.dispose(); cloth.current = null; };
+    addEventListener("resize", size); addEventListener("pointermove", move); addEventListener("night:scan", scan); document.documentElement.addEventListener("mouseleave", gone);
+    return () => { alive = false; cancelAnimationFrame(raf); removeEventListener("resize", size); removeEventListener("pointermove", move); removeEventListener("night:scan", scan); document.documentElement.removeEventListener("mouseleave", gone); scene?.dispose(); cloth.current?.dispose(); cloth.current = null; };
   }, []);
   return (
     <>

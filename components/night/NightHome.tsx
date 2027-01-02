@@ -50,7 +50,7 @@ export function NightHome() {
     const still = prefersReducedMotion();
     let scene: NightScene | null = null, raf = 0, alive = true, lite = false;
     const started = performance.now();
-    let introAt = 0, prev = started, shown = 0, goal = 20, mx = 0, my = 0, tx = 0, ty = 0, slowFor = 0;
+    let introAt = 0, seen = false, lastY = -1, prev = started, shown = 0, goal = 20, mx = 0, my = 0, tx = 0, ty = 0, slowFor = 0;
     const small = window.innerWidth < 760;
     const wrap = sceneCanvas.current!.parentElement!;
     const contact = el.querySelector<HTMLElement>(".nt-contact")!;
@@ -67,7 +67,8 @@ export function NightHome() {
       try { localStorage.setItem("mb-pre", "1"); } catch {} // inner pages skip their own intro after this one
       setLoaded(true); setReady();
     };
-    const move = (e: PointerEvent) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; };
+    const move = (e: PointerEvent) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; seen = e.pointerType !== "touch"; };
+    const gone = () => { seen = false; };
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
@@ -82,18 +83,20 @@ export function NightHome() {
       mx += (tx - mx) * Math.min(1, dt * 3); my += (ty - my) * Math.min(1, dt * 3);
       const hero = Math.min(1, y / vh);
       const end = Math.min(1, Math.max(0, 1 - (contact.getBoundingClientRect().top - vh * -0.35) / (vh * 1.1)));
-      // full strength on the first screen, a faint ember behind the intro copy, back for the closing shot
+      // the first screen tips down onto the stones; they pass under the copy by lamplight, then the mark comes back for the closing shot
+      const ss = (a: number, b: number, v: number) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+      const floor = still ? 0 : ss(0.25, 1, hero) * (1 - ss(0.05, 0.62, end));
       const ember = 0.16 * (1 - Math.min(1, Math.max(0, y / vh - 1.1)));
-      const strength = Math.max(1 - hero, ember, end * end);
-      wrap.style.opacity = Math.min(1, strength * 1.5).toFixed(3);
-      const visible = strength > 0.012; // nothing is drawn while the gallery has the screen
+      const strength = still ? Math.max(1 - hero, ember, end * end) : 1 - 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, floor))) - 0.38 * floor;
+      wrap.style.opacity = Math.min(1, strength * 1.65).toFixed(3);
+      const visible = strength > 0.012; 
       wrap.style.visibility = visible ? "visible" : "hidden";
       const intro = introAt ? Math.min(1, (now - introAt) / 2600) : 0;
-      if (scene && introAt && visible && (!still || !drawn || hero !== lastHero || end !== lastEnd)) {
-        scene.render({ t: still ? 4 : (now - started) / 1000, intro: still ? 1 : intro, hero, end, light: strength, mx: still ? 0 : mx, my: still ? 0 : my });
+      if (scene && introAt && visible && (!drawn || (still ? hero !== lastHero || end !== lastEnd : floor < 1 || !scene.calm || y !== lastY || Math.abs(tx - mx) + Math.abs(ty - my) > 0.004))) {
+        scene.render({ t: still ? 4 : (now - started) / 1000, intro: still ? 1 : intro, hero, end, light: strength, mx: still ? 0 : mx, my: still ? 0 : my, floor, travel: y / vh, ptr: { x: tx, y: ty, on: seen && !still } });
         drawn = true;
       }
-      lastHero = hero; lastEnd = end;
+      lastHero = hero; lastEnd = end; lastY = y;
       if (introAt) cloth.current?.frame((now - started) / 1000, dt, y);
       // offer the lighter version only after a sustained slow patch
       if (introAt && !lite && now - introAt > 4000 && !document.hidden) { slowFor = dt > 0.045 ? slowFor + dt : Math.max(0, slowFor - dt); if (slowFor > 3) { slowFor = -1e9; setSlow(true); } }
@@ -109,7 +112,7 @@ export function NightHome() {
 
     raf = requestAnimationFrame(loop);
     window.addEventListener("resize", size);
-    window.addEventListener("pointermove", move);
+    window.addEventListener("pointermove", move); document.documentElement.addEventListener("mouseleave", gone);
     const bail = setTimeout(() => { goal = 100; }, 9000); // never hold the page hostage to the GPU
     (async () => {
       try {
@@ -127,7 +130,7 @@ export function NightHome() {
     })();
     return () => {
       alive = false; cancelAnimationFrame(raf); clearTimeout(bail);
-      window.removeEventListener("resize", size); window.removeEventListener("pointermove", move);
+      window.removeEventListener("resize", size); window.removeEventListener("pointermove", move); document.documentElement.removeEventListener("mouseleave", gone);
       scene?.dispose(); cloth.current?.dispose(); cloth.current = null;
     };
   }, []);

@@ -20,7 +20,7 @@ const LEFT = ["zevolution", "veloura-jewels", "zeqon"];
     rim.position.set(m * 3, 2.6, 0.5); fill.position.set(0, 0.6, 5);
     (s.halo.material as THREE.SpriteMaterial).color.copy(tint).multiplyScalar(0.75); (s.halo.material as THREE.SpriteMaterial).opacity = 0.62;
     s.halo.position.set(m * 0.3, 2.5, 0.5); s.halo.scale.setScalar(8);
-    (s.sparks.material as THREE.ShaderMaterial).uniforms.uC.value.set(0, 2.4, -1.6);
+    s.swarm = new THREE.Vector3(0, 2.4, -1.6);
     const c = s.camera;
     if (tall) {
       c.fov = 34; c.position.set(0, 1.75, 8.6); c.lookAt(0, 2.05, 3.4);

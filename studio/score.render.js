@@ -1,0 +1,4 @@
+// usage: npx esbuild studio/score.ts --bundle --outfile=studio/score.js --alias:@=$PWD && node studio/score.render.js
+// then: ffmpeg -f f32le -ar 48000 -ac 2 -i studio/score.f32 -i public/reel.mp4 -map 1:v -map 0:a -c:v copy -c:a aac -b:a 256k out.mp4
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('about:blank');await p.addScriptTag({path:__dirname+'/score.js'});
+const t=Date.now();const r=await p.evaluate(async()=>{const[l,r]=await window.render();const o=new Float32Array(l.length*2);for(let i=0;i<l.length;i++){o[2*i]=l[i];o[2*i+1]=r[i]}const u=new Uint8Array(o.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)});fs.writeFileSync(__dirname+'/score.f32',Buffer.from(r,'base64'));console.log('rendered in',Date.now()-t);await b.close()})()

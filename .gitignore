@@ -7,3 +7,5 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 .netlify
+studio/score.js
+studio/score.f32
