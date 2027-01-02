@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
 import { projects, getProject, nextProjectOf } from "@/content/projects";
 import { testimonialFor, byline } from "@/content/testimonials";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SplitHeading } from "@/components/ui/SplitHeading";
 import { Button } from "@/components/ui/Button";
-import { Tag } from "@/components/ui/Tag";
+import { Frame } from "@/components/night/Case";
 import { CaseHero } from "@/components/work/CaseHero";
 import { NextProject } from "@/components/work/NextProject";
 import { BeforeAfter } from "@/components/work/BeforeAfter";
-import { TestimonialAvatar } from "@/components/ui/TestimonialAvatar";
 import { pageMeta, projectSeo } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
-import { pad } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -31,25 +24,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMeta({ title: seo.title, description: seo.description, absoluteTitle: true, path: `/work/${p.slug}`, image: { url: `/work/${p.slug}/opengraph-image`, alt: `${p.title} case study by ${site.name}` } });
 }
 
-const Block = ({ n, label, children }: { n: string; label: string; children: React.ReactNode }) => (
-  <section className="container-x grid gap-6 border-t border-line py-[clamp(3.5rem,8vw,7rem)] lg:grid-cols-12" aria-label={label}>
-    <Eyebrow as="h2" n={n} className="lg:col-span-3">{label}</Eyebrow>
-    <div className="lg:col-span-8 lg:col-start-5">{children}</div>
+const Block = ({ label, right, children }: { label: string; right?: boolean; children: React.ReactNode }) => (
+  <section className={`nt-block ${right ? "nt-right" : ""}`} aria-label={label}>
+    <h2 className="nt-eye" data-in>{label}</h2>
+    {children}
   </section>
 );
 
 /**
  * Every case study uses the same order, driven entirely by content/projects.ts:
- * hero → problem → what I built → role → stack → results/client context → screenshots → testimonial → next + CTA.
- * A block whose data is missing is skipped (and the numbering closes up).
+ * hero → summary → desktop + phone screens → problem → what I built → role and stack → results (in the valley, lit in the
+ * brand's colour) → testimonial → CTA → next. A block whose data is missing is skipped.
  */
 export default async function ProjectPage({ params }: Params) {
   const p = getProject((await params).slug);
   if (!p) notFound();
   const next = nextProjectOf(p.slug);
   const quote = testimonialFor(p.slug);
-  let i = 0;
-  const n = () => pad(++i);
 
   const allClient = p.results.length > 0 && p.results.every((r) => r.kind === "client");
   const mixed = p.results.some((r) => r.kind === "client") && p.results.some((r) => r.kind === "result");
@@ -84,111 +75,70 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* 1 — hero: the 3D photo, then the facts */}
       <CaseHero p={p} />
-      <div className="container-x pb-[clamp(3rem,7vw,6rem)]">
-        <p className="max-w-4xl text-[clamp(1.5rem,3.2vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.045em]">{p.summary}</p>
-        {p.tags.length > 0 && <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tags">{p.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}</ul>}
-        <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-6">
-          <dl className="mono flex flex-wrap gap-x-10 gap-y-3">
-            {[["Year", String(p.year)], ["Client", p.client], ["Country", p.country]].map(([k, v]) => (
-              <div key={k} className="flex gap-3"><dt className="text-muted">{k}</dt><dd>{v}</dd></div>
-            ))}
-          </dl>
-          <div className="flex flex-wrap gap-3 sm:ml-auto"><Button href="/work">All work</Button>{p.url && <Button href={p.url} external variant="solid">Visit live site ↗</Button>}</div>
+      <section className="nx-open nx-brief" aria-label="Summary">
+        <p className="nt-l" data-lines>{p.summary}</p>
+        <div data-in>
+          <dl>{[["Year", String(p.year)], ["Client", p.client], ["Country", p.country]].map(([k, v]) => <div key={k}><dt className="nt-eye">{k}</dt><dd>{v}</dd></div>)}</dl>
+          <div className="nt-btns">{p.url && <Button href={p.url} external variant="solid">Visit live site ↗</Button>}<Button href="/work">All work</Button></div>
         </div>
-      </div>
+      </section>
 
-      {/* 2 — the problem */}
-      {p.challenge && (
-        <Block n={n()} label="The problem">
-          <p className="font-display text-[clamp(1.5rem,3vw,2.6rem)] font-medium leading-tight tracking-tight">{p.challenge}</p>
-        </Block>
+      {/* 2 — the screens: real captures on desktop and phone (designed covers show as one phone photo) */}
+      {p.screenshots ? (
+        <div className="nx-screens">
+          <Frame src={p.cover} alt={`${p.title} ${p.what} homepage on a desktop screen`} caption="Desktop" />
+          <Frame src={p.mobile} alt={`${p.title} ${p.what} homepage on a phone`} ratio={390 / 844} caption="Phone" />
+        </div>
+      ) : (
+        <div className="nx-screens"><span /><Frame src={p.tall} alt={`${p.title} ${p.what}`} ratio={0.75} /></div>
       )}
 
-      {/* 3 — what I built */}
+      {/* 3 — the problem */}
+      {p.challenge && <Block label="The problem"><p className="nt-l" data-lines>{p.challenge}</p></Block>}
+
+      {/* 4 — what I built */}
       {(p.solution || p.highlights.length > 0) && (
-        <Block n={n()} label="What I built">
-          {p.solution && <p className="text-xl leading-relaxed">{p.solution}</p>}
-          {p.highlights.length > 0 && (
-            <ul className={`${p.solution ? "mt-10" : ""} border-t border-line`}>
-              {p.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-4 border-b border-line py-4"><Check className="mt-1 shrink-0 text-accent" size={18} aria-hidden />{h}</li>
-              ))}
-            </ul>
-          )}
+        <Block label="What I built" right>
+          {p.solution && <p className="nt-l" data-lines>{p.solution}</p>}
+          {p.highlights.length > 0 && <ul className="nx-points nt-m">{p.highlights.map((h) => <li key={h} data-in>{h}</li>)}</ul>}
         </Block>
       )}
 
-      {/* 4 — my role */}
-      {p.role && (
-        <Block n={n()} label="My role">
-          <p className="font-display text-[clamp(1.4rem,2.6vw,2.2rem)] font-medium leading-tight tracking-tight">{p.role}</p>
-          {p.services.length > 0 && <p className="mono mt-4 text-muted">{p.services.join(" · ")}</p>}
-        </Block>
-      )}
-
-      {/* 5 — stack */}
-      {p.stack.length > 0 && (
-        <Block n={n()} label="Stack">
-          <ul className="flex flex-wrap gap-2">{p.stack.map((s) => <li key={s}><Tag>{s}</Tag></li>)}</ul>
-        </Block>
-      )}
+      {/* 5 — role and stack */}
+      <section className="nt-block nx-facts" aria-label="Role and stack">
+        {p.role && <div data-in><h2 className="nt-eye">My role</h2><p className="nt-m">{p.role}</p></div>}
+        {p.services.length > 0 && <div data-in><h2 className="nt-eye">Services</h2><p className="nt-m">{p.services.join(", ")}</p></div>}
+        {p.stack.length > 0 && <div data-in><h2 className="nt-eye">Stack</h2><p className="nt-m">{p.stack.join(", ")}</p></div>}
+      </section>
 
       {/* 6 — results / client context, each number labelled */}
       {p.results.length > 0 && (
-        <Block n={n()} label={resultsLabel}>
-          <ul className="grid gap-10 sm:grid-cols-2">
-            {p.results.map((r) => (
-              <li key={r.label}>
-                <p className={`mono inline-block rounded-full border px-3 py-1 text-[0.62rem] ${r.kind === "result" ? "border-accent text-accent" : "border-line text-muted"}`}>{r.kind === "result" ? "Result" : "Client"}</p>
-                <p className="font-display mt-4 text-[clamp(3.5rem,8vw,7rem)] font-semibold leading-none tracking-tight text-accent">{r.value}</p>
-                <p className="mono mt-3 text-muted">{r.label}</p>
-              </li>
-            ))}
-          </ul>
-          {p.results.some((r) => r.kind === "client") && <p className="mt-8 text-sm text-muted">“Client” figures describe the client&apos;s business, not outcomes of this project.</p>}
-        </Block>
+        <section className="nx-night" data-night="2.7" aria-label={resultsLabel}>
+          <h2 className="nt-eye nt-bullet" data-in>{resultsLabel}</h2>
+          <ul className="nx-results">{p.results.map((r) => <li key={r.label} data-in><strong>{r.value}</strong><span className="nt-m">{r.label}</span>{mixed && <small className="nt-eye">{r.kind === "result" ? "Result" : "Client"}</small>}</li>)}</ul>
+          {p.results.some((r) => r.kind === "client") && <p className="nt-desc !text-white/70" data-in>{allClient ? "These" : "“Client”"} figures describe the client&apos;s business, not outcomes of this project.</p>}
+        </section>
       )}
 
       {/* before / after comparison (only when both images are set in the data) */}
-      {p.beforeImage && p.afterImage && (
-        <Block n={n()} label="Before & after">
-          <BeforeAfter before={p.beforeImage} after={p.afterImage} title={p.title} />
-        </Block>
-      )}
+      {p.beforeImage && p.afterImage && <Block label="Before & after"><BeforeAfter before={p.beforeImage} after={p.afterImage} title={p.title} /></Block>}
 
-      {/* 7 — screenshots (only real captures) */}
-      {p.screenshots && (
-        <Block n={n()} label="Screenshots">
-          <div className="grid gap-6 md:grid-cols-12">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-elev md:col-span-8">
-              <Image src={p.cover} alt={`${p.title} ${p.what} homepage on a desktop screen`} fill sizes="(min-width:1024px) 45vw, (min-width:768px) 60vw, 92vw" className="object-cover object-top" />
-            </div>
-            <div className="relative mx-auto aspect-[390/844] w-2/3 overflow-hidden rounded-[1.6rem] bg-elev md:col-span-4 md:w-full">
-              <Image src={p.mobile} alt={`${p.title} ${p.what} homepage on a phone`} fill sizes="(min-width:1024px) 22vw, (min-width:768px) 30vw, 60vw" className="object-cover object-top" />
-            </div>
-          </div>
-        </Block>
-      )}
-
-      {/* 8 — testimonial (approved only) */}
+      {/* 7 — testimonial (approved only) */}
       {quote && (
-        <Block n={n()} label="What the client said">
-          <figure>
-            <blockquote className="font-display text-[clamp(1.5rem,3vw,2.6rem)] font-medium leading-tight tracking-tight">“{quote.quote}”</blockquote>
-            <figcaption className="mt-8 flex items-center gap-4">
-              <TestimonialAvatar t={quote} />
-              <div><p className="font-medium">{quote.name}</p><p className="mono text-muted">{byline(quote)}</p></div>
-            </figcaption>
-          </figure>
+        <Block label="What the client said" right>
+          <blockquote>
+            <p className="nt-l" data-lines>{quote.quote}</p>
+            <footer className="nt-desc mt-8" data-in>{quote.name} — {byline(quote)}</footer>
+          </blockquote>
         </Block>
       )}
 
-      {/* 9 — CTA + next project */}
-      <section className="container-x flex flex-wrap items-end justify-between gap-8 border-t border-line py-[clamp(3.5rem,8vw,7rem)]" aria-label="Start a project">
-        <p className="font-display max-w-2xl text-[clamp(2rem,4.5vw,4rem)] font-medium leading-[1] tracking-[-0.04em]">Want something like this for your brand?</p>
-        <div className="flex flex-wrap gap-3"><Button href="/contact" variant="solid">Start a project</Button>{site.calLink && <Button href={site.calLink} external>Book a 15-min call ↗</Button>}</div>
+      {/* 8 — CTA + next project */}
+      <section className="nx-cta" aria-label="Start a project">
+        <h2 className="nx-title" data-lines>Want something like this for your brand?</h2>
+        <div><div className="nt-btns !mt-0" data-in><Button href="/contact" variant="solid">Start a project</Button>{site.calLink && <Button href={site.calLink} external>Book a 15-min call ↗</Button>}</div></div>
       </section>
-      <NextProject p={next.slug === p.slug ? projects[0] : next} />
+      <NextProject p={next.slug === p.slug ? projects[0]! : next} />
     </article>
   );
 }

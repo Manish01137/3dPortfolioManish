@@ -16,6 +16,7 @@ export interface NightState {
   my: number;
   side?: number; // inner pages: how far the mark sits to the right, in world units
   yaw?: number; // inner pages: walk the camera round the valley
+  tint?: string; // case studies: the brand colour lights the valley
 }
 
 const NOISE = /* glsl */ `
@@ -260,6 +261,17 @@ export class NightScene {
     (this.sparks.material as THREE.ShaderMaterial).uniforms.uPx.value = (h * dpr) / (2 * Math.tan((17 * Math.PI) / 180));
   }
 
+  private tintNow?: string; private own?: [THREE.Color, THREE.Color];
+  private tintTo(hex?: string) {
+    if (hex === this.tintNow) return;
+    this.tintNow = hex;
+    const hm = this.halo.material as THREE.SpriteMaterial;
+    this.own ??= [this.glow.color.clone(), hm.color.clone()];
+    if (!hex) { this.glow.color.copy(this.own[0]); hm.color.copy(this.own[1]); return; }
+    const c = new THREE.Color(hex), h = { h: 0, s: 0, l: 0 }; c.getHSL(h); c.setHSL(h.h, Math.min(1, h.s * 1.15), 0.58);
+    this.glow.color.copy(c); hm.color.copy(c).multiplyScalar(0.75);
+  }
+
   render(s: NightState) {
     const { t } = s;
     this.renderer.toneMappingExposure = 1.05 * (0.12 + 0.88 * Math.pow(s.light ?? 1, 1.6));
@@ -275,6 +287,7 @@ export class NightScene {
     this.halo.position.copy(this.mark.position).z -= 1;
     (this.halo.material as THREE.SpriteMaterial).opacity = 0.5 * flick * lit;
     this.plates.set(s.intro, t, flick);
+    this.tintTo(s.tint);
 
     const u = (this.sparks.material as THREE.ShaderMaterial).uniforms;
     u.uT.value = t; u.uIn.value = smooth(s.intro * 1.2); u.uC.value.copy(this.mark.position); u.uM.value.set(s.mx, -s.my);

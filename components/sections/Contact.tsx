@@ -1,8 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Eyebrow } from "../ui/Eyebrow";
-import { SplitHeading } from "../ui/SplitHeading";
+import { CopyEmail } from "../night/CopyEmail";
 import { PageIntro } from "../work/PageIntro";
 import { Button } from "../ui/Button";
 import { site } from "@/content/site";
@@ -21,15 +20,15 @@ const rules = {
 const Field = ({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) => (
   <div className="relative">
     {children}
-    <label htmlFor={id} className="mono pointer-events-none absolute left-0 top-5 text-muted transition-all duration-300 peer-focus:top-0 peer-focus:text-[0.65rem] peer-focus:text-accent peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[0.65rem]">
+    <label htmlFor={id} className="mono pointer-events-none absolute left-0 top-5 text-muted transition-all duration-300 peer-focus:top-0 peer-focus:text-[0.65rem] peer-focus:text-white peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[0.65rem]">
       {label}
     </label>
     {error && <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-400">{error}</p>}
   </div>
 );
-const input = "peer w-full border-b border-line bg-transparent pb-3 pt-6 outline-none transition-colors placeholder:text-transparent focus:border-accent focus-visible:outline-none";
+const input = "nx-in peer w-full border-b border-white/25 bg-transparent pb-3 pt-7 outline-none transition-colors placeholder:text-transparent focus:border-white focus-visible:outline-none";
 
-export function Contact({ eyebrow = true, n, headingAs = "h2" }: { eyebrow?: boolean; n?: string; headingAs?: "h1" | "h2" }) {
+export function Contact() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const startedAt = useRef(0);
@@ -63,37 +62,27 @@ export function Contact({ eyebrow = true, n, headingAs = "h2" }: { eyebrow?: boo
   };
 
   return (
-    <section id="contact" className="container-x scroll-mt-20 pb-[var(--section)]">
-      {headingAs === "h1" ? <div className="-mx-[var(--pad)]"><PageIntro eyebrow="Contact" title="Just say hello." lead={`Replies within 24 hours. ${site.availability}.`} /></div> : <>
-      {eyebrow && <Eyebrow n={n}>Contact</Eyebrow>}
-      <SplitHeading as={headingAs} className="t-h2 mt-6">Just say hello.</SplitHeading></>}
-      <div className="mt-16 grid gap-16 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-4">
-          <div><p className="mono text-muted">Email</p><a className="text-xl hover:text-sig-ink break-all" href={`mailto:${site.email}`}>{site.email}</a></div>
-          <div>
-            <p className="mono text-muted">Phone / WhatsApp</p>
-            <a className="text-xl hover:text-sig-ink" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a><br />
-            <a className="mono mt-2 inline-flex min-h-11 items-center text-accent" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
-          </div>
-          {site.calLink && (
-            <div>
-              <p className="mono text-muted">Prefer to talk?</p>
-              <div className="mt-3"><Button href={site.calLink} external variant="solid">Book a 15-min call ↗</Button></div>
-            </div>
-          )}
-          <div><p className="mono text-muted">Studio</p><p className="text-xl">{site.location}</p></div>
-          <div><p className="mono text-muted">Response</p><p>Replies within 24h. {site.timezoneNote}.</p></div>
+    <section id="contact">
+      <PageIntro eyebrow="Contact" title={<>Just say{" "}<br />hello.</>} lead={`Replies within 24 hours. ${site.availability}.`}>
+        <Button href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Manish, I saw your portfolio and I'd like to talk about a project.")}`} external variant="solid">WhatsApp me</Button>
+        <CopyEmail />
+        <Button href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</Button>
+        {site.calLink && <Button href={site.calLink} external>Book a 15-min call ↗</Button>}
+      </PageIntro>
+      <div className="nx-night nx-form" data-night="2.7" data-dim="0.7">
+        <div>
+          <h2 className="nx-title" data-lines>Tell me what you need</h2>
+          <p className="nt-desc mt-8 !text-white/75" data-in>A few lines are enough. You get a reply within 24 hours and a fixed quote before any work starts. {site.timezoneNote}.</p>
         </div>
-
-        <div className="lg:col-span-7 lg:col-start-6">
+        <div className="glass nx-sheet">
           {state === "done" ? (
-            <div role="status" className="flex flex-col items-start gap-6 glass p-10">
+            <div role="status" className="flex flex-col items-start gap-6">
               <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden>
                 <circle cx="36" cy="36" r="34" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="214" strokeDashoffset="214" style={{ animation: "draw .7s ease forwards" }} />
                 <path d="M22 37l10 10 18-20" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" strokeDasharray="50" strokeDashoffset="50" style={{ animation: "draw .5s .6s ease forwards" }} />
               </svg>
               <style>{`@keyframes draw{to{stroke-dashoffset:0}}`}</style>
-              <p className="font-display text-3xl font-semibold tracking-tight">Done! Thanks — I&apos;ll get back within 24 hours.</p>
+              <p className="nt-l">Done! Thanks — I&apos;ll get back within 24 hours.</p>
               <button type="button" onClick={() => { reset(); startedAt.current = Date.now(); setState("idle"); }} className="mono inline-flex min-h-11 items-center underline underline-offset-4 hover:text-sig-ink">Send another message</button>
             </div>
           ) : (
@@ -108,20 +97,20 @@ export function Contact({ eyebrow = true, n, headingAs = "h2" }: { eyebrow?: boo
               <Field id="company" label="Company"><input id="company" placeholder="Company" autoComplete="organization" className={input} {...register("company")} /></Field>
               <div>
                 <label htmlFor="budget" className="mono text-[0.65rem] text-muted">Budget</label>
-                <select id="budget" className="w-full border-b border-line bg-transparent pb-3 pt-2 outline-none focus:border-accent" {...register("budget")}>
+                <select id="budget" className="nx-in w-full border-b border-white/25 bg-transparent pb-3 pt-2 outline-none focus:border-white" {...register("budget")}>
                   <option value="" className="bg-bg">Select a range</option>
                   {budgets.map((b) => <option key={b} value={b} className="bg-bg">{b}</option>)}
                 </select>
               </div>
               <fieldset className="sm:col-span-2">
-                <legend className="mono mb-4 text-muted">Service (pick any)</legend>
+                <legend className="nt-eye">Service (pick any)</legend>
                 <div className="flex flex-wrap gap-2">
                   {services.map((s) => {
                     const on = chosen.includes(s.title);
                     return (
                       <button type="button" key={s.n} aria-pressed={on}
                         onClick={() => setValue("services", on ? chosen.filter((c) => c !== s.title) : [...chosen, s.title])}
-                        className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${on ? "border-accent bg-accent text-[var(--accent-fg)]" : "border-line hover:border-fg"}`}>
+                        className={`nt-pill !normal-case !tracking-normal !text-sm ${on ? "nt-solid" : ""}`}>
                         {s.title}
                       </button>
                     );

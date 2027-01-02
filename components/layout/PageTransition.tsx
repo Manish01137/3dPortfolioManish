@@ -134,10 +134,10 @@ export function PageTransition() {
 
   return (
     <div ref={root} aria-hidden className="fixed inset-0 z-[250] overflow-hidden" style={{ visibility: "hidden" }}>
-      <div className="pt-layer absolute inset-0 bg-accent will-change-transform" />
-      <div className="pt-layer absolute inset-0 grid place-items-center bg-[#0f0f0f] will-change-transform">
+      <div className="pt-layer absolute inset-0 bg-[#2a1a16] will-change-transform" />
+      <div className="pt-layer absolute inset-0 grid place-items-center bg-[#0a0a0a] will-change-transform">
         <div className="overflow-hidden px-6 pb-[0.12em]">
-          <span ref={label} className="block font-display text-[clamp(2.5rem,8vw,7rem)] font-medium leading-none tracking-[-0.05em] text-[#f4f2ee]">
+          <span ref={label} className="block font-display text-[clamp(2.5rem,8vw,7rem)] font-normal leading-none tracking-[-0.055em] text-white">
             Loading
           </span>
         </div>

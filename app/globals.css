@@ -51,13 +51,12 @@
   --font-mono: var(--f-mono-ext), var(--f-mono), ui-monospace, monospace;
 }
 
-html { background: var(--bg); }
+html { background: var(--bg); } /* body stays clear: the night scene sits between the two */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 body {
-  background: var(--bg);
   color: var(--fg);
   font-family: var(--f-display-ext), var(--f-display), system-ui, sans-serif;
   font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
@@ -202,7 +201,7 @@ html[data-pre="seen"] .preloader { display: none; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor [data-cursor] { cursor: none; }
+  body.has-cursor, body.has-cursor :is(a, button, label, summary, [data-cursor], [data-dot]) { cursor: none; }
 }
 
 /* Review deck: words of the front quote light up with the scroll */

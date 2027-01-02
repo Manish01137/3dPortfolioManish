@@ -34,3 +34,6 @@ export class NightSound {
   }
   dispose() { clearTimeout(this.timer); void this.ctx?.close(); this.ctx = undefined; this.on = false; }
 }
+
+/** One score for the whole visit, so it keeps playing from page to page. */
+export const nightSound = new NightSound();

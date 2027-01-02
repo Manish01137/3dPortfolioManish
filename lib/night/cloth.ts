@@ -74,6 +74,11 @@ export class Cloth {
   }
   /** Pick up any new [data-cloth] elements (called again after "Show more work"). */
   scan(root: ParentNode) {
+    this.items = this.items.filter((i) => { // drop images that left the page
+      if (i.el.isConnected) return true;
+      this.scene.remove(i.mesh); i.mesh.geometry.dispose(); i.mesh.material.uniforms.uTex.value?.dispose?.(); i.mesh.material.dispose();
+      return false;
+    });
     root.querySelectorAll<HTMLElement>("[data-cloth]").forEach((el) => {
       if (this.items.some((i) => i.el === el)) return;
       const mat = new THREE.ShaderMaterial({
@@ -94,7 +99,7 @@ export class Cloth {
   private load(it: Item) {
     it.loading = true;
     loadTexture(it.el.dataset.cloth!).then(({ tex, w, h }) => {
-      it.mesh.material.uniforms.uTex.value = tex; it.iw = w; it.ih = h; it.target = 1;
+      if (!it.el.isConnected) { tex.dispose(); return; } it.mesh.material.uniforms.uTex.value = tex; it.iw = w; it.ih = h; it.target = 1;
     }).catch(() => {}); // the plain <img> stays visible
   }
   frame(t: number, dt: number, scrollY: number) {

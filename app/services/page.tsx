@@ -3,10 +3,9 @@ import { StartOffer } from "@/components/seasonal/StartOffer";
 import { ServicesList } from "@/components/sections/ServicesList";
 import { Process } from "@/components/sections/Process";
 import { CTA } from "@/components/sections/CTA";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Button } from "@/components/ui/Button";
 import { services, packages, packagesNote, carePlan, pricingFaqs } from "@/content/services";
-import { FAQ } from "@/components/sections/FAQ";
+import { FAQ, Questions } from "@/components/sections/FAQ";
 import { PriceEstimator } from "@/components/sections/PriceEstimator";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -40,30 +39,9 @@ export default function ServicesPage() {
     <>
       <JsonLd data={servicesLd} />
       <PageIntro eyebrow="Website development services" labelInHeading title={<>Built to{" "}<br />grow.</>} lead={site.positioning} />
-      <ServicesList withHeading={false} />
-      <section className="section container-x" aria-label="Pricing">
-        <Eyebrow>Pricing</Eyebrow>
-        <h2 className="t-h2 mt-6">Clear starting points.</h2>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <li key={s.n} className="flex flex-col justify-between gap-10 glass p-8">
-              <div>
-                <p className="mono text-muted">{s.n}</p>
-                <h3 className="font-display mt-4 text-2xl font-semibold tracking-tight">{s.title}</h3>
-                <p className="mt-3 text-sm text-muted">{s.description}</p>
-              </div>
-              <div>
-                <p className="font-display text-xl font-semibold text-accent">{s.from}</p>
-                <div className="mt-6"><Button href="/contact" magnetic={false}>Get a quote</Button></div>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mono mt-6 text-muted">{site.paymentsNote}</p>
-      </section>
-      <section id="pricing" className="section container-x scroll-mt-20 pt-0" aria-labelledby="packages-title">
-        <Eyebrow>Packages</Eyebrow>
-        <h2 id="packages-title" className="t-h2 mt-6">Pick a starting point.</h2>
+      <ServicesList />
+      <section id="pricing" className="nx-night nx-plans scroll-mt-10" data-night="0" data-dim="0.62" aria-labelledby="packages-title">
+        <h2 id="packages-title" className="nx-title" data-lines>Pick a starting point</h2>
         <StartOffer />
         <ul className="mt-12 grid gap-4 lg:grid-cols-3">
           {packages.map((p) => {
@@ -71,18 +49,18 @@ export default function ServicesPage() {
             return (
               <li
                 key={p.name}
-                className={`relative flex flex-col justify-between gap-10 glass p-8 ${p.popular ? "glass-hot" : ""}`}
+                className={`relative flex flex-col justify-between gap-10 glass p-8 sm:p-10 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 ${p.popular ? "glass-hot" : ""}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
+                    <h3 className="nt-m">{p.name}</h3>
                     {p.popular && <span className="mono rounded-full bg-sig px-3 py-1 text-xs text-sig-fg">Most popular</span>}
                   </div>
-                  <p className="font-display mt-3 text-3xl font-semibold text-accent">{p.price}</p>
-                  <p className="mt-2 text-sm text-muted">{p.forWho}</p>
-                  <ul className="mt-6 space-y-2 border-t border-line pt-6 text-sm">
+                  <p className="nx-price">{p.price}</p>
+                  <p className="nt-desc mt-4">{p.forWho}</p>
+                  <ul className="mt-8 space-y-2.5 leading-snug">
                     {p.features.map((f) => (
-                      <li key={f} className="flex gap-3"><span aria-hidden className="text-accent">✓</span><span>{f}</span></li>
+                      <li key={f} className="flex gap-3"><i aria-hidden className="mt-[.5em] h-1 w-1 shrink-0 rounded-full bg-accent" /><span>{f}</span></li>
                     ))}
                   </ul>
                 </div>
@@ -95,20 +73,10 @@ export default function ServicesPage() {
             );
           })}
         </ul>
-        <p className="mt-6 text-sm">{carePlan}</p>
-        <p className="mono mt-2 text-muted">{packagesNote}</p>
-        <div className="mt-12 max-w-3xl border-t border-line">
-          {pricingFaqs.map((f) => (
-            <details key={f.q} className="group border-b border-line">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium transition-colors hover:text-sig-ink [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span aria-hidden className="mono shrink-0 text-2xl transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none">+</span>
-              </summary>
-              <p className="max-w-2xl pb-5 text-muted">{f.a}</p>
-            </details>
-          ))}
-        </div>
+        <p className="nt-desc mt-10 !max-w-none !text-white" data-in>{carePlan}</p>
+        <p className="nt-desc mt-2 !max-w-none" data-in>{packagesNote}</p>
       </section>
+      <section className="nt-block nt-right" aria-label="Questions about packages"><Questions items={pricingFaqs} /></section>
       <PriceEstimator />
       <Process />
       <FAQ />

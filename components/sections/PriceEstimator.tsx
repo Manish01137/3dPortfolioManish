@@ -1,12 +1,11 @@
 "use client";
 import { useState } from "react";
-import { Eyebrow } from "../ui/Eyebrow";
 import { Button } from "../ui/Button";
 import { estimator, estimate, inr } from "@/content/estimator";
 import { site } from "@/content/site";
 
-const box = "flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-elev px-4 py-3 transition-colors hover:border-fg has-[:checked]:border-sig-ink has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)]";
-const tick = "h-4 w-4 shrink-0 accent-[var(--sig-ink)]";
+const box = "nx-opt";
+const tick = "sr-only";
 
 /** Live "Estimated from ₹…" calculator. Prices come from content/estimator.ts. */
 export function PriceEstimator() {
@@ -25,14 +24,13 @@ export function PriceEstimator() {
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
   return (
-    <section id="estimate" className="section container-x scroll-mt-24" aria-labelledby="estimate-title">
-      <Eyebrow>Price estimator</Eyebrow>
-      <h2 id="estimate-title" className="t-h2 mt-6">What would my site cost?</h2>
-      <div className="mt-12 grid gap-10 lg:grid-cols-12">
-        <form className="space-y-8 lg:col-span-7" onSubmit={(e) => e.preventDefault()}>
+    <section id="estimate" className="nt-block scroll-mt-10" aria-labelledby="estimate-title">
+      <h2 id="estimate-title" className="nx-title" data-lines>What would my site cost?</h2>
+      <div className="mt-[max(3.5rem,7vw)] grid gap-16 lg:grid-cols-12">
+        <form className="space-y-10 lg:col-span-5" onSubmit={(e) => e.preventDefault()}>
           <fieldset>
-            <legend className="mono mb-4 text-muted">Size</legend>
-            <div className="grid gap-2 sm:grid-cols-3">
+            <legend className="nt-eye">Size</legend>
+            <div className="flex flex-wrap gap-2">
               {estimator.pages.map((p) => (
                 <label key={p.id} className={box}>
                   <input type="radio" name="pages" value={p.id} checked={pages === p.id} onChange={() => setPages(p.id)} className={tick} />
@@ -42,33 +40,28 @@ export function PriceEstimator() {
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mono mb-4 text-muted">Extras</legend>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <legend className="nt-eye">Extras</legend>
+            <div className="flex flex-wrap gap-2">
               {estimator.addons.map((a) => (
                 <label key={a.id} className={box}>
                   <input type="checkbox" checked={addons.includes(a.id)} onChange={() => toggle(a.id)} className={tick} />
-                  <span>{a.label}{"note" in a && <span className="block text-xs text-muted">{a.note}</span>}</span>
+                  <span>{a.label}{"note" in a && <span className="block text-xs opacity-60">{a.note}</span>}</span>
                 </label>
               ))}
-              <label className={`${box} sm:col-span-2`}>
+              <label className={`${box}`}>
                 <input type="checkbox" checked={care} onChange={() => setCare(!care)} className={tick} />
-                <span>{estimator.carePlan.label} <span className="text-muted">· {inr(estimator.carePlan.monthly)}/month</span></span>
+                <span>{estimator.carePlan.label} <span className="opacity-60">· {inr(estimator.carePlan.monthly)}/month</span></span>
               </label>
             </div>
           </fieldset>
         </form>
 
-        <div className="flex flex-col justify-between gap-8 glass p-8 lg:col-span-5">
-          <div>
-            <p className="mono text-muted">Estimate</p>
-            <p className="font-display mt-4 text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-none tracking-tight" aria-live="polite">
-              <span className="block text-base font-medium text-muted">Estimated from</span>
-              {inr(oneOff)}
-              {monthly > 0 && <span className="mt-2 block text-xl text-muted">+ {inr(monthly)}/month care plan</span>}
-            </p>
-            <p className="mt-6 text-sm text-muted">This is an estimate, not a quote. You get a fixed quote after a short call about your project. 50% advance, 50% at launch.</p>
-          </div>
-          <Button href={wa} external variant="solid">Send this on WhatsApp ↗</Button>
+        <div className="lg:col-span-6 lg:col-start-7" data-in>
+          <p className="nt-eye">Estimated from</p>
+          <p className="nx-sum" aria-live="polite">{inr(oneOff)}</p>
+          {monthly > 0 && <p className="nt-m mt-4 text-muted">+ {inr(monthly)}/month care plan</p>}
+          <p className="nt-desc mt-8">This is an estimate, not a quote. You get a fixed quote after a short call about your project. 50% advance, 50% at launch.</p>
+          <div className="nt-btns"><Button href={wa} external variant="solid">Send this on WhatsApp ↗</Button></div>
         </div>
       </div>
     </section>

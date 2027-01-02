@@ -4,39 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, SplitText, fontsReady, prefersReducedMotion, isFinePointer } from "@/lib/gsap";
 import { setReady } from "@/lib/ready";
 import { site } from "@/content/site";
-import { projects, featured, type Project } from "@/content/projects";
+import { projects, featured } from "@/content/projects";
 import { services } from "@/content/services";
 import { approvedTestimonials, byline } from "@/content/testimonials";
 import { education } from "@/content/resume";
 import { Mark } from "./Mark";
+import { Case, SLOTS, MORE_SLOTS } from "./Case";
 import { CopyEmail } from "./CopyEmail";
 import type { NightScene } from "@/lib/night/scene";
 import type { Cloth } from "@/lib/night/cloth";
-import { NightSound } from "@/lib/night/sound";
+import { nightSound, type NightSound } from "@/lib/night/sound";
 
-/** Desktop placement on the 12-column grid: [first col, last col + 1, row, aspect ratio, drop in vw, portrait?] */
-type Slot = [number, number, number, number, number, boolean?];
-const SLOTS: Slot[] = [[1, 8, 1, 1.6, 0], [9, 13, 1, 0.8, 12, true], [5, 13, 2, 1.6, 0], [1, 9, 3, 1.6, 0], [2, 9, 4, 1.6, 8], [10, 13, 4, 0.6, 0, true]];
-const MORE_SLOTS: Slot[] = [[6, 13, 1, 1.6, 0], [1, 5, 1, 0.8, 10, true], [1, 9, 2, 1.6, 0], [5, 13, 3, 1.6, 0], [1, 8, 4, 1.6, 0], [9, 13, 4, 1, 10], [3, 11, 5, 1.6, 0]];
 const rest = projects.filter((p) => !p.featured);
 const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Manish, I saw your portfolio and I'd like to talk about a project.")}`;
 const degree = education[0];
-
-function Case({ p, slot }: { p: Project; slot: Slot }) {
-  const [a, b, row, ratio, drop, tall] = slot;
-  const src = tall ? p.tall : p.scene;
-  return (
-    <figure className="nt-frame" data-tall={tall || undefined} style={{ "--a": a, "--b": b, "--row": row, "--ratio": ratio, "--drop": drop } as React.CSSProperties}>
-      <Link href={`/work/${p.slug}`} className="nt-box" data-cloth-host data-dot="+" aria-label={`View case: ${p.title}`}>
-        <span className="nt-img" data-cloth={src} >
-          <img src={src} alt={`${p.title} ${p.what}`} loading="lazy" decoding="async" />
-        </span>
-        <span className="nt-pill nt-view">View case <b aria-hidden>+</b></span>
-      </Link>
-      <figcaption className="nt-cap">{p.title} — {p.headline}</figcaption>
-    </figure>
-  );
-}
 
 export function NightHome() {
   const root = useRef<HTMLDivElement>(null);
@@ -49,7 +30,7 @@ export function NightHome() {
   const closeBtn = useRef<HTMLButtonElement>(null);
   const playBtn = useRef<HTMLButtonElement>(null);
   const cloth = useRef<Cloth | null>(null);
-  const sound = useRef<NightSound | null>(null);
+  const sound = useRef<NightSound | null>(nightSound);
   const reelOpen = useRef(false);
   const setLite = useRef<(on: boolean) => void>(() => {});
   const [loaded, setLoaded] = useState(false);
@@ -59,7 +40,9 @@ export function NightHome() {
   const [slow, setSlow] = useState(false);
   const [quote, setQuote] = useState(0);
 
-  const toggleSound = () => { sound.current ??= new NightSound(); setAudio(sound.current.toggle()); };
+  const toggleSound = () => { setAudio(nightSound.toggle()); };
+
+  useEffect(() => { setAudio(nightSound.on); }, []); // the score plays on between pages
 
   // ── 3D scene, cloth and the single frame loop ──
   useEffect(() => {
@@ -145,7 +128,7 @@ export function NightHome() {
     return () => {
       alive = false; cancelAnimationFrame(raf); clearTimeout(bail);
       window.removeEventListener("resize", size); window.removeEventListener("pointermove", move);
-      scene?.dispose(); cloth.current?.dispose(); cloth.current = null; sound.current?.dispose();
+      scene?.dispose(); cloth.current?.dispose(); cloth.current = null;
     };
   }, []);
 

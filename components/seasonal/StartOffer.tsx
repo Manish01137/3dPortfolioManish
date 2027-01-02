@@ -21,8 +21,8 @@ function Countdown({ end }: { end: number }) {
   return (
     <div className="mt-4 flex gap-2" role="timer" aria-label={`Offer ends in ${parts[0].v} days and ${parts[1].v} hours`}>
       {parts.map((p) => (
-        <div key={p.l} className="min-w-[3.6rem] rounded-xl border border-line bg-bg px-2 py-2 text-center">
-          <p className="font-display text-2xl font-semibold leading-none tabular-nums" aria-hidden>{String(p.v).padStart(2, "0")}</p>
+        <div key={p.l} className="min-w-[3.6rem] rounded-xl bg-black/40 px-2 py-2 text-center">
+          <p className="font-display text-2xl font-medium leading-none tabular-nums" aria-hidden>{String(p.v).padStart(2, "0")}</p>
           <p className="mono mt-1 text-[0.65rem] text-muted" aria-hidden>{p.l}</p>
         </div>
       ))}
@@ -36,15 +36,15 @@ export function StartOffer() {
   if (!on) return null;
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi Manish, I'd like to claim the Start 2027 offer from your website.")}`;
   return (
-    <div className="ny-check mt-10 rounded-2xl p-px">
-      <div className="flex flex-col gap-5 rounded-2xl bg-elev p-6 sm:flex-row sm:items-center sm:justify-between">
+    <div className="glass mt-12">
+      <div className="flex flex-col gap-5 p-8 sm:p-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="mono text-sig-ink">{startOffer.label}</p>
-          <p className="font-display mt-2 text-xl font-semibold tracking-tight">{startOffer.headline}</p>
+          <p className="nt-m mt-4 max-w-[26em]">{startOffer.headline}</p>
           <p className="mt-1 text-sm text-muted">{startOffer.terms}</p>
           <Countdown end={JAN_2027_END} />
         </div>
-        <a href={wa} target="_blank" rel="noopener noreferrer" data-cursor="CHAT" className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full bg-sig px-5 text-sm font-semibold text-sig-fg sm:self-auto">
+        <a href={wa} target="_blank" rel="noopener noreferrer" data-cursor="CHAT" className="nt-pill nt-solid shrink-0 self-start sm:self-auto">
           Claim on WhatsApp →<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>

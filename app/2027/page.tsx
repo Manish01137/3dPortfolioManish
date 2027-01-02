@@ -23,11 +23,11 @@ export default function NewYearPage() {
         <WishCard />
       </section>
       <WeekOnly>
-        <section aria-labelledby="lantern-title" className="border-t border-line">
+        <section aria-labelledby="lantern-title" className="nx-wish" data-night="0" data-dim="0.5">
           <div className="container-x grid gap-12 py-20 lg:grid-cols-2 lg:items-center">
             <div id="lantern" className="scroll-mt-24">
               <Eyebrow>Wish lantern</Eyebrow>
-              <h2 id="lantern-title" className="t-h2 mt-6">Make a wish for your business.</h2>
+              <h2 id="lantern-title" className="nx-title mt-6">Make a wish for your business.</h2>
               <p className="mt-4 max-w-md text-muted">Type it and let it float up. Nothing is saved; it's just for you.</p>
               <div className="mt-8"><WishLantern /></div>
             </div>
@@ -39,18 +39,18 @@ export default function NewYearPage() {
           </div>
         </section>
       </WeekOnly>
-      <section aria-labelledby="goals-title" className="border-t border-line">
+      <section aria-labelledby="goals-title">
         <div className="container-x py-20">
           <Eyebrow>2027 goal wall</Eyebrow>
-          <h2 id="goals-title" className="t-h2 mt-6 max-w-3xl">What will your business do in 2027?</h2>
+          <h2 id="goals-title" className="nx-title mt-6 max-w-3xl">What will your business do in 2027?</h2>
           <p className="mt-4 max-w-xl text-muted">Post one goal. Seeing it written down is the first step.</p>
           <div className="mt-12"><GoalWall /></div>
         </div>
       </section>
       <Trends />
       <section className="container-x pb-28">
-        <div className="flex flex-col gap-6 rounded-2xl border border-line p-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-display text-2xl font-semibold tracking-tight">Want your website ready for 2027?</p>
+        <div className="flex flex-col gap-6 glass p-8 sm:p-10 sm:flex-row sm:items-center sm:justify-between">
+          <p className="nt-m">Want your website ready for 2027?</p>
           <FreeCheckButton />
         </div>
       </section>

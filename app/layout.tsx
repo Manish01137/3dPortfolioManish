@@ -6,10 +6,10 @@ import { MenuProvider } from "@/lib/menu";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "@/components/night/night.css";
 import { Backdrop } from "@/components/night/Backdrop";
+import { SoundButton } from "@/components/night/SoundButton";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Preloader } from "@/components/layout/Preloader";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Cursor } from "@/components/ui/Cursor";
 import { Analytics } from "@/components/layout/Analytics";
@@ -85,13 +85,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SmoothScroll />
             <OffHome><Preloader /></OffHome>
             <PageTransition />
-            <OffHome><ScrollProgress /><Cursor /></OffHome>
+            <OffHome><Cursor /></OffHome>
             <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[400] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-[var(--accent-fg)]">Skip to content</a>
             <OffHome><Backdrop /><Header /></OffHome>
-            <main id="main" className="relative z-[1]">{children}</main>
+            <main id="main">{children}</main>
             <OffHome>
               <Footer />
               <WhatsAppButton />
+              <SoundButton />
               <MobileActionBar />
             </OffHome>
             {site.analytics.enabled && site.analytics.umamiWebsiteId && <Analytics websiteId={site.analytics.umamiWebsiteId} src={site.analytics.umamiSrc} />}

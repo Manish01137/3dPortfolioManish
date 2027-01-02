@@ -2,17 +2,18 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { featured } from "@/content/projects";
 import { Year } from "../ui/Year";
-import { Mark } from "../night/Mark";
 import { CopyEmail } from "../night/CopyEmail";
 
-/** Closing shot: the valley comes back behind it (see Backdrop), with the email as the last word. */
+/** The home page's closing shot: portrait and links, then the valley comes back (see Backdrop) with the email as the last word. */
 export function Footer() {
   return (
     <footer className="nf" aria-label="Footer">
-      <div className="nf-top">
-        <Mark className="nf-mark" />
-        <ul aria-label="Pages">{site.nav.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/2027">2027 card</Link></li></ul>
-        <ul aria-label="Projects">{featured.slice(0, 6).map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.title}</Link></li>)}</ul>
+      <div className="nt-card">
+        <span className="nt-photo" data-cloth-host><span className="nt-img" data-cloth="/me-portrait.webp" data-gray="1"><img src="/me-portrait.webp" alt="Portrait of Manish Beniwal" loading="lazy" /></span></span>
+        <div className="nf-links">
+          <div><p className="nt-eye">Pages</p><ul>{site.nav.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/2027">2027 card</Link></li></ul></div>
+          <div><p className="nt-eye">Projects</p><ul>{featured.slice(0, 6).map((p) => <li key={p.slug}><Link href={`/work/${p.slug}`}>{p.title}</Link></li>)}</ul></div>
+        </div>
       </div>
       <div>
         <CopyEmail big />
