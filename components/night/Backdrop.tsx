@@ -61,10 +61,10 @@ export function Backdrop() {
         gsap.utils.toArray<HTMLElement>("#main .nx-deck>li").forEach((n, i, all) => {
           const card = n.firstElementChild!;
           gsap.fromTo(card.querySelector("img"), { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: n, start: "top bottom", end: "top top", scrub: true } });
-          if (i < all.length - 1) gsap.to(card, { scale: 0.86, rotateX: 9, filter: "brightness(.25)", transformPerspective: 1400, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: all[i + 1], start: "top bottom", end: "top top", scrub: true } });
+          if (i < all.length - 1) gsap.fromTo(card, { scale: 1, rotateX: 0, filter: "brightness(1)" }, { scale: 0.86, rotateX: 9, filter: "brightness(.25)", transformPerspective: 1400, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: all[i + 1], start: "top bottom", end: "top top", scrub: true } });
         });
         gsap.utils.toArray<HTMLElement>("#main .nx-marq p").forEach((n, i) => gsap.fromTo(n, { xPercent: i % 2 ? -38 : 0 }, { xPercent: i % 2 ? 0 : -38, ease: "none", scrollTrigger: { trigger: n.parentElement, start: "top bottom", end: "bottom top", scrub: 0.8 } }));
-        gsap.utils.toArray<HTMLElement>("#main [data-rise]").forEach((n, i) => gsap.from(n, { y: 160, rotateX: -32, rotateY: (i % 3 - 1) * -14, autoAlpha: 0, transformPerspective: 1200, duration: 1.4, delay: (i % 3) * 0.12, ease: "power4.out", clearProps: "transform", scrollTrigger: { trigger: n.parentElement, start: "top 82%", once: true } }));
+        gsap.utils.toArray<HTMLElement>("#main [data-rise]").forEach((n, i) => gsap.from(n, { y: innerWidth < 760 ? 90 : 160, rotateX: innerWidth < 760 ? -14 : -32, rotateY: innerWidth < 760 ? 0 : (i % 3 - 1) * -14, autoAlpha: 0, transformPerspective: 1200, duration: 1.4, delay: (i % 3) * 0.12, ease: "power4.out", clearProps: "transform", scrollTrigger: { trigger: n.parentElement, start: "top 82%", once: true } }));
       }, main);
       ScrollTrigger.refresh();
     }));

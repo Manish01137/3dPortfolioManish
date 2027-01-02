@@ -267,12 +267,14 @@
 .nx-wish{margin-block:10vh}
 .pre-mark{width:112px;animation:pre-rise .6s cubic-bezier(.165,.84,.44,1) both}
 
+/* tilted cards must never widen the page: phones zoom out to fit anything past the edge (clip keeps sticky working) */
+#main{overflow-x:clip}
 /* photo that opens to the full screen */
 .nx-expand{height:210svh;margin-top:20vh}
 .nx-expand>div{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
 .nx-window{position:absolute;inset:0;overflow:hidden}
 .nx-window img{width:100%;height:100%;object-fit:cover}
-.nx-window::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.45),transparent 30%,transparent 45%,rgba(8,8,10,.85))}
+.nx-window::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.45),transparent 28%,transparent 36%,rgba(8,8,10,.86) 68%,rgba(8,8,10,.94))}
 .nx-over{position:relative;padding:0 var(--gut) 11vh;max-width:11em;text-shadow:0 0 50px rgba(6,6,8,.6)}
 /* stacked panels */
 .nx-deckwrap{padding-top:26vh}.nx-deckwrap>:not(ol){margin-inline:var(--gut)}
