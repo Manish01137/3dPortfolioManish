@@ -16,6 +16,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { NewYearGreeting } from "@/components/layout/NewYearGreeting";
 import { site } from "@/content/site";
+import { OffHome } from "@/components/layout/OffHome";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 // Site-wide structured data: who Manish is, and the freelance business clients hire.
@@ -51,11 +52,11 @@ const siteLd = {
   ],
 };
 
-// Manrope for display + body, JetBrains Mono for labels and the giant wordmarks.
+// Host Grotesk for display + body, JetBrains Mono for labels and the giant wordmarks.
 // Fonts live in app/fonts (SIL Open Font License), so builds never depend on Google Fonts being reachable.
 // The "-ext" files only hold extra characters, mainly ₹; unicode-range means they load just when one is used.
-const display = localFont({ src: "./fonts/Manrope.woff2", weight: "400 600", variable: "--f-display", display: "swap" });
-const displayExt = localFont({ src: "./fonts/Manrope-ext.woff2", weight: "400 600", variable: "--f-display-ext", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4" }] });
+const display = localFont({ src: "./fonts/HostGrotesk.woff2", weight: "300 800", variable: "--f-display", display: "swap" });
+const displayExt = localFont({ src: "./fonts/HostGrotesk-ext.woff2", weight: "300 800", variable: "--f-display-ext", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4" }] });
 // Variable (100–800) so the footer wordmark can animate weight; mono keeps every glyph the same width, so nothing reflows.
 const mono = localFont({ src: "./fonts/JetBrainsMono.woff2", weight: "100 800", variable: "--f-mono", display: "swap" });
 const monoExt = localFont({ src: "./fonts/JetBrainsMono-ext.woff2", weight: "100 800", variable: "--f-mono-ext", display: "swap", preload: false, adjustFontFallback: false, declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4" }] });
@@ -70,31 +71,32 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: site.positioning },
   alternates: { canonical: "/" },
 };
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#EEEAE8" }, { media: "(prefers-color-scheme: dark)", color: "#0F0F0F" }], width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0a0a0a", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${displayExt.variable} ${mono.variable} ${monoExt.variable}`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${display.variable} ${displayExt.variable} ${mono.variable} ${monoExt.variable}`}>
       <body>
         <JsonLd data={siteLd} />
         <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("mb-pre"))document.documentElement.dataset.pre="seen"}catch(e){}` }} />
         <noscript><style>{`.js-split,.split-ready{visibility:visible!important}`}</style></noscript>
-        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="data-theme" forcedTheme="dark" enableSystem={false} disableTransitionOnChange>
           <MenuProvider>
             <SmoothScroll />
-            <Preloader />
+            <OffHome><Preloader /></OffHome>
             <PageTransition />
-            <ScrollProgress />
-            <Cursor />
+            <OffHome><ScrollProgress /><Cursor /></OffHome>
             <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[400] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-[var(--accent-fg)]">Skip to content</a>
-            <Header />
+            <OffHome><Header /></OffHome>
             <MenuOverlay />
             <main id="main">{children}</main>
-            <Footer />
-            <div className="grain" aria-hidden />
-            <WhatsAppButton />
-            <MobileActionBar />
-            <NewYearGreeting />
+            <OffHome>
+              <Footer />
+              <div className="grain" aria-hidden />
+              <WhatsAppButton />
+              <MobileActionBar />
+              <NewYearGreeting />
+            </OffHome>
             {site.analytics.enabled && site.analytics.umamiWebsiteId && <Analytics websiteId={site.analytics.umamiWebsiteId} src={site.analytics.umamiSrc} />}
           </MenuProvider>
         </ThemeProvider>

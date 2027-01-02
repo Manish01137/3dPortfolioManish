@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useMenu } from "@/lib/menu";
-import { ThemeToggle } from "./ThemeToggle";
 import { Button } from "../ui/Button";
 import { site } from "@/content/site";
 
@@ -50,7 +49,6 @@ export function Header() {
           Bangalore — <span className="tabular-nums">{time || "00:00 AM"}</span> IST
         </p>
         <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
           {site.calLink && <div className="hidden xl:block"><Button href={site.calLink} external magnetic={false} className="!min-h-11 !py-2">Book a 15-min call</Button></div>}
           <div className="hidden sm:block"><Button href="/contact" magnetic={false} className="!min-h-11 !py-2">Let&apos;s talk</Button></div>
           <button

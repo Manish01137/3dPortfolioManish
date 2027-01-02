@@ -20,16 +20,17 @@
   color-scheme: light;
 }
 [data-theme="dark"], .theme-dark {
-  --bg: #0f0f0f;
-  --bg-elev: #171719;
-  --fg: #f4f2ee;
-  --muted: #8e93a1;
-  --line: rgba(255, 255, 255, 0.12);
-  --accent: #819ffe;
-  --accent-fg: #0f0f0f;
-  --sig: #e8a317;
-  --sig-ink: #e8a317; /* 8.8:1 on the dark background */
-  --sig-fg: #121212;
+  /* Night: near-black, white type, one ember accent taken from the glowing mark */
+  --bg: #0a0a0a;
+  --bg-elev: #151515;
+  --fg: #ffffff;
+  --muted: #9a9a9a;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #ffd2bd;
+  --accent-fg: #0a0a0a;
+  --sig: #ffffff;
+  --sig-ink: #ffd2bd;
+  --sig-fg: #0a0a0a;
   color-scheme: dark;
 }
 /* Always-dark band inside either theme */
