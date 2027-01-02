@@ -74,7 +74,7 @@ export function Contact() {
           <h2 className="nx-title" data-lines>Tell me what you need</h2>
           <p className="nt-desc mt-8 !text-white/75" data-in>A few lines are enough. You get a reply within 24 hours and a fixed quote before any work starts. {site.timezoneNote}.</p>
         </div>
-        <div className="glass nx-sheet">
+        <div className="glass nx-sheet" data-rise>
           {state === "done" ? (
             <div role="status" className="flex flex-col items-start gap-6">
               <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden>

@@ -94,12 +94,12 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {/* 3 — the problem */}
-      {p.challenge && <Block label="The problem"><p className="nt-l" data-lines>{p.challenge}</p></Block>}
+      {p.challenge && <Block label="The problem"><p className="nt-l" data-lines data-fill>{p.challenge}</p></Block>}
 
       {/* 4 — what I built */}
       {(p.solution || p.highlights.length > 0) && (
         <Block label="What I built" right>
-          {p.solution && <p className="nt-l" data-lines>{p.solution}</p>}
+          {p.solution && <p className="nt-l" data-lines data-fill>{p.solution}</p>}
           {p.highlights.length > 0 && <ul className="nx-points nt-m">{p.highlights.map((h) => <li key={h} data-in>{h}</li>)}</ul>}
         </Block>
       )}
@@ -127,7 +127,7 @@ export default async function ProjectPage({ params }: Params) {
       {quote && (
         <Block label="What the client said" right>
           <blockquote>
-            <p className="nt-l" data-lines>{quote.quote}</p>
+            <p className="nt-l" data-lines data-fill>{quote.quote}</p>
             <footer className="nt-desc mt-8" data-in>{quote.name} — {byline(quote)}</footer>
           </blockquote>
         </Block>

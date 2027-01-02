@@ -5,6 +5,7 @@ import { Process } from "@/components/sections/Process";
 import { CTA } from "@/components/sections/CTA";
 import { Button } from "@/components/ui/Button";
 import { services, packages, packagesNote, carePlan, pricingFaqs } from "@/content/services";
+import { Expand } from "@/components/night/Expand";
 import { FAQ, Questions } from "@/components/sections/FAQ";
 import { PriceEstimator } from "@/components/sections/PriceEstimator";
 import { site } from "@/content/site";
@@ -40,6 +41,7 @@ export default function ServicesPage() {
       <JsonLd data={servicesLd} />
       <PageIntro eyebrow="Website development services" labelInHeading title={<>Built to{" "}<br />grow.</>} lead={site.positioning} />
       <ServicesList />
+      <div className="nx-marq" aria-hidden><p>Websites, Stores, AI tools, Growth, Websites, Stores, AI tools, Growth,</p><p>Design, Build, Launch, Support, Design, Build, Launch, Support,</p></div>
       <section id="pricing" className="nx-night nx-plans scroll-mt-10" data-night="0" data-dim="0.62" aria-labelledby="packages-title">
         <h2 id="packages-title" className="nx-title" data-lines>Pick a starting point</h2>
         <StartOffer />
@@ -49,7 +51,9 @@ export default function ServicesPage() {
             return (
               <li
                 key={p.name}
-                className={`relative flex flex-col justify-between gap-10 glass p-8 sm:p-10 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-2 ${p.popular ? "glass-hot" : ""}`}
+                data-rise
+                data-tilt
+                className={`relative flex flex-col justify-between gap-10 glass p-8 sm:p-10 ${p.popular ? "glass-hot" : ""}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">
@@ -77,6 +81,7 @@ export default function ServicesPage() {
         <p className="nt-desc mt-2 !max-w-none" data-in>{packagesNote}</p>
       </section>
       <section className="nt-block nt-right" aria-label="Questions about packages"><Questions items={pricingFaqs} /></section>
+      <Expand photo="store">A site that works while you run the business.</Expand>
       <PriceEstimator />
       <Process />
       <FAQ />

@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { gsap, ScrollTrigger, SplitText, fontsReady, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, SplitText, fontsReady, isFinePointer, prefersReducedMotion } from "@/lib/gsap";
 import { whenReady } from "@/lib/ready";
 import { getProject } from "@/content/projects";
 import type { NightScene } from "@/lib/night/scene";
@@ -19,7 +19,8 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
  *  - the night valley: full on the first screen, back behind any `[data-night="side"]` section (the camera walks round
  *    the mark as you scroll through it; `data-dim` sets its strength) and behind the footer;
  *  - the cloth canvas for `[data-cloth]` images;
- *  - copy that rises in: `[data-lines]` line by line, `[data-in]` as a block, `[data-drift="±1"]` sliding with the scroll.
+ *  - copy that rises in: `[data-lines]` line by line, `[data-in]` as a block, `[data-drift="±1"]` sliding with the scroll;
+ *  - set pieces: .nx-expand (photo opens to full screen), .nx-deck (stacked panels), .nx-marq (two lines passing), [data-rise], [data-tilt].
  */
 export function Backdrop() {
   const path = usePathname();
@@ -39,15 +40,53 @@ export function Backdrop() {
       if (!alive) return;
       ctx = gsap.context(() => {
         gsap.utils.toArray<HTMLElement>("#main [data-lines]").forEach((n) => {
+          if (n.matches(".nx-title,.nx-name")) { // headings: letters swing up in 3D
+            SplitText.create(n, { type: "words,chars", aria: "none", onSplit: (s) => gsap.from(s.chars, { yPercent: 70, rotateX: -95, autoAlpha: 0, transformPerspective: 700, transformOrigin: "50% 100% -30px", duration: 1.1, ease: "power4.out", stagger: { amount: 0.5 }, scrollTrigger: { trigger: n, start: "top 88%", once: true } }) });
+            return;
+          }
+          if (n.matches(".nx-open .nt-l,[data-fill]")) { // statements: words light up as you read down
+            SplitText.create(n, { type: "words", aria: "none", onSplit: (s) => gsap.fromTo(s.words, { opacity: 0.3 }, { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: n, start: "top 84%", end: "top 40%", scrub: 0.5 } }) });
+            return;
+          }
           SplitText.create(n, { type: "lines", autoSplit: true, aria: "none", onSplit: (s) => gsap.from(s.lines, { y: 60, autoAlpha: 0, duration: 1.1, ease: "power3.out", stagger: 0.085, scrollTrigger: { trigger: n, start: "top 88%", once: true } }) });
         });
         gsap.utils.toArray<HTMLElement>("#main [data-in]").forEach((n) => gsap.from(n, { y: 60, autoAlpha: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: n, start: "top 94%", once: true } }));
         gsap.utils.toArray<HTMLElement>("#main [data-drift]").forEach((n) => { const d = Number(n.dataset.drift) * (innerWidth < 760 ? 0.35 : 1); gsap.fromTo(n, { xPercent: d * 9 }, { xPercent: d * -3, ease: "none", scrollTrigger: { trigger: n, start: "top bottom", end: "bottom top", scrub: 0.6 } }); });
+        gsap.utils.toArray<HTMLElement>("#main .nx-expand").forEach((n) => {
+          const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: n, start: "top 70%", end: "bottom bottom", scrub: 0.5 } });
+          tl.fromTo(n.querySelector(".nx-window"), { clipPath: innerWidth < 760 ? "inset(26% 14% round 22px)" : "inset(22% 30% round 28px)" }, { clipPath: "inset(0% 0% round 0px)", duration: 1 }, 0)
+            .fromTo(n.querySelector("img"), { scale: 1.35 }, { scale: 1, duration: 1.3 }, 0);
+          SplitText.create(n.querySelector(".nx-over"), { type: "words,chars", aria: "none", onSplit: (s) => tl.from(s.chars, { yPercent: 90, rotateX: -95, opacity: 0, transformPerspective: 700, duration: 0.25, stagger: { amount: 0.25 } }, 0.72) });
+        });
+        gsap.utils.toArray<HTMLElement>("#main .nx-deck>li").forEach((n, i, all) => {
+          const card = n.firstElementChild!;
+          gsap.fromTo(card.querySelector("img"), { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: n, start: "top bottom", end: "top top", scrub: true } });
+          if (i < all.length - 1) gsap.to(card, { scale: 0.86, rotateX: 9, filter: "brightness(.25)", transformPerspective: 1400, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: all[i + 1], start: "top bottom", end: "top top", scrub: true } });
+        });
+        gsap.utils.toArray<HTMLElement>("#main .nx-marq p").forEach((n, i) => gsap.fromTo(n, { xPercent: i % 2 ? -38 : 0 }, { xPercent: i % 2 ? 0 : -38, ease: "none", scrollTrigger: { trigger: n.parentElement, start: "top bottom", end: "bottom top", scrub: 0.8 } }));
+        gsap.utils.toArray<HTMLElement>("#main [data-rise]").forEach((n, i) => gsap.from(n, { y: 160, rotateX: -32, rotateY: (i % 3 - 1) * -14, autoAlpha: 0, transformPerspective: 1200, duration: 1.4, delay: (i % 3) * 0.12, ease: "power4.out", clearProps: "transform", scrollTrigger: { trigger: n.parentElement, start: "top 82%", once: true } }));
       }, main);
       ScrollTrigger.refresh();
     }));
     return () => { alive = false; off(); ctx?.revert(); };
   }, [path]);
+
+  // glass cards lean toward the pointer, with a light that follows it
+  useEffect(() => {
+    if (!isFinePointer() || prefersReducedMotion()) return;
+    let at: HTMLElement | null = null;
+    const move = (e: PointerEvent) => {
+      const n = (e.target as HTMLElement).closest?.<HTMLElement>("[data-tilt]") ?? null;
+      if (at && at !== n) { at.style.setProperty("--rx", "0deg"); at.style.setProperty("--ry", "0deg"); }
+      at = n;
+      if (!n) return;
+      const b = n.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      n.style.setProperty("--rx", `${((0.5 - y) * 9).toFixed(2)}deg`); n.style.setProperty("--ry", `${((x - 0.5) * 11).toFixed(2)}deg`);
+      n.style.setProperty("--lx", `${(x * 100).toFixed(1)}%`); n.style.setProperty("--ly", `${(y * 100).toFixed(1)}%`);
+    };
+    addEventListener("pointermove", move, { passive: true });
+    return () => removeEventListener("pointermove", move);
+  }, []);
 
   useEffect(() => {
     const c = canvas.current!, wrap = c.parentElement!, still = prefersReducedMotion();

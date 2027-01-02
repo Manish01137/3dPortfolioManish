@@ -1,39 +1,23 @@
 @import "tailwindcss";
-/* `dark:` follows the site's theme toggle (data-theme on <html>), not just the OS setting */
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/* `dark:` always applies: the site is dark only */
+@custom-variant dark (&:where(:root, :root *));
 
 :root {
-  /* Light (default) — warm editorial grey */
-  --bg: #eeeae8;
-  --bg-elev: #f9f7f7;
-  --fg: #121212;
-  --muted: #575960;
-  --line: rgba(15, 15, 15, 0.12);
-  --accent: #002bba;
-  --accent-fg: #ffffff;
-  /* Signature marigold: fill for primary buttons/dot/cursor; -ink is the AA-safe text shade (4.96:1 on --bg) */
-  --sig: #e8a317;
-  --sig-ink: #8a5a00;
-  --sig-fg: #121212;
-  --pad: clamp(1.25rem, 4vw, 4rem);
-  --section: clamp(6rem, 14vw, 12rem);
-  color-scheme: light;
-}
-[data-theme="dark"], .theme-dark {
-  /* Night: near-black, white type, one ember accent taken from the glowing mark */
+  /* Night is the only theme, so nothing outside (browser, OS or an embedding page) can turn the text black. */
   --bg: #0a0a0a;
   --bg-elev: #151515;
   --fg: #ffffff;
-  --muted: #9a9a9a;
-  --line: rgba(255, 255, 255, 0.14);
+  --muted: #b8b8b8;
+  --line: rgba(255, 255, 255, 0.16);
   --accent: #ffd2bd;
   --accent-fg: #0a0a0a;
   --sig: #ffffff;
   --sig-ink: #ffd2bd;
   --sig-fg: #0a0a0a;
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --section: clamp(6rem, 14vw, 12rem);
   color-scheme: dark;
 }
-/* Always-dark band inside either theme */
 .theme-dark { background: var(--bg); color: var(--fg); }
 
 @theme inline {
@@ -51,7 +35,7 @@
   --font-mono: var(--f-mono-ext), var(--f-mono), ui-monospace, monospace;
 }
 
-html { background: var(--bg); } /* body stays clear: the night scene sits between the two */
+html { background: var(--bg) !important; } /* body stays clear: the night scene sits between the two */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }

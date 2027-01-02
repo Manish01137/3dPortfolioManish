@@ -1,4 +1,5 @@
 import { PageIntro } from "@/components/work/PageIntro";
+import { Expand } from "@/components/night/Expand";
 import { Case, slotFor } from "@/components/night/Case";
 import { featured } from "@/content/projects";
 import { Button } from "@/components/ui/Button";
@@ -53,6 +54,8 @@ export default function HirePage() {
           ))}
         </ul>
       </section>
+
+      <Expand photo="desk">Open to full-time roles from 2027.</Expand>
 
       <section className="nx-stick" aria-labelledby="skills-title">
         <div className="nx-hold"><h2 id="skills-title" className="nx-title" data-lines>What I work with</h2></div>

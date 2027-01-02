@@ -4,6 +4,7 @@ import { Journey } from "@/components/sections/Journey";
 import { Stats } from "@/components/sections/Stats";
 import { Button } from "@/components/ui/Button";
 import { CTA } from "@/components/sections/CTA";
+import { Expand } from "@/components/night/Expand";
 import { Frame } from "@/components/night/Case";
 import { getProject } from "@/content/projects";
 import { values } from "@/content/resume";
@@ -31,6 +32,8 @@ export default function About() {
       </section>
 
       <Stats />
+
+      <Expand photo="city">Built in Bengaluru. Live in {site.countries.length} countries.</Expand>
 
       <section className="nx-big" aria-labelledby="values-title">
         <h2 id="values-title" className="nt-eye nt-bullet" data-in>How I work</h2>
